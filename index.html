@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پۆرتاڵی ئەکادیمی — م. ولید خالد علي | ئامادەیی چەمەی تێکەڵاو</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=Noto+Naskh+Arabic:wght@500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Vazirmatn', 'Cairo', 'Noto Naskh Arabic', 'sans-serif'],
+                    },
+                    colors: {
+                        academy: {
+                            navy: '#0f2342',
+                            navyDark: '#09162b',
+                            navyLight: '#1c3b6e',
+                            gold: '#d4a017',
+                            goldLight: '#f3cf65',
+                            goldSoft: '#fef8e6',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Vazirmatn', 'Cairo', 'Noto Naskh Arabic', sans-serif;
+            background-color: #f4f6fa;
+        }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #eef2f7; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-slate-800 antialiased">
+
+    <header class="bg-gradient-to-l from-academy-navyDark via-academy-navy to-academy-navyLight text-white shadow-lg border-b-2 border-academy-gold/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+
+                <div class="flex items-center gap-3.5">
+                    <div class="relative shrink-0" id="header-avatar-wrap"></div>
+
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-white">
+                                م. ولید خالد علي <span class="text-xs sm:text-sm font-medium text-academy-goldLight" dir="ltr">(Waleed Khalid Ali)</span>
+                            </h1>
+                            <span id="role-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-academy-gold/20 text-academy-goldLight border border-academy-gold/40">
+                                دۆخی قوتابی
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-200/90 mt-1 flex items-center gap-1.5">
+                            <i class="fa-solid fa-school text-academy-gold text-[11px]"></i>
+                            <span>ئامادەیی چەمەی تێکەڵاو — پۆرتاڵی ئەکادیمی وانەکان، نمرەکان، چات و یاریدەدەری زیرەک</span>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 self-start lg:self-auto">
+                    <div class="inline-flex items-center p-1 rounded-xl bg-academy-navyDark/80 border border-white/15 shadow-inner">
+                        <button type="button" id="btn-mode-student" onclick="switchToStudentMode()"
+                            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-academy-gold text-academy-navyDark shadow-sm cursor-pointer">
+                            <i class="fa-solid fa-user-graduate"></i>
+                            <span>دۆخی قوتابی</span>
+                        </button>
+                        <button type="button" id="btn-mode-teacher" onclick="requestTeacherMode()"
+                            class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white cursor-pointer">
+                            <i class="fa-solid fa-lock text-[11px] text-academy-goldLight"></i>
+                            <span>بەشی مامۆستا</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <aside class="lg:col-span-4 xl:col-span-3 space-y-4">
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4">
+                    <div class="flex items-center justify-between mb-3">
+                        <h2 class="text-sm font-extrabold text-slate-900 flex items-center gap-2">
+                            <span class="w-7 h-7 rounded-lg bg-academy-navy/10 text-academy-navy flex items-center justify-center text-xs">
+                                <i class="fa-solid fa-layer-group"></i>
+                            </span>
+                            <span>پۆلەکان</span>
+                        </h2>
+                        <span id="sidebar-group-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">
+                            4 پۆل
+                        </span>
+                    </div>
+                    <div id="groups-list" class="space-y-1.5"></div>
+                </div>
+
+                <div id="teacher-session-card" class="hidden bg-white rounded-2xl shadow-sm border border-academy-gold/60 p-4 space-y-2.5">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold text-academy-navy flex items-center gap-1.5">
+                            <i class="fa-solid fa-shield-halved text-academy-gold"></i>
+                            <span>دەسەڵاتی مامۆستا چالاکە</span>
+                        </span>
+                        <button type="button" onclick="lockTeacherMode()" class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 hover:bg-rose-100 transition cursor-pointer">
+                            داخستن
+                        </button>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        دەتوانیت نمرەی قوتابیان، وانەکان، فایلەکان، وەڵامی چات و زانیارییەکان زیاد بکەیت یان دەستکاری بکەیت.
+                    </p>
+                </div>
+            </aside>
+
+            <section class="lg:col-span-8 xl:col-span-9 space-y-5">
+
+                <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-4 sm:p-5 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-3">
+                            <div class="w-11 h-11 rounded-xl bg-academy-navy text-academy-gold flex items-center justify-center text-lg shadow-sm shrink-0">
+                                <i id="active-group-icon" class="fa-solid fa-flask"></i>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <h2 id="active-group-name" class="text-base sm:text-lg font-extrabold text-slate-900">پۆلی دوازدەمی زانستی (أ)</h2>
+                                    <span id="active-group-code" class="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200">12sA</span>
+                                </div>
+                                <p id="active-group-subtitle" class="text-xs text-slate-500 mt-0.5">ئامادەیی چەمەی تێکەڵاو — م. ولید خالد علي</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 text-xs">
+                            <span class="px-2.5 py-1 rounded-lg bg-academy-goldSoft text-academy-navy font-bold border border-academy-gold/40">
+                                <i class="fa-solid fa-users ml-1"></i>
+                                <span id="active-group-students">23</span> قوتابی
+                            </span>
+                        </div>
+                    </div>
+
+                    <div id="portal-menu-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2.5">
+
+                        <button type="button" id="tab-posts" onclick="switchTab('posts')"
+                            class="p-3 rounded-2xl border transition flex flex-col items-start justify-between gap-2.5 text-right bg-academy-navy text-white border-academy-navy shadow-sm cursor-pointer">
+                            <div class="w-full flex items-center justify-between gap-1">
+                                <span class="w-9 h-9 rounded-xl bg-white/15 text-academy-goldLight flex items-center justify-center text-base">
+                                    <i class="fa-solid fa-book-open"></i>
+                                </span>
+                                <span id="badge-posts-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-white/20 text-white">0</span>
+                            </div>
+                            <span class="text-xs sm:text-sm font-bold leading-snug">وانە و ڤیدیۆکان</span>
+                        </button>
+
+                        <button type="button" id="tab-files" onclick="switchTab('files')"
+                            class="p-3 rounded-2xl border transition flex flex-col items-start justify-between gap-2.5 text-right bg-white border-slate-200 text-slate-700 hover:border-emerald-300 hover:bg-emerald-50/40 cursor-pointer">
+                            <div class="w-full flex items-center justify-between gap-1">
+                                <span class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-base">
+                                    <i class="fa-solid fa-folder-open"></i>
+                                </span>
+                                <span id="badge-files-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">0</span>
+                            </div>
+                            <span class="text-xs sm:text-sm font-bold leading-snug">فایل و مەلزەمەکان</span>
+                        </button>
+
+                        <button type="button" id="tab-about" onclick="switchTab('about')"
+                            class="p-3 rounded-2xl border transition flex flex-col items-start justify-between gap-2.5 text-right bg-white border-slate-200 text-slate-700 hover:border-academy-gold hover:bg-academy-goldSoft/40 cursor-pointer">
+                            <div class="w-full flex items-center justify-between gap-1" id="tab-about-icon-wrap">
+                                <span class="w-9 h-9 rounded-xl bg-academy-goldSoft text-academy-navy flex items-center justify-center text-sm font-extrabold border border-academy-gold/50">و.خ</span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-academy-goldSoft text-academy-navy">پڕۆفایل</span>
+                            </div>
+                            <span class="text-xs sm:text-sm font-bold leading-snug">دەربارەی مامۆستا</span>
+                        </button>
+
+                        <button type="button" id="tab-grades" onclick="switchTab('grades')"
+                            class="p-3 rounded-2xl border transition flex flex-col items-start justify-between gap-2.5 text-right bg-white border-slate-200 text-slate-700 hover:border-sky-300 hover:bg-sky-50/40 cursor-pointer">
+                            <div class="w-full flex items-center justify-between gap-1">
+                                <span class="w-9 h-9 rounded-xl bg-sky-50 text-sky-700 flex items-center justify-center text-base">
+                                    <i class="fa-solid fa-chart-simple"></i>
+                                </span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-sky-700">١٠٠</span>
+                            </div>
+                            <span id="tab-grades-label" class="text-xs sm:text-sm font-bold leading-snug">نمرەکان (١٠٠)</span>
+                        </button>
+
+                        <button type="button" id="tab-submissions" onclick="switchTab('submissions')"
+                            class="p-3 rounded-2xl border transition flex flex-col items-start justify-between gap-2.5 text-right bg-white border-slate-200 text-slate-700 hover:border-amber-300 hover:bg-amber-50/40 cursor-pointer">
+                            <div class="w-full flex items-center justify-between gap-1">
+                                <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center text-base">
+                                    <i class="fa-solid fa-inbox"></i>
+                                </span>
+                                <span id="badge-submissions-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">0</span>
+                            </div>
+                            <span id="tab-submissions-label" class="text-xs sm:text-sm font-bold leading-snug">ئەرکە وەرگیراوەکان</span>
+                        </button>
+
+                        <button type="button" id="tab-chat" onclick="switchTab('chat')"
+                            class="p-3 rounded-2xl border transition flex flex-col items-start justify-between gap-2.5 text-right bg-white border-slate-200 text-slate-700 hover:border-indigo-300 hover:bg-indigo-50/40 cursor-pointer">
+                            <div class="w-full flex items-center justify-between gap-1">
+                                <span class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-base">
+                                    <i class="fa-solid fa-comments"></i>
+                                </span>
+                                <span id="badge-chat-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">0</span>
+                            </div>
+                            <span class="text-xs sm:text-sm font-bold leading-snug">چات لەگەڵ مامۆستا</span>
+                        </button>
+
+                        <button type="button" id="tab-ai" onclick="switchTab('ai')"
+                            class="p-3 rounded-2xl border transition flex flex-col items-start justify-between gap-2.5 text-right bg-white border-slate-200 text-slate-700 hover:border-academy-gold hover:bg-academy-goldSoft/40 cursor-pointer">
+                            <div class="w-full flex items-center justify-between gap-1">
+                                <span class="w-9 h-9 rounded-xl bg-academy-goldSoft text-academy-navy flex items-center justify-center text-base">
+                                    <i class="fa-solid fa-robot"></i>
+                                </span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-academy-goldSoft text-academy-navy">زیرەک</span>
+                            </div>
+                            <span class="text-xs sm:text-sm font-bold leading-snug">یاریدەدەری AI</span>
+                        </button>
+
+                        <button type="button" id="tab-roster" onclick="switchTab('roster')"
+                            class="p-3 rounded-2xl border transition flex flex-col items-start justify-between gap-2.5 text-right bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50 cursor-pointer">
+                            <div class="w-full flex items-center justify-between gap-1">
+                                <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-base">
+                                    <i class="fa-solid fa-users-line"></i>
+                                </span>
+                                <span id="badge-roster-count" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">23</span>
+                            </div>
+                            <span class="text-xs sm:text-sm font-bold leading-snug">لیستی قوتابیان</span>
+                        </button>
+
+                        <button type="button" id="tab-settings" onclick="switchTab('settings')"
+                            class="p-3 rounded-2xl border transition flex flex-col items-start justify-between gap-2.5 text-right bg-white border-slate-200 text-slate-700 hover:border-slate-300 hover:bg-slate-50 cursor-pointer">
+                            <div class="w-full flex items-center justify-between gap-1">
+                                <span class="w-9 h-9 rounded-xl bg-slate-100 text-slate-700 flex items-center justify-center text-base">
+                                    <i class="fa-solid fa-gear"></i>
+                                </span>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">مامۆستا</span>
+                            </div>
+                            <span class="text-xs sm:text-sm font-bold leading-snug">ڕێکخستنی مامۆستا</span>
+                        </button>
+
+                    </div>
+                </div>
+
+                <div id="tab-content-panel" class="bg-white rounded-2xl shadow-sm border border-slate-200/90 p-5 sm:p-6 min-h-[380px]"></div>
+
+            </section>
+        </div>
+    </main>
+
+    <div id="teacher-auth-modal" class="fixed inset-0 z-50 hidden bg-slate-900/60 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-2xl border border-slate-200 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <h3 class="text-sm sm:text-base font-extrabold text-academy-navy flex items-center gap-2">
+                    <i class="fa-solid fa-key text-academy-gold"></i>
+                    <span>چوونەژوورەوەی مامۆستا</span>
+                </h3>
+                <button type="button" onclick="closeTeacherAuthModal()" class="text-slate-400 hover:text-slate-700 text-sm cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+                تکایە کۆدی تایبەتی بەشی مامۆستا بنووسە بۆ چالاککردنی دەسەڵاتەکانی <strong>م. ولید خالد علي</strong>:
+            </p>
+            <form onsubmit="verifyTeacherPasscode(event)" class="space-y-3">
+                <input id="teacher-passcode-input" type="password" required autocomplete="off"
+                    placeholder="کۆدی مامۆستا بنووسە..."
+                    class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-slate-50 focus:bg-white outline-none focus:border-academy-navy" dir="ltr">
+                <p id="teacher-auth-error" class="text-xs font-bold text-rose-600 hidden">کۆدی مامۆستا هەڵەیە! دووبارە هەوڵ بدەرەوە.</p>
+                <div class="flex items-center justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeTeacherAuthModal()"
+                        class="px-3.5 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-50 cursor-pointer">
+                        پاشگەزبوونەوە
+                    </button>
+                    <button type="submit"
+                        class="px-4 py-2 rounded-xl bg-academy-navy hover:bg-academy-navyLight text-white text-xs font-bold transition cursor-pointer">
+                        چوونەژوورەوە
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="toast-box" class="fixed bottom-5 left-5 z-50 hidden max-w-sm bg-academy-navyDark text-white border border-academy-gold/50 px-4 py-3 rounded-xl shadow-xl text-xs font-semibold flex items-center gap-2.5">
+        <i class="fa-solid fa-circle-check text-academy-gold text-sm shrink-0"></i>
+        <span id="toast-message"></span>
+    </div>
+
+    <script>
+        const TEACHER_PASSCODE = "Waleed$2026#";
+        const TEACHER_SESSION_KEY = "wka_teacher_unlocked_2026";
+        const DATA_STORAGE_KEY = "wka_portal_full_data_2026";
+        const LEGACY_CHAT_KEY = "wka_portal_chats_2026";
+        const TEACHER_IMAGE_URL = "";
+
+        function buildDefaultStudents(groupId, count) {
+            const sampleNames = [
+                "ئارام کەریم محەمەد", "سارا هەڵگورد عەلی", "دانا عوسمان ئەحمەد", "ڕێباز سەردار تاهیر",
+                "ژوان کامەران حەسەن", "هێمن بەختیار ساڵح", "لەنیا جەلال مەجید", "کاروان دلێر عومەر",
+                "شۆخان ڕەسوڵ فەتاح", "بڕوا نەوزاد قادر", "تارا زانا ئیسماعیل", "دیاکۆ ئازاد مەحمود",
+                "کۆسار شێرزاد کەریم", "نێرگز هۆشیار عەبدوڵڵا", "پشتیوان سالار حەمە", "ئاڤان فەرهاد عوسمان",
+                "زانیار گۆران ڕەحیم", "بەیان کارۆخ سەعید", "سۆران محەمەد شەریف", "هەناسە ئاراس عەلی",
+                "مەریوان دڵشاد کەریم", "ڕۆژان توانا ئەحمەد", "کەژاڵ هێرش عومەر", "بەڵێن زوهێر حەسەن",
+                "لارا سۆران تاهیر"
+            ];
+            const list = [];
+            for (let i = 1; i <= count; i++) {
+                const baseName = sampleNames[(i - 1) % sampleNames.length];
+                const fullName = i <= sampleNames.length ? baseName : baseName + " (" + i + ")";
+                const seed = (i * 7 + groupId.charCodeAt(0) * 3) % 24;
+                const daily = Math.min(20, 12 + (seed % 9));
+                const quiz = Math.min(20, 11 + ((seed + 3) % 10));
+                const exam = Math.min(60, 34 + ((seed + 5) % 26));
+                list.push({
+                    id: groupId + "-st-" + i,
+                    roll: i,
+                    name: fullName,
+                    code: groupId.toUpperCase() + "-" + String(i).padStart(2, "0"),
+                    daily: daily,
+                    quiz: quiz,
+                    exam: exam
+                });
+            }
+            return list;
+        }
+
+        function createDefaultPortalData() {
+            const groupSpecs = [
+                { id: "12sA", name: "پۆلی دوازدەمی زانستی (أ)", code: "12sA", icon: "fa-flask", studentsCount: 23, subtitle: "ئامادەیی چەمەی تێکەڵاو — م. ولید خالد علي" },
+                { id: "12sB", name: "پۆلی دوازدەمی زانستی (ب)", code: "12sB", icon: "fa-atom", studentsCount: 21, subtitle: "ئامادەیی چەمەی تێکەڵاو — م. ولید خالد علي" },
+                { id: "12lA", name: "پۆلی دوازدەمی وێژەیی", code: "12lA", icon: "fa-feather-pointed", studentsCount: 19, subtitle: "ئامادەیی چەمەی تێکەڵاو — م. ولید خالد علي" },
+                { id: "11sA", name: "یازدەمی زانستی (أ)", code: "11sA", icon: "fa-microscope", studentsCount: 25, subtitle: "ئامادەیی چەمەی تێکەڵاو — م. ولید خالد علي" }
+            ];
+
+            const byGroup = {};
+            groupSpecs.forEach(g => {
+                byGroup[g.id] = {
+                    students: buildDefaultStudents(g.id, g.studentsCount),
+                    posts: [
+                        {
+                            id: g.id + "-post-1",
+                            title: "پێشەکی و ڕێنمایی خوێندنی " + g.name,
+                            type: "وانە",
+                            summary: "ناساندنی شێوازی وانەکان، دابەشکردنی نمرەکان لەسەر ١٠٠، و چۆنیەتی سوودوەرگرتن لە مەلزەمە و ئەرکەکانی ماڵەوە.",
+                            videoUrl: "",
+                            date: "١٣/١٢/٢٠٢٦"
+                        }
+                    ],
+                    files: [
+                        {
+                            id: g.id + "-file-1",
+                            title: "مەلزەمەی یەکەمی پۆل (" + g.code + ")",
+                            category: "مەلزەمە PDF",
+                            note: "تێبینی گرنگ و ڕاهێنانی پێویست بۆ پێداچوونەوە.",
+                            url: "",
+                            date: "١٣/١٢/٢٠٢٦"
+                        }
+                    ],
+                    submissions: [
+                        {
+                            id: g.id + "-sub-1",
+                            studentName: buildDefaultStudents(g.id, g.studentsCount)[0].name,
+                            assignmentTitle: "ڕاهێنانی یەکەمی وانە",
+                            content: "هەموو خاڵەکانی ڕاهێنانەکەم شیکار کردووە و ئامادەی پێداچوونەوەیە.",
+                            status: "وەرگیرا",
+                            date: "١٣/١٢/٢٠٢٦"
+                        }
+                    ],
+                    chats: []
+                };
+            });
+
+            try {
+                const rawChat = localStorage.getItem(LEGACY_CHAT_KEY);
+                if (rawChat) {
+                    const parsedChat = JSON.parse(rawChat);
+                    Object.keys(byGroup).forEach(gid => {
+                        if (Array.isArray(parsedChat[gid])) byGroup[gid].chats = parsedChat[gid];
+                    });
+                }
+            } catch (e) {}
+
+            return {
+                teacherProfile: {
+                    nameKu: "م. ولید خالد علي",
+                    nameEn: "Waleed Khalid Ali",
+                    school: "ئامادەیی چەمەی تێکەڵاو",
+                    roleTitle: "مامۆستا — پۆرتاڵی ئەکادیمی قوتابیان",
+                    bio: "بەخێربێن بۆ پۆرتاڵی ئەکادیمی م. ولید خالد علي لە ئامادەیی چەمەی تێکەڵاو. لێرەدا قوتابیان دەتوانن وانەکان، فایلەکان، لیستی قوتابیان، نمرەکان، ئەرکەکان، یاریدەدەری زیرەک و بەشی چات ببینن."
+                },
+                groups: groupSpecs,
+                byGroup: byGroup
+            };
+        }
+
+        function loadPortalData() {
+            const defaults = createDefaultPortalData();
+            try {
+                const raw = localStorage.getItem(DATA_STORAGE_KEY);
+                if (!raw) return defaults;
+                const parsed = JSON.parse(raw);
+                if (!parsed || !parsed.byGroup) return defaults;
+
+                const merged = {
+                    teacherProfile: Object.assign({}, defaults.teacherProfile, parsed.teacherProfile || {}),
+                    groups: defaults.groups,
+                    byGroup: {}
+                };
+
+                defaults.groups.forEach(g => {
+                    const savedG = parsed.byGroup[g.id] || {};
+                    const defG = defaults.byGroup[g.id];
+                    merged.byGroup[g.id] = {
+                        students: Array.isArray(savedG.students) && savedG.students.length ? savedG.students : defG.students,
+                        posts: Array.isArray(savedG.posts) ? savedG.posts : defG.posts,
+                        files: Array.isArray(savedG.files) ? savedG.files : defG.files,
+                        submissions: Array.isArray(savedG.submissions) ? savedG.submissions : defG.submissions,
+                        chats: Array.isArray(savedG.chats) ? savedG.chats : defG.chats
+                    };
+                });
+
+                return merged;
+            } catch (e) {
+                return defaults;
+            }
+        }
+
+        function savePortalData() {
+            try {
+                localStorage.setItem(DATA_STORAGE_KEY, JSON.stringify({
+                    teacherProfile: portalData.teacherProfile,
+                    byGroup: portalData.byGroup
+                }));
+            } catch (e) {}
+        }
+
+        const portalData = loadPortalData();
+
+        const portalState = {
+            mode: "student",
+            activeGroupId: "12sA",
+            activeTab: "posts",
+            selectedStudentId: ""
+        };
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById("toast-box");
+            const label = document.getElementById("toast-message");
+            if (!box || !label) return;
+            label.textContent = msg;
+            box.classList.remove("hidden");
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => box.classList.add("hidden"), 2800);
+        }
+
+        function getKurdishTimeLabel() {
+            try {
+                return new Date().toLocaleTimeString("ckb-IQ", { hour: "2-digit", minute: "2-digit" });
+            } catch (e) {
+                return new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+            }
+        }
+
+        function getTodayLabel() {
+            try {
+                return new Date().toLocaleDateString("ckb-IQ");
+            } catch (e) {
+                return "١٣/١٢/٢٠٢٦";
+            }
+        }
+
+        function isTeacherUnlocked() {
+            try {
+                return sessionStorage.getItem(TEACHER_SESSION_KEY) === "1";
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function setTeacherUnlocked(val) {
+            try {
+                if (val) sessionStorage.setItem(TEACHER_SESSION_KEY, "1");
+                else sessionStorage.removeItem(TEACHER_SESSION_KEY);
+            } catch (e) {}
+        }
+
+        function requestTeacherMode() {
+            if (isTeacherUnlocked()) {
+                portalState.mode = "teacher";
+                renderAll();
+                showToast("بەشی مامۆستا چالاک کرا.");
+                return;
+            }
+            const modal = document.getElementById("teacher-auth-modal");
+            const input = document.getElementById("teacher-passcode-input");
+            const err = document.getElementById("teacher-auth-error");
+            err.classList.add("hidden");
+            input.value = "";
+            modal.classList.remove("hidden");
+            setTimeout(() => input.focus(), 50);
+        }
+
+        function closeTeacherAuthModal() {
+            document.getElementById("teacher-auth-modal").classList.add("hidden");
+        }
+
+        function verifyTeacherPasscode(e) {
+            e.preventDefault();
+            const input = document.getElementById("teacher-passcode-input");
+            const err = document.getElementById("teacher-auth-error");
+            if ((input.value || "").trim() === TEACHER_PASSCODE) {
+                setTeacherUnlocked(true);
+                portalState.mode = "teacher";
+                closeTeacherAuthModal();
+                renderAll();
+                showToast("بەخێربێیت م. ولید خالد علي — بەشی مامۆستا کرایەوە.");
+            } else {
+                err.classList.remove("hidden");
+                input.select();
+            }
+        }
+
+        function switchToStudentMode() {
+            portalState.mode = "student";
+            renderAll();
+            showToast("گۆڕدرا بۆ دۆخی قوتابی.");
+        }
+
+        function lockTeacherMode() {
+            setTeacherUnlocked(false);
+            portalState.mode = "student";
+            if (portalState.activeTab === "settings") {
+                portalState.activeTab = "posts";
+            }
+            renderAll();
+            showToast("دەسەڵاتی مامۆستا داخرا.");
+        }
+
+        function getActiveGroup() {
+            return portalData.groups.find(g => g.id === portalState.activeGroupId) || portalData.groups[0];
+        }
+
+        function getGroupData(groupId) {
+            const gid = groupId || getActiveGroup().id;
+            return portalData.byGroup[gid];
+        }
+
+        function calcTotalScore(st) {
+            const d = Number(st.daily) || 0;
+            const q = Number(st.quiz) || 0;
+            const ex = Number(st.exam) || 0;
+            return Math.min(100, Math.max(0, d + q + ex));
+        }
+
+        function selectGroup(groupId) {
+            if (!portalData.groups.some(g => g.id === groupId)) return;
+            portalState.activeGroupId = groupId;
+            portalState.selectedStudentId = "";
+            renderAll();
+        }
+
+        function switchTab(tabName) {
+            if (tabName === "settings" && !(portalState.mode === "teacher" && isTeacherUnlocked())) {
+                requestTeacherMode();
+                return;
+            }
+            portalState.activeTab = tabName;
+            renderTabStyles();
+            renderTabContent();
+        }
+
+        function selectStudentForReport(studentId) {
+            portalState.selectedStudentId = studentId;
+            renderTabContent();
+        }
+
+        function addStudentToGroup(e) {
+            e.preventDefault();
+            if (!(portalState.mode === "teacher" && isTeacherUnlocked())) {
+                requestTeacherMode();
+                return;
+            }
+            const gData = getGroupData();
+            const nameEl = document.getElementById("new-student-name");
+            const dailyEl = document.getElementById("new-student-daily");
+            const quizEl = document.getElementById("new-student-quiz");
+            const examEl = document.getElementById("new-student-exam");
+
+            const name = nameEl ? nameEl.value.trim() : "";
+            if (!name) return;
+
+            const nextNum = gData.students.length + 1;
+            const gid = getActiveGroup().id;
+            gData.students.push({
+                id: gid + "-st-" + Date.now(),
+                roll: nextNum,
+                name: name,
+                code: gid.toUpperCase() + "-" + String(nextNum).padStart(2, "0"),
+                daily: Math.min(20, Math.max(0, Number(dailyEl && dailyEl.value) || 0)),
+                quiz: Math.min(20, Math.max(0, Number(quizEl && quizEl.value) || 0)),
+                exam: Math.min(60, Math.max(0, Number(examEl && examEl.value) || 0))
+            });
+
+            savePortalData();
+            renderAll();
+            showToast("قوتابی زیاد کرا بۆ لیستەکە.");
+        }
+
+        function updateStudentMarks(e, studentId) {
+            e.preventDefault();
+            if (!(portalState.mode === "teacher" && isTeacherUnlocked())) {
+                requestTeacherMode();
+                return;
+            }
+            const gData = getGroupData();
+            const st = gData.students.find(s => s.id === studentId);
+            if (!st) return;
+
+            const row = e.target.closest("tr");
+            if (!row) return;
+            const dVal = Number(row.querySelector(".mark-daily").value) || 0;
+            const qVal = Number(row.querySelector(".mark-quiz").value) || 0;
+            const eVal = Number(row.querySelector(".mark-exam").value) || 0;
+
+            st.daily = Math.min(20, Math.max(0, dVal));
+            st.quiz = Math.min(20, Math.max(0, qVal));
+            st.exam = Math.min(60, Math.max(0, eVal));
+
+            savePortalData();
+            renderTabContent();
+            showToast("نمرەکانی " + st.name + " پاشەکەوت کران.");
+        }
+
+        function deleteStudentFromGroup(studentId) {
+            if (!(portalState.mode === "teacher" && isTeacherUnlocked())) {
+                requestTeacherMode();
+                return;
+            }
+            const gData = getGroupData();
+            gData.students = gData.students
+                .filter(s => s.id !== studentId)
+                .map((s, idx) => Object.assign({}, s, { roll: idx + 1 }));
+
+            if (portalState.selectedStudentId === studentId) portalState.selectedStudentId = "";
+            savePortalData();
+            renderAll();
+            showToast("قوتابی سڕایەوە.");
+        }
+
+        function addLessonPost(e) {
+            e.preventDefault();
+            if (!(portalState.mode === "teacher" && isTeacherUnlocked())) {
+                requestTeacherMode();
+                return;
+            }
+            const gData = getGroupData();
+            const titleEl = document.getElementById("post-title");
+            const typeEl = document.getElementById("post-type");
+            const videoEl = document.getElementById("post-video");
+            const summaryEl = document.getElementById("post-summary");
+
+            const title = titleEl ? titleEl.value.trim() : "";
+            const summary = summaryEl ? summaryEl.value.trim() : "";
+            if (!title || !summary) return;
+
+            gData.posts.unshift({
+                id: "post-" + Date.now(),
+                title: title,
+                type: typeEl ? typeEl.value : "وانە",
+                videoUrl: videoEl ? videoEl.value.trim() : "",
+                summary: summary,
+                date: getTodayLabel()
+            });
+
+            savePortalData();
+            renderBadges();
+            renderTabContent();
+            showToast("وانەی نوێ بڵاو کرایەوە.");
+        }
+
+        function deleteLessonPost(postId) {
+            if (!(portalState.mode === "teacher" && isTeacherUnlocked())) return;
+            const gData = getGroupData();
+            gData.posts = gData.posts.filter(p => p.id !== postId);
+            savePortalData();
+            renderBadges();
+            renderTabContent();
+            showToast("وانەکە سڕایەوە.");
+        }
+
+        function addCourseFile(e) {
+            e.preventDefault();
+            if (!(portalState.mode === "teacher" && isTeacherUnlocked())) {
+                requestTeacherMode();
+                return;
+            }
+            const gData = getGroupData();
+            const titleEl = document.getElementById("file-title");
+            const catEl = document.getElementById("file-category");
+            const urlEl = document.getElementById("file-url");
+            const noteEl = document.getElementById("file-note");
+
+            const title = titleEl ? titleEl.value.trim() : "";
+            if (!title) return;
+
+            gData.files.unshift({
+                id: "file-" + Date.now(),
+                title: title,
+                category: catEl ? catEl.value : "مەلزەمە PDF",
+                url: urlEl ? urlEl.value.trim() : "",
+                note: noteEl ? noteEl.value.trim() : "",
+                date: getTodayLabel()
+            });
+
+            savePortalData();
+            renderBadges();
+            renderTabContent();
+            showToast("فایلەکە زیاد کرا.");
+        }
+
+        function deleteCourseFile(fileId) {
+            if (!(portalState.mode === "teacher" && isTeacherUnlocked())) return;
+            const gData = getGroupData();
+            gData.files = gData.files.filter(f => f.id !== fileId);
+            savePortalData();
+            renderBadges();
+            renderTabContent();
+            showToast("فایلەکە سڕایەوە.");
+        }
+
+        function submitStudentHomework(e) {
+            e.preventDefault();
+            const gData = getGroupData();
+            const nameEl = document.getElementById("hw-student-name");
+            const titleEl = document.getElementById("hw-title");
+            const bodyEl = document.getElementById("hw-content");
+
+            const studentName = nameEl ? nameEl.value.trim() : "";
+            const assignmentTitle = titleEl ? titleEl.value.trim() : "";
+            const content = bodyEl ? bodyEl.value.trim() : "";
+            if (!studentName || !assignmentTitle || !content) return;
+
+            gData.submissions.unshift({
+                id: "sub-" + Date.now(),
+                studentName: studentName,
+                assignmentTitle: assignmentTitle,
+                content: content,
+                status: "وەرگیرا",
+                date: getTodayLabel()
+            });
+
+            savePortalData();
+            renderBadges();
+            renderTabContent();
+            showToast("ئەرکەکەت بە سەرکەوتوویی نێردرا.");
+        }
+
+        function deleteSubmissionItem(subId) {
+            if (!(portalState.mode === "teacher" && isTeacherUnlocked())) return;
+            const gData = getGroupData();
+            gData.submissions = gData.submissions.filter(s => s.id !== subId);
+            savePortalData();
+            renderBadges();
+            renderTabContent();
+            showToast("ئەرکەکە سڕایەوە.");
+        }
+
+        function saveTeacherProfileForm(e) {
+            e.preventDefault();
+            if (!(portalState.mode === "teacher" && isTeacherUnlocked())) {
+                requestTeacherMode();
+                return;
+            }
+            const nameKu = document.getElementById("prof-name-ku").value.trim();
+            const nameEn = document.getElementById("prof-name-en").value.trim();
+            const school = document.getElementById("prof-school").value.trim();
+            const bio = document.getElementById("prof-bio").value.trim();
+
+            if (nameKu) portalData.teacherProfile.nameKu = nameKu;
+            if (nameEn) portalData.teacherProfile.nameEn = nameEn;
+            if (school) portalData.teacherProfile.school = school;
+            if (bio) portalData.teacherProfile.bio = bio;
+
+            portalData.groups.forEach(g => {
+                g.subtitle = (school || portalData.teacherProfile.school) + " — " + (nameKu || portalData.teacherProfile.nameKu);
+            });
+
+            savePortalData();
+            renderAll();
+            showToast("زانیارییەکانی مامۆستا پاشەکەوت کران.");
+        }
+
+        function resetAllPortalData() {
+            if (!(portalState.mode === "teacher" && isTeacherUnlocked())) return;
+            localStorage.removeItem(DATA_STORAGE_KEY);
+            localStorage.removeItem(LEGACY_CHAT_KEY);
+            const fresh = createDefaultPortalData();
+            portalData.teacherProfile = fresh.teacherProfile;
+            portalData.byGroup = fresh.byGroup;
+            portalState.selectedStudentId = "";
+            renderAll();
+            showToast("داتاکانی پۆرتاڵ بۆ دۆخی بنەڕەتی گەڕێندرانەوە.");
+        }
+
+        function askAiAssistant(e) {
+            e.preventDefault();
+            const input = document.getElementById("ai-question-input");
+            const answerBox = document.getElementById("ai-answer-box");
+            const q = input ? input.value.trim() : "";
+            if (!q || !answerBox) return;
+
+            const group = getActiveGroup();
+            const gData = getGroupData();
+            const avgScore = gData.students.length
+                ? (gData.students.reduce((acc, s) => acc + calcTotalScore(s), 0) / gData.students.length).toFixed(1)
+                : "0";
+
+            let reply = "بۆ " + group.name + " (" + group.code + "): سەبارەت بە «" + q + "»، پێشنیار دەکەم سەرەتا وانە بڵاوکراوەکانی بەشی «وانە و ڤیدیۆکان» و مەلزەمەکانی بەشی «فایل و مەلزەمەکان» بخوێنیتەوە، و ئەگەر پرسیارێکی تایبەتت هەبوو لە بەشی «چات لەگەڵ مامۆستا» بینووسیت بۆ م. ولید خالد علي.";
+
+            if (q.includes("نمرە") || q.includes("١٠٠") || q.includes("تێکڕا")) {
+                reply = "لە " + group.name + " کۆی نمرە لە ١٠٠ دابەش دەبێت بەسەر (٢٠ نمرەی ڕۆژانە + ٢٠ نمرەی کویز + ٦٠ نمرەی تاقیکردنەوە). ئێستا تێکڕای نمرەی پۆلەکە " + avgScore + " لە ١٠٠ـە.";
+            } else if (q.includes("قوتابی") || q.includes("ژمارە") || q.includes("لیست")) {
+                reply = "لە " + group.name + " ژمارەی قوتابیانی تۆمارکراو " + gData.students.length + " قوتابییە و دەتوانیت لە تابەکانی «لیستی قوتابیان» و «نمرەکان» وردەکاری هەر قوتابییەک ببینی.";
+            }
+
+            answerBox.innerHTML = `
+                <div class="p-4 rounded-xl bg-academy-goldSoft/80 border border-academy-gold/50 space-y-2">
+                    <div class="text-xs font-extrabold text-academy-navy flex items-center gap-1.5">
+                        <i class="fa-solid fa-robot text-academy-gold"></i>
+                        <span>وەڵامی یاریدەدەری زیرەک:</span>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed">${escapeHtml(reply)}</p>
+                </div>
+            `;
+        }
+
+        function sendChatMessage(e) {
+            e.preventDefault();
+            const gData = getGroupData();
+            const isTeacher = portalState.mode === "teacher" && isTeacherUnlocked();
+            const nameEl = document.getElementById("chat-sender-name");
+            const textEl = document.getElementById("chat-message-text");
+
+            const senderName = isTeacher ? portalData.teacherProfile.nameKu : (nameEl ? nameEl.value.trim() : "");
+            const messageText = textEl ? textEl.value.trim() : "";
+            if (!senderName || !messageText) return;
+
+            gData.chats.push({
+                id: "msg-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+                senderRole: isTeacher ? "teacher" : "student",
+                senderName: senderName,
+                text: messageText,
+                timestamp: getKurdishTimeLabel(),
+                reply: ""
+            });
+
+            savePortalData();
+            if (textEl) textEl.value = "";
+            renderBadges();
+            renderGroupsSidebar();
+            renderTabContent();
+            showToast("پەیامەکەت نێردرا.");
+        }
+
+        function saveTeacherReply(e, msgId) {
+            e.preventDefault();
+            if (!(portalState.mode === "teacher" && isTeacherUnlocked())) {
+                requestTeacherMode();
+                return;
+            }
+            const gData = getGroupData();
+            const input = e.target.querySelector(".teacher-reply-input");
+            const replyText = input ? input.value.trim() : "";
+            if (!replyText) return;
+
+            const item = gData.chats.find(m => m.id === msgId);
+            if (item) {
+                item.reply = replyText;
+                savePortalData();
+                renderTabContent();
+                showToast("وەڵامی مامۆستا پاشەکەوت کرا.");
+            }
+        }
+
+        function deleteChatMsg(msgId) {
+            if (!(portalState.mode === "teacher" && isTeacherUnlocked())) {
+                requestTeacherMode();
+                return;
+            }
+            const gData = getGroupData();
+            gData.chats = gData.chats.filter(m => m.id !== msgId);
+            savePortalData();
+            renderBadges();
+            renderGroupsSidebar();
+            renderTabContent();
+            showToast("پەیامەکە سڕایەوە.");
+        }
+
+        function renderAvatars() {
+            const headerWrap = document.getElementById("header-avatar-wrap");
+            const tabWrap = document.getElementById("tab-about-icon-wrap");
+            const hasImg = Boolean(TEACHER_IMAGE_URL && TEACHER_IMAGE_URL.trim());
+
+            if (headerWrap) {
+                const avatarEl = hasImg
+                    ? `<img src="${escapeHtml(TEACHER_IMAGE_URL.trim())}" alt="${escapeHtml(portalData.teacherProfile.nameKu)}" class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl object-cover object-top border-2 border-academy-gold shadow-lg bg-academy-navyDark">`
+                    : `<div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-academy-gold to-amber-700 flex items-center justify-center text-academy-navyDark font-extrabold text-base border-2 border-academy-gold shadow-lg">و.خ</div>`;
+                headerWrap.innerHTML = avatarEl + `<span title="پۆرتاڵی ئەکادیمی" class="w-5 h-5 rounded-lg bg-academy-gold text-academy-navyDark text-[10px] flex items-center justify-center shadow border border-white/70 absolute -bottom-1 -left-1"><i class="fa-solid fa-graduation-cap"></i></span>`;
+            }
+
+            if (tabWrap && hasImg) {
+                tabWrap.innerHTML = `
+                    <img src="${escapeHtml(TEACHER_IMAGE_URL.trim())}" alt="${escapeHtml(portalData.teacherProfile.nameKu)}" class="w-9 h-9 rounded-xl object-cover object-top border border-academy-gold/60">
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-academy-goldSoft text-academy-navy">پڕۆفایل</span>
+                `;
+            }
+        }
+
+        function renderHeaderMode() {
+            const isTeacher = portalState.mode === "teacher" && isTeacherUnlocked();
+            if (!isTeacher && portalState.mode === "teacher") portalState.mode = "student";
+
+            const badge = document.getElementById("role-badge");
+            const btnStudent = document.getElementById("btn-mode-student");
+            const btnTeacher = document.getElementById("btn-mode-teacher");
+            const sessionCard = document.getElementById("teacher-session-card");
+
+            if (isTeacher) {
+                badge.textContent = "بەشی مامۆستا";
+                btnTeacher.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-academy-gold text-academy-navyDark shadow-sm cursor-pointer";
+                btnStudent.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white cursor-pointer";
+                sessionCard.classList.remove("hidden");
+            } else {
+                badge.textContent = "دۆخی قوتابی";
+                btnStudent.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-academy-gold text-academy-navyDark shadow-sm cursor-pointer";
+                btnTeacher.className = "px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition flex items-center gap-1.5 text-slate-300 hover:text-white cursor-pointer";
+                sessionCard.classList.add("hidden");
+            }
+
+            const tabGradesLabel = document.getElementById("tab-grades-label");
+            const tabSubmissionsLabel = document.getElementById("tab-submissions-label");
+            if (tabGradesLabel) tabGradesLabel.textContent = isTeacher ? "نمرەکان (١٠٠)" : "نمرەکانم";
+            if (tabSubmissionsLabel) tabSubmissionsLabel.textContent = isTeacher ? "ئەرکە وەرگیراوەکان" : "ئەرکی ماڵەوە";
+        }
+
+        function renderGroupsSidebar() {
+            const list = document.getElementById("groups-list");
+            const countEl = document.getElementById("sidebar-group-count");
+            if (countEl) countEl.textContent = portalData.groups.length + " پۆل";
+
+            list.innerHTML = portalData.groups.map(group => {
+                const isActive = group.id === portalState.activeGroupId;
+                const gData = portalData.byGroup[group.id];
+                const stCount = gData.students.length;
+                const chatCount = gData.chats.length;
+                return `
+                    <button type="button" onclick="selectGroup('${group.id}')"
+                        class="w-full text-right px-2.5 py-2 rounded-xl border transition flex items-center justify-between gap-2 cursor-pointer ${
+                            isActive
+                                ? "bg-academy-goldSoft/90 border-academy-gold shadow-sm"
+                                : "bg-white border-slate-200/80 hover:border-academy-navy/40 hover:bg-slate-50"
+                        }">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-8 h-8 rounded-lg flex items-center justify-center text-xs shrink-0 ${
+                                isActive ? "bg-academy-navy text-academy-gold" : "bg-slate-100 text-slate-600"
+                            }">
+                                <i class="fa-solid ${group.icon}"></i>
+                            </div>
+                            <div class="truncate">
+                                <div class="font-bold text-xs text-slate-900 truncate">${escapeHtml(group.name)}</div>
+                                <div class="text-[10px] text-slate-500">${stCount} قوتابی • ${chatCount} پەیام</div>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-left text-[10px] shrink-0 ${isActive ? "text-academy-navy" : "text-slate-300"}"></i>
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function renderActiveGroupHeader() {
+            const group = getActiveGroup();
+            const gData = getGroupData();
+            document.getElementById("active-group-name").textContent = group.name;
+            document.getElementById("active-group-code").textContent = group.code;
+            document.getElementById("active-group-subtitle").textContent = group.subtitle;
+            document.getElementById("active-group-students").textContent = gData.students.length;
+            document.getElementById("active-group-icon").className = "fa-solid " + group.icon;
+        }
+
+        function renderBadges() {
+            const gData = getGroupData();
+            const map = {
+                "badge-posts-count": gData.posts.length,
+                "badge-files-count": gData.files.length,
+                "badge-submissions-count": gData.submissions.length,
+                "badge-chat-count": gData.chats.length,
+                "badge-roster-count": gData.students.length
+            };
+            Object.keys(map).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = map[id];
+            });
+        }
+
+        function renderTabStyles() {
+            const tabs = ["posts", "files", "about", "grades", "submissions", "chat", "ai", "roster", "settings"];
+            tabs.forEach(tab => {
+                const btn = document.getElementById("tab-" + tab);
+                if (!btn) return;
+                const isActive = portalState.activeTab === tab;
+                const base = "p-3 rounded-2xl border transition flex flex-col items-start justify-between gap-2.5 text-right cursor-pointer";
+                btn.className = isActive
+                    ? base + " bg-academy-navy text-white border-academy-navy shadow-sm"
+                    : base + " bg-white border-slate-200 text-slate-700 hover:border-academy-navy/40 hover:bg-slate-50";
+            });
+        }
+
+        function renderTabContent() {
+            const panel = document.getElementById("tab-content-panel");
+            const group = getActiveGroup();
+            const gData = getGroupData();
+            const isTeacher = portalState.mode === "teacher" && isTeacherUnlocked();
+
+            if (portalState.activeTab === "chat") {
+                renderChatView(panel, group, gData, isTeacher);
+            } else if (portalState.activeTab === "roster") {
+                renderRosterView(panel, group, gData, isTeacher);
+            } else if (portalState.activeTab === "grades") {
+                renderGradesView(panel, group, gData, isTeacher);
+            } else if (portalState.activeTab === "posts") {
+                renderPostsView(panel, group, gData, isTeacher);
+            } else if (portalState.activeTab === "files") {
+                renderFilesView(panel, group, gData, isTeacher);
+            } else if (portalState.activeTab === "submissions") {
+                renderSubmissionsView(panel, group, gData, isTeacher);
+            } else if (portalState.activeTab === "ai") {
+                renderAiView(panel, group);
+            } else if (portalState.activeTab === "about") {
+                renderAboutView(panel);
+            } else if (portalState.activeTab === "settings") {
+                renderSettingsView(panel, group, isTeacher);
+            }
+        }
+
+        function renderRosterView(panel, group, gData, isTeacher) {
+            const students = gData.students;
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900">لیستی قوتابیان — ${escapeHtml(group.name)}</h3>
+                            <p class="text-xs text-slate-500 mt-0.5">کۆی قوتابیانی تۆمارکراو: <strong>${students.length}</strong> قوتابی</p>
+                        </div>
+                        <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-100 text-slate-700">${escapeHtml(group.code)}</span>
+                    </div>
+
+                    ${isTeacher ? `
+                        <form onsubmit="addStudentToGroup(event)" class="p-3.5 rounded-xl bg-academy-goldSoft/60 border border-academy-gold/40 grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+                            <input id="new-student-name" type="text" required placeholder="ناوی سیانی قوتابی نوێ..."
+                                class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-academy-navy">
+                            <input id="new-student-daily" type="number" min="0" max="20" placeholder="ڕۆژانە (٢٠)"
+                                class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-academy-navy">
+                            <input id="new-student-quiz" type="number" min="0" max="20" placeholder="کویز (٢٠)"
+                                class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-academy-navy">
+                            <div class="flex gap-1.5">
+                                <input id="new-student-exam" type="number" min="0" max="60" placeholder="تاقیکردنەوە (٦٠)"
+                                    class="w-full px-2.5 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-academy-navy">
+                                <button type="submit" class="px-3 py-2 rounded-xl bg-academy-navy text-white text-xs font-bold shrink-0 cursor-pointer">
+                                    زیادکردن
+                                </button>
+                            </div>
+                        </form>
+                    ` : ""}
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                                    <th class="py-2.5 px-3 font-extrabold">#</th>
+                                    <th class="py-2.5 px-3 font-extrabold">کۆد</th>
+                                    <th class="py-2.5 px-3 font-extrabold">ناوی قوتابی</th>
+                                    <th class="py-2.5 px-3 font-extrabold">کۆی نمرە (١٠٠)</th>
+                                    <th class="py-2.5 px-3 font-extrabold">کردار</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${students.map(st => {
+                                    const total = calcTotalScore(st);
+                                    return `
+                                        <tr class="hover:bg-slate-50/70">
+                                            <td class="py-2.5 px-3 font-bold text-slate-500">${st.roll}</td>
+                                            <td class="py-2.5 px-3 font-mono text-xs text-slate-600">${escapeHtml(st.code)}</td>
+                                            <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(st.name)}</td>
+                                            <td class="py-2.5 px-3">
+                                                <span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${total >= 50 ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">
+                                                    ${total} / 100
+                                                </span>
+                                            </td>
+                                            <td class="py-2.5 px-3 flex items-center gap-2">
+                                                <button type="button" onclick="selectStudentForReport('${escapeHtml(st.id)}'); switchTab('grades');"
+                                                    class="px-2.5 py-1 rounded-lg bg-sky-50 text-sky-700 hover:bg-sky-100 text-xs font-bold cursor-pointer">
+                                                    بینینی نمرە
+                                                </button>
+                                                ${isTeacher ? `
+                                                    <button type="button" onclick="deleteStudentFromGroup('${escapeHtml(st.id)}')"
+                                                        class="px-2 py-1 rounded-lg bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-bold cursor-pointer">
+                                                        سڕینەوە
+                                                    </button>
+                                                ` : ""}
+                                            </td>
+                                        </tr>
+                                    `;
+                                }).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderGradesView(panel, group, gData, isTeacher) {
+            const students = gData.students;
+            const selectedId = portalState.selectedStudentId || (students[0] ? students[0].id : "");
+            const activeStudent = students.find(s => s.id === selectedId) || students[0];
+
+            panel.innerHTML = `
+                <div class="space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900">
+                                ${isTeacher ? "تۆمار و نمرەی قوتابیان (١٠٠)" : "نمرەکانی قوتابیان — پشکنینی نمرە"} — ${escapeHtml(group.name)}
+                            </h3>
+                            <p class="text-xs text-slate-500 mt-0.5">دابەشکردنی نمرە: ڕۆژانە (٢٠) + کویز (٢٠) + تاقیکردنەوە (٦٠) = ١٠٠</p>
+                        </div>
+                    </div>
+
+                    ${activeStudent ? `
+                        <div class="p-4 rounded-2xl bg-academy-goldSoft/60 border border-academy-gold/40 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <label class="text-xs font-extrabold text-academy-navy">هەڵبژاردنی قوتابی بۆ بینینی کارنامەی نمرە:</label>
+                                <select onchange="selectStudentForReport(this.value)"
+                                    class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm font-bold text-slate-800 outline-none focus:border-academy-navy">
+                                    ${students.map(s => `<option value="${escapeHtml(s.id)}" ${s.id === activeStudent.id ? "selected" : ""}>${s.roll}. ${escapeHtml(s.name)} (${escapeHtml(s.code)})</option>`).join("")}
+                                </select>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
+                                <div class="p-3 rounded-xl bg-white border border-slate-200/80 text-center">
+                                    <div class="text-[11px] text-slate-500 font-bold">ڕۆژانە (٢٠)</div>
+                                    <div class="text-base font-extrabold text-slate-900 mt-0.5">${activeStudent.daily}</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white border border-slate-200/80 text-center">
+                                    <div class="text-[11px] text-slate-500 font-bold">کویز (٢٠)</div>
+                                    <div class="text-base font-extrabold text-slate-900 mt-0.5">${activeStudent.quiz}</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-white border border-slate-200/80 text-center">
+                                    <div class="text-[11px] text-slate-500 font-bold">تاقیکردنەوە (٦٠)</div>
+                                    <div class="text-base font-extrabold text-slate-900 mt-0.5">${activeStudent.exam}</div>
+                                </div>
+                                <div class="p-3 rounded-xl bg-academy-navy text-white text-center">
+                                    <div class="text-[11px] text-academy-goldLight font-bold">کۆی گشتی (١٠٠)</div>
+                                    <div class="text-base font-extrabold mt-0.5">${calcTotalScore(activeStudent)}</div>
+                                </div>
+                            </div>
+                        </div>
+                    ` : ""}
+
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-right border-collapse text-xs sm:text-sm">
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-slate-700">
+                                    <th class="py-2.5 px-3 font-extrabold">#</th>
+                                    <th class="py-2.5 px-3 font-extrabold">ناوی قوتابی</th>
+                                    <th class="py-2.5 px-3 font-extrabold">ڕۆژانە (٢٠)</th>
+                                    <th class="py-2.5 px-3 font-extrabold">کویز (٢٠)</th>
+                                    <th class="py-2.5 px-3 font-extrabold">تاقیکردنەوە (٦٠)</th>
+                                    <th class="py-2.5 px-3 font-extrabold">کۆی گشتی</th>
+                                    ${isTeacher ? `<th class="py-2.5 px-3 font-extrabold">پاشەکەوت</th>` : ""}
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                ${students.map(st => {
+                                    const total = calcTotalScore(st);
+                                    return `
+                                        <tr class="hover:bg-slate-50/70">
+                                            <td class="py-2.5 px-3 font-bold text-slate-500">${st.roll}</td>
+                                            <td class="py-2.5 px-3 font-bold text-slate-900">${escapeHtml(st.name)}</td>
+                                            ${isTeacher ? `
+                                                <td class="py-2 px-2"><input type="number" min="0" max="20" value="${st.daily}" class="mark-daily w-16 px-2 py-1 rounded border border-slate-300 text-xs bg-white"></td>
+                                                <td class="py-2 px-2"><input type="number" min="0" max="20" value="${st.quiz}" class="mark-quiz w-16 px-2 py-1 rounded border border-slate-300 text-xs bg-white"></td>
+                                                <td class="py-2 px-2"><input type="number" min="0" max="60" value="${st.exam}" class="mark-exam w-16 px-2 py-1 rounded border border-slate-300 text-xs bg-white"></td>
+                                                <td class="py-2.5 px-3 font-extrabold text-academy-navy">${total}</td>
+                                                <td class="py-2 px-2">
+                                                    <form onsubmit="updateStudentMarks(event, '${escapeHtml(st.id)}')">
+                                                        <button type="submit" class="px-2.5 py-1 rounded-lg bg-academy-navy text-white text-xs font-bold cursor-pointer">خەزن</button>
+                                                    </form>
+                                                </td>
+                                            ` : `
+                                                <td class="py-2.5 px-3">${st.daily}</td>
+                                                <td class="py-2.5 px-3">${st.quiz}</td>
+                                                <td class="py-2.5 px-3">${st.exam}</td>
+                                                <td class="py-2.5 px-3"><span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold ${total >= 50 ? "bg-emerald-50 text-emerald-700" : "bg-amber-50 text-amber-700"}">${total} / 100</span></td>
+                                            `}
+                                        </tr>
+                                    `;
+                                }).join("")}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderPostsView(panel, group, gData, isTeacher) {
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <h3 class="text-base font-extrabold text-slate-900">وانە و ڤیدیۆکان — ${escapeHtml(group.name)}</h3>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-academy-goldSoft text-academy-navy">${gData.posts.length} بابەت</span>
+                    </div>
+
+                    ${isTeacher ? `
+                        <form onsubmit="addLessonPost(event)" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                            <div class="text-xs font-extrabold text-academy-navy">زیادکردنی وانە یان ڤیدیۆی نوێ</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <input id="post-title" type="text" required placeholder="ناونیشانی وانە..."
+                                    class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-academy-navy">
+                                <select id="post-type" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-bold outline-none focus:border-academy-navy">
+                                    <option value="وانە">وانە</option>
+                                    <option value="ڤیدیۆ">ڤیدیۆ</option>
+                                    <option value="ئاگاداری">ئاگاداری</option>
+                                </select>
+                            </div>
+                            <input id="post-video" type="url" placeholder="بەستەری ڤیدیۆ (ئارەزوومەندانە - YouTube / Drive)..."
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-academy-navy" dir="ltr">
+                            <textarea id="post-summary" rows="2" required placeholder="پوختە یان شیکردنەوەی وانەکە بنووسە..."
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-academy-navy"></textarea>
+                            <div class="flex justify-end">
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-academy-navy text-white text-xs font-bold cursor-pointer">بڵاوکردنەوە</button>
+                            </div>
+                        </form>
+                    ` : ""}
+
+                    <div class="space-y-3">
+                        ${gData.posts.length === 0 ? `
+                            <div class="text-center py-8 text-slate-400 text-xs sm:text-sm border border-dashed border-slate-200 rounded-xl">
+                                هێشتا هیچ وانەیەک بۆ ئەم پۆلە تۆمار نەکراوە.
+                            </div>
+                        ` : gData.posts.map(p => `
+                            <div class="p-4 rounded-xl border border-slate-200/90 bg-slate-50/50 space-y-2">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-academy-navy text-academy-goldLight">${escapeHtml(p.type)}</span>
+                                        <h4 class="text-sm font-extrabold text-slate-900">${escapeHtml(p.title)}</h4>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[11px] text-slate-400">${escapeHtml(p.date)}</span>
+                                        ${isTeacher ? `<button type="button" onclick="deleteLessonPost('${escapeHtml(p.id)}')" class="text-xs text-rose-600 font-bold cursor-pointer">سڕینەوە</button>` : ""}
+                                    </div>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(p.summary)}</p>
+                                ${p.videoUrl ? `<a href="${escapeHtml(p.videoUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 hover:underline"><i class="fa-solid fa-play-circle"></i> کردنەوەی ڤیدیۆ</a>` : ""}
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderFilesView(panel, group, gData, isTeacher) {
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <h3 class="text-base font-extrabold text-slate-900">فایل و مەلزەمەکان — ${escapeHtml(group.name)}</h3>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700">${gData.files.length} فایل</span>
+                    </div>
+
+                    ${isTeacher ? `
+                        <form onsubmit="addCourseFile(event)" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                            <div class="text-xs font-extrabold text-academy-navy">زیادکردنی فایل یان مەلزەمەی نوێ</div>
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                                <input id="file-title" type="text" required placeholder="ناوی فایل یان مەلزەمە..."
+                                    class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-academy-navy">
+                                <select id="file-category" class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white font-bold outline-none focus:border-academy-navy">
+                                    <option value="مەلزەمە PDF">مەلزەمە PDF</option>
+                                    <option value="پوختە">پوختە</option>
+                                    <option value="تاقیکردنەوە">تاقیکردنەوە</option>
+                                </select>
+                            </div>
+                            <input id="file-url" type="url" placeholder="بەستەری داونلۆد یان بینینی فایل (ئارەزوومەندانە)..."
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-academy-navy" dir="ltr">
+                            <input id="file-note" type="text" placeholder="تێبینی کورت دەربارەی فایلەکە..."
+                                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-academy-navy">
+                            <div class="flex justify-end">
+                                <button type="submit" class="px-4 py-2 rounded-xl bg-academy-navy text-white text-xs font-bold cursor-pointer">زیادکردنی فایل</button>
+                            </div>
+                        </form>
+                    ` : ""}
+
+                    <div class="space-y-3">
+                        ${gData.files.length === 0 ? `
+                            <div class="text-center py-8 text-slate-400 text-xs sm:text-sm border border-dashed border-slate-200 rounded-xl">
+                                هیچ فایلێک بۆ ئەم پۆلە تۆمار نەکراوە.
+                            </div>
+                        ` : gData.files.map(f => `
+                            <div class="p-4 rounded-xl border border-slate-200/90 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                                <div class="space-y-1">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700">${escapeHtml(f.category)}</span>
+                                        <h4 class="text-sm font-extrabold text-slate-900">${escapeHtml(f.title)}</h4>
+                                    </div>
+                                    ${f.note ? `<p class="text-xs text-slate-600">${escapeHtml(f.note)}</p>` : ""}
+                                    <div class="text-[11px] text-slate-400">${escapeHtml(f.date)}</div>
+                                </div>
+                                <div class="flex items-center gap-2 shrink-0">
+                                    ${f.url ? `<a href="${escapeHtml(f.url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">کردنەوە</a>` : `<span class="text-xs text-slate-400">بێ بەستەر</span>`}
+                                    ${isTeacher ? `<button type="button" onclick="deleteCourseFile('${escapeHtml(f.id)}')" class="px-2.5 py-1.5 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold cursor-pointer">سڕینەوە</button>` : ""}
+                                </div>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderSubmissionsView(panel, group, gData, isTeacher) {
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <h3 class="text-base font-extrabold text-slate-900">
+                            ${isTeacher ? "ئەرکە وەرگیراوەکان" : "ناردنی ئەرکی ماڵەوە"} — ${escapeHtml(group.name)}
+                        </h3>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-50 text-amber-700">${gData.submissions.length} ئەرک</span>
+                    </div>
+
+                    <form onsubmit="submitStudentHomework(event)" class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                        <div class="text-xs font-extrabold text-academy-navy">ناردنی ئەرکێکی نوێ</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <input id="hw-student-name" type="text" required placeholder="ناوی قوتابی..."
+                                class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-academy-navy">
+                            <input id="hw-title" type="text" required placeholder="ناونیشانی ئەرک یان ڕاهێنان..."
+                                class="px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-academy-navy">
+                        </div>
+                        <textarea id="hw-content" rows="2" required placeholder="وەڵام یان تێبینی ئەرکەکە بنووسە..."
+                            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white outline-none focus:border-academy-navy"></textarea>
+                        <div class="flex justify-end">
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-academy-navy text-white text-xs font-bold cursor-pointer">ناردنی ئەرک</button>
+                        </div>
+                    </form>
+
+                    <div class="space-y-2.5">
+                        ${gData.submissions.map(s => `
+                            <div class="p-3.5 rounded-xl border border-slate-200 bg-white space-y-1.5">
+                                <div class="flex items-center justify-between gap-2">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-xs font-extrabold text-slate-900">${escapeHtml(s.studentName)}</span>
+                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-50 text-amber-700">${escapeHtml(s.assignmentTitle)}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-[11px] text-slate-400">${escapeHtml(s.date)}</span>
+                                        ${isTeacher ? `<button type="button" onclick="deleteSubmissionItem('${escapeHtml(s.id)}')" class="text-xs text-rose-600 font-bold cursor-pointer">سڕینەوە</button>` : ""}
+                                    </div>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-700">${escapeHtml(s.content)}</p>
+                            </div>
+                        `).join("")}
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAiView(panel, group) {
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                            <i class="fa-solid fa-robot text-academy-gold"></i>
+                            <span>یاریدەدەری AI — ${escapeHtml(group.name)}</span>
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">پرسیارێک دەربارەی دابەشکردنی نمرە، ژمارەی قوتابیان، یان شێوازی خوێندن بنووسە.</p>
+                    </div>
+                    <form onsubmit="askAiAssistant(event)" class="flex flex-col sm:flex-row gap-2.5">
+                        <input id="ai-question-input" type="text" required placeholder="بۆ نموونە: نمرەکان چۆن دابەش دەکرێن یان تێکڕای پۆل چەندە؟"
+                            class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm bg-slate-50 focus:bg-white outline-none focus:border-academy-navy">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-academy-navy text-white text-xs sm:text-sm font-bold cursor-pointer">پرسیار بکە</button>
+                    </form>
+                    <div id="ai-answer-box">
+                        <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">
+                            پرسیارەکەت بنووسە بۆ وەرگرتنی یارمەتی خێرا سەبارەت بە <strong>${escapeHtml(group.name)}</strong>.
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAboutView(panel) {
+            const prof = portalData.teacherProfile;
+            const hasImg = Boolean(TEACHER_IMAGE_URL && TEACHER_IMAGE_URL.trim());
+            const aboutAvatar = hasImg
+                ? `<img src="${escapeHtml(TEACHER_IMAGE_URL.trim())}" alt="${escapeHtml(prof.nameKu)}" class="w-20 h-20 rounded-2xl object-cover object-top border-2 border-academy-gold shadow shrink-0">`
+                : `<div class="w-20 h-20 rounded-2xl bg-academy-navy text-academy-goldLight flex items-center justify-center text-2xl font-extrabold shadow shrink-0">و.خ</div>`;
+
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-4 border-b border-slate-100">
+                        ${aboutAvatar}
+                        <div>
+                            <h3 class="text-lg font-extrabold text-slate-900">${escapeHtml(prof.nameKu)} <span class="text-sm font-medium text-slate-500" dir="ltr">(${escapeHtml(prof.nameEn)})</span></h3>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-1">مامۆستا لە <strong>${escapeHtml(prof.school)}</strong></p>
+                            <span class="inline-block mt-2 text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-academy-goldSoft text-academy-navy border border-academy-gold/40">
+                                ${escapeHtml(prof.roleTitle)}
+                            </span>
+                        </div>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(prof.bio)}</p>
+                </div>
+            `;
+        }
+
+        function renderSettingsView(panel, group, isTeacher) {
+            if (!isTeacher) {
+                panel.innerHTML = `
+                    <div class="text-center py-10 space-y-3">
+                        <p class="text-sm font-bold text-slate-800">ئەم بەشە تایبەتە بە مامۆستا.</p>
+                        <button type="button" onclick="requestTeacherMode()" class="px-4 py-2 rounded-xl bg-academy-navy text-white text-xs font-bold cursor-pointer">
+                            چوونەژوورەوە بە کۆدی مامۆستا
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            const prof = portalData.teacherProfile;
+            panel.innerHTML = `
+                <div class="space-y-5">
+                    <div class="border-b border-slate-100 pb-3">
+                        <h3 class="text-base font-extrabold text-slate-900">ڕێکخستنی مامۆستا — ${escapeHtml(group.name)}</h3>
+                        <p class="text-xs text-slate-500 mt-0.5">دەستکاریکردنی زانیارییەکانی پڕۆفایل و بەڕێوەبردنی داتای پۆرتاڵ.</p>
+                    </div>
+
+                    <form onsubmit="saveTeacherProfileForm(event)" class="space-y-3">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">ناوی مامۆستا (کوردی)</label>
+                                <input id="prof-name-ku" type="text" value="${escapeHtml(prof.nameKu)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">ناوی مامۆستا (ئینگلیزی)</label>
+                                <input id="prof-name-en" type="text" value="${escapeHtml(prof.nameEn)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white" dir="ltr">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">ناوی قوتابخانە</label>
+                            <input id="prof-school" type="text" value="${escapeHtml(prof.school)}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">پێشەکی و دەربارەی مامۆستا</label>
+                            <textarea id="prof-bio" rows="3" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs bg-white">${escapeHtml(prof.bio)}</textarea>
+                        </div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+                            <button type="button" onclick="resetAllPortalData()" class="px-3.5 py-2 rounded-xl bg-rose-50 text-rose-700 hover:bg-rose-100 text-xs font-bold cursor-pointer">
+                                گەڕاندنەوەی داتاکان بۆ بنەڕەت
+                            </button>
+                            <button type="submit" class="px-4 py-2 rounded-xl bg-academy-navy text-white text-xs font-bold cursor-pointer">
+                                پاشەکەوتکردنی گۆڕانکارییەکان
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+        }
+
+        function renderChatView(panel, group, gData, isTeacher) {
+            const messages = gData.chats || [];
+
+            panel.innerHTML = `
+                <div class="space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                        <div>
+                            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-comments text-indigo-600"></i>
+                                <span>چات لەگەڵ مامۆستا — ${escapeHtml(group.name)}</span>
+                            </h3>
+                            <p class="text-[11px] text-slate-500 mt-0.5">
+                                پەیامەکانی ئەم پۆلە لێرەدا دەبینرێن و مامۆستا دەتوانێت وەڵامیان بداتەوە.
+                            </p>
+                        </div>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700">${messages.length} پەیام</span>
+                    </div>
+
+                    <div class="space-y-3 max-h-96 overflow-y-auto p-1">
+                        ${messages.length === 0 ? `
+                            <div class="text-center py-8 text-slate-400 text-xs sm:text-sm border border-dashed border-slate-200 rounded-xl">
+                                هێشتا هیچ پەیامێک لەم پۆلەدا نەنێردراوە. پرسیارەکەت بنووسە!
+                            </div>
+                        ` : messages.map(m => {
+                            const isFromTeacher = m.senderRole === "teacher";
+                            return `
+                                <div class="p-3.5 rounded-xl border ${isFromTeacher ? "bg-academy-goldSoft/80 border-academy-gold/50" : "bg-slate-50/80 border-slate-200"} space-y-2">
+                                    <div class="flex items-center justify-between gap-2">
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <span class="text-xs font-bold ${isFromTeacher ? "text-academy-navy" : "text-slate-900"}">${escapeHtml(m.senderName)}</span>
+                                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${isFromTeacher ? "bg-academy-navy text-academy-goldLight" : "bg-white text-slate-600 border border-slate-200"}">
+                                                ${isFromTeacher ? "مامۆستا" : "قوتابی"}
+                                            </span>
+                                            ${m.timestamp ? `<span class="text-[10px] text-slate-400">${escapeHtml(m.timestamp)}</span>` : ""}
+                                        </div>
+                                        ${isTeacher ? `
+                                            <button type="button" onclick="deleteChatMsg('${escapeHtml(m.id)}')" title="سڕینەوەی پەیام"
+                                                class="text-slate-400 hover:text-rose-600 text-xs px-1.5 py-0.5 rounded transition cursor-pointer">
+                                                <i class="fa-solid fa-trash-can"></i>
+                                            </button>
+                                        ` : ""}
+                                    </div>
+
+                                    <p class="text-xs sm:text-sm text-slate-800 leading-relaxed whitespace-pre-line">${escapeHtml(m.text)}</p>
+
+                                    ${m.reply ? `
+                                        <div class="mr-3 sm:mr-5 p-2.5 rounded-xl bg-white border-r-4 border-academy-navy text-xs space-y-0.5">
+                                            <div class="font-bold text-academy-navy">وەڵامی ${escapeHtml(portalData.teacherProfile.nameKu)}:</div>
+                                            <p class="text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(m.reply)}</p>
+                                        </div>
+                                    ` : (isTeacher && !isFromTeacher ? `
+                                        <form onsubmit="saveTeacherReply(event, '${escapeHtml(m.id)}')" class="flex items-center gap-2 pt-1">
+                                            <input type="text" required placeholder="وەڵامی پرسیاری قوتابی بنووسە..."
+                                                class="teacher-reply-input flex-1 px-3 py-1.5 rounded-lg border border-slate-300 text-xs bg-white outline-none focus:border-academy-navy">
+                                            <button type="submit" class="px-3 py-1.5 rounded-lg bg-academy-navy hover:bg-academy-navyLight text-white text-xs font-bold transition shrink-0 cursor-pointer">
+                                                وەڵامدانەوە
+                                            </button>
+                                        </form>
+                                    ` : "")}
+                                </div>
+                            `;
+                        }).join("")}
+                    </div>
+
+                    <form onsubmit="sendChatMessage(event)" class="pt-3 border-t border-slate-100 space-y-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <input id="chat-sender-name" type="text" required
+                                value="${isTeacher ? escapeHtml(portalData.teacherProfile.nameKu) : ""}"
+                                ${isTeacher ? "readonly" : ""}
+                                placeholder="${isTeacher ? escapeHtml(portalData.teacherProfile.nameKu) : "ناوی سیانی قوتابی..."}"
+                                class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm ${isTeacher ? "bg-slate-100 font-bold text-academy-navy" : "bg-white"} outline-none focus:border-academy-navy">
+                            <input id="chat-message-text" type="text" required
+                                placeholder="پەیام یان پرسیارەکەت بۆ مامۆستا بنووسە..."
+                                class="sm:col-span-2 px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-white outline-none focus:border-academy-navy">
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="submit"
+                                class="px-4 py-2 rounded-xl bg-academy-navy hover:bg-academy-navyLight text-white text-xs sm:text-sm font-bold transition flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>ناردنی پەیام</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+        }
+
+        function renderAll() {
+            renderAvatars();
+            renderHeaderMode();
+            renderGroupsSidebar();
+            renderActiveGroupHeader();
+            renderBadges();
+            renderTabStyles();
+            renderTabContent();
+        }
+
+        renderAll();
+    </script>
+</body>
+</html>
