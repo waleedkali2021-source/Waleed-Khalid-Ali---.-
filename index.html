@@ -35,19 +35,20 @@
         .folder-card:hover { border-color:#c59b27; }
         .folder-card.active { background:#fbf6e6; border-color:#c59b27; box-shadow:0 0 0 3px rgba(197,155,39,.2); }
 
-        .gateway-bg { position: relative; background: #0f2942; overflow: hidden; }
+        .gateway-bg { position: relative; background: #0b2036; overflow: hidden; }
         .gateway-bg::before {
             content: ''; position: fixed; inset: 0;
-            background-image: url('teacher.jpg'); background-size: cover; background-position: center 20%;
-            opacity: 0.22; filter: saturate(1.1) contrast(1.05); pointer-events: none; z-index: 0;
+            background-image: url('teacher.jpg'); background-size: cover; background-position: center 18%;
+            opacity: 0.28; filter: saturate(1.15) contrast(1.08); pointer-events: none; z-index: 0;
         }
         .gateway-bg::after {
             content: ''; position: fixed; inset: 0;
             background:
-                linear-gradient(135deg, rgba(15,41,66,0.82) 0%, rgba(15,41,66,0.68) 50%, rgba(9,27,45,0.86) 100%),
+                linear-gradient(160deg, rgba(9,27,45,0.86) 0%, rgba(15,41,66,0.72) 55%, rgba(9,27,45,0.90) 100%),
                 url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect width='900' height='200' fill='%23d81e05'/%3E%3Crect y='200' width='900' height='200' fill='%23ffffff'/%3E%3Crect y='400' width='900' height='200' fill='%23007a3d'/%3E%3Cg transform='translate(450,300)' fill='%23efc000'%3E%3Ccircle r='78'/%3E%3Cg id='r'%3E%3Cpolygon points='0,-78 14,-195 -14,-195'/%3E%3C/g%3E%3Cuse href='%23r' transform='rotate(17.14)'/%3E%3Cuse href='%23r' transform='rotate(34.28)'/%3E%3Cuse href='%23r' transform='rotate(51.42)'/%3E%3Cuse href='%23r' transform='rotate(68.57)'/%3E%3Cuse href='%23r' transform='rotate(85.71)'/%3E%3Cuse href='%23r' transform='rotate(102.85)'/%3E%3Cuse href='%23r' transform='rotate(120)'/%3E%3Cuse href='%23r' transform='rotate(137.14)'/%3E%3Cuse href='%23r' transform='rotate(154.28)'/%3E%3Cuse href='%23r' transform='rotate(171.42)'/%3E%3Cuse href='%23r' transform='rotate(188.57)'/%3E%3Cuse href='%23r' transform='rotate(205.71)'/%3E%3Cuse href='%23r' transform='rotate(222.85)'/%3E%3Cuse href='%23r' transform='rotate(240)'/%3E%3Cuse href='%23r' transform='rotate(257.14)'/%3E%3Cuse href='%23r' transform='rotate(274.28)'/%3E%3Cuse href='%23r' transform='rotate(291.42)'/%3E%3Cuse href='%23r' transform='rotate(308.57)'/%3E%3Cuse href='%23r' transform='rotate(325.71)'/%3E%3Cuse href='%23r' transform='rotate(342.85)'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;
-            background-blend-mode: overlay, normal; opacity: 0.34; pointer-events: none; z-index: 0;
+            background-blend-mode: overlay, normal; opacity: 0.28; pointer-events: none; z-index: 0;
         }
+        .kurd-flag-bar { height: 6px; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #d81e05 0% 33.3%, #ffffff 33.3% 66.6%, #007a3d 66.6% 100%); }
         .gateway-bg > * { position: relative; z-index: 1; }
     </style>
 </head>
@@ -57,12 +58,16 @@
 
     <div id="gateway" class="fixed inset-0 z-40 gateway-bg overflow-y-auto p-4 flex items-center justify-center">
         <div class="max-w-2xl w-full space-y-6 my-auto">
-            <div class="text-center text-white space-y-2">
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-academy-gold to-amber-600 text-academy-navyDark flex items-center justify-center text-3xl mx-auto shadow-xl">
-                    <i class="fa-solid fa-building-columns"></i>
+            <div class="bg-academy-navyDark/75 backdrop-blur-md border border-academy-gold/40 rounded-3xl p-6 text-center text-white space-y-3 shadow-2xl">
+                <div class="kurd-flag-bar max-w-xs mx-auto"></div>
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-academy-gold to-amber-500 text-academy-navyDark flex items-center justify-center text-3xl mx-auto shadow-xl">
+                    <i class="fa-solid fa-graduation-cap"></i>
                 </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold">پۆرتاڵی ئەکادیمی — ئامادەیی چەمەی تێکەڵاو</h1>
-                <p class="text-sm text-academy-goldLight font-bold">م. وەلید خالد عەلی (Waleed Khalid Ali)</p>
+                <div class="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-academy-gold/20 text-academy-goldLight border border-academy-gold/30">
+                    هەرێمی کوردستان • هەولێر • پرۆگرامی Sunrise
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">پۆرتاڵی ئەکادیمی — ئامادەیی چەمەی تێکەڵاو</h1>
+                <p class="text-sm sm:text-base text-academy-goldLight font-bold">م. وەلید خالد عەلی (Waleed Khalid Ali)</p>
             </div>
             <div id="gw-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <button type="button" onclick="openStudentLogin()" class="bg-white/95 backdrop-blur rounded-3xl p-7 text-center shadow-2xl hover:border-academy-gold border-2 border-transparent transition space-y-2">
@@ -160,16 +165,114 @@
     "11sA": [
       { "id": "11sA-1", "name": "اسماء خضر جابر خضر", "pin": "1101", "g10a": 2, "g20": 3, "g10b": 5, "g60": "" },
       { "id": "11sA-2", "name": "اسماء احمد رزۆ محمد", "pin": "1102", "g10a": 3, "g20": 4, "g10b": 5, "g60": "" },
-      { "id": "11sA-3", "name": "اهوان ازاد علی حدی", "pin": "1103", "g10a": 5, "g20": 1, "g10b": 4, "g60": "" }
+      { "id": "11sA-3", "name": "اهوان ازاد علی حدی", "pin": "1103", "g10a": 5, "g20": 1, "g10b": 4, "g60": "" },
+      { "id": "11sA-4", "name": "ایلاف عبدالصمد نادر خلیل", "pin": "1104", "g10a": 3, "g20": 4, "g10b": 6, "g60": "" },
+      { "id": "11sA-5", "name": "بسمه فاخر عبدالرحمن مصطفی", "pin": "1105", "g10a": 6, "g20": 3, "g10b": 5, "g60": "" },
+      { "id": "11sA-6", "name": "خواستي وزیر ابراهیم باس", "pin": "1106", "g10a": 7, "g20": 12, "g10b": 7, "g60": "" },
+      { "id": "11sA-7", "name": "خولە جمیل حدی حمو", "pin": "1107", "g10a": 7, "g20": 7, "g10b": 5, "g60": "" },
+      { "id": "11sA-8", "name": "دلقین دلشاد عزیز محمد", "pin": "1108", "g10a": 4, "g20": 3, "g10b": 6, "g60": "" },
+      { "id": "11sA-9", "name": "دنیا احمد رزۆ محمد", "pin": "1109", "g10a": 8, "g20": 11, "g10b": 8, "g60": "" },
+      { "id": "11sA-10", "name": "رحمة ارسلان عجيل احمد", "pin": "1110", "g10a": 8, "g20": 10, "g10b": 6, "g60": "" },
+      { "id": "11sA-11", "name": "زیلان جعفر احمد خضر", "pin": "1111", "g10a": 2, "g20": 3, "g10b": 6, "g60": "" },
+      { "id": "11sA-12", "name": "زیتون بهجت حاجی عبدالله", "pin": "1112", "g10a": 5, "g20": 10, "g10b": 8, "g60": "" },
+      { "id": "11sA-13", "name": "سعدیة حاتم حسن علی", "pin": "1113", "g10a": 2, "g20": 2, "g10b": 5, "g60": "" },
+      { "id": "11sA-14", "name": "سمیه محسن جبرائیل احمد", "pin": "1114", "g10a": 4, "g20": 1, "g10b": 7, "g60": "" },
+      { "id": "11sA-15", "name": "سهی عزالدین ادهم حسن", "pin": "1115", "g10a": 8, "g20": 15, "g10b": 9, "g60": "" },
+      { "id": "11sA-16", "name": "سۆما فرحان بابەكاصۆر ابراهیم", "pin": "1116", "g10a": 10, "g20": 12, "g10b": 8, "g60": "" },
+      { "id": "11sA-17", "name": "شرین محمد جابر خضر", "pin": "1117", "g10a": 4, "g20": 6, "g10b": 5, "g60": "" },
+      { "id": "11sA-18", "name": "شفاء رضوان حاجی ملا", "pin": "1118", "g10a": 5, "g20": 9, "g10b": 6, "g60": "" },
+      { "id": "11sA-19", "name": "شوخان رضوان مقدید حمو", "pin": "1119", "g10a": 3, "g20": 7, "g10b": 6, "g60": "" },
+      { "id": "11sA-20", "name": "عائشه زبیر حمد نعمت", "pin": "1120", "g10a": 2, "g20": 5, "g10b": 5, "g60": "" },
+      { "id": "11sA-21", "name": "فاطمة ایاس شیرزاد ابراهیم", "pin": "1121", "g10a": 3, "g20": 6, "g10b": 7, "g60": "" },
+      { "id": "11sA-22", "name": "فاطمة محمد احمد رزۆ", "pin": "1122", "g10a": 6, "g20": 8, "g10b": 6, "g60": "" },
+      { "id": "11sA-23", "name": "کنار عبدالباري مجید خضر", "pin": "1123", "g10a": 4, "g20": 2, "g10b": 5, "g60": "" },
+      { "id": "11sA-24", "name": "منار مهدي زۆرابک محمد", "pin": "1124", "g10a": 4, "g20": 6, "g10b": 7, "g60": "" },
+      { "id": "11sA-25", "name": "منال عبدالباري مجید خضر", "pin": "1125", "g10a": 3, "g20": 5, "g10b": 7, "g60": "" },
+      { "id": "11sA-26", "name": "منسی راکان محمدراضی عزیز", "pin": "1126", "g10a": 9, "g20": 10, "g10b": 7, "g60": "" },
+      { "id": "11sA-27", "name": "مهریفان محمدامین کمال محمدامین", "pin": "1127", "g10a": 2, "g20": 6, "g10b": 6, "g60": "" },
+      { "id": "11sA-28", "name": "ندى محمد حسن محمد", "pin": "1128", "g10a": 7, "g20": 2, "g10b": 6, "g60": "" },
+      { "id": "11sA-29", "name": "نشتیان محي الدین عزیز شمزین", "pin": "1129", "g10a": 6, "g20": 6, "g10b": 7, "g60": "" },
+      { "id": "11sA-30", "name": "هیلین غدیر ملا رسول", "pin": "1130", "g10a": 7, "g20": 6, "g10b": 5, "g60": "" },
+      { "id": "11sA-31", "name": "واجدة محمد احمد رزۆ", "pin": "1131", "g10a": 7, "g20": 14, "g10b": 8, "g60": "" }
     ],
     "12sB": [
-      { "id": "12sB-1", "name": "احمد نجاة درویش احمد", "pin": "1201", "g10a": 10, "g20": 19, "g10b": 10, "g60": "" }
+      { "id": "12sB-1", "name": "احمد نجاة درویش احمد", "pin": "1201", "g10a": 10, "g20": 19, "g10b": 10, "g60": "" },
+      { "id": "12sB-2", "name": "ایوب سرور عزیز احمد", "pin": "1202", "g10a": 7, "g20": 5, "g10b": 6, "g60": "" },
+      { "id": "12sB-3", "name": "دیندار بکر صالح رشید", "pin": "1203", "g10a": 7, "g20": 6, "g10b": 5, "g60": "" },
+      { "id": "12sB-4", "name": "رهژل احمد حاجی محمد", "pin": "1204", "g10a": 8, "g20": 11, "g10b": 10, "g60": "" },
+      { "id": "12sB-5", "name": "عزیز حاتم حسن علی", "pin": "1205", "g10a": 7, "g20": 8, "g10b": 6, "g60": "" },
+      { "id": "12sB-6", "name": "علی نهرۆ حسین رمضان", "pin": "1206", "g10a": 7, "g20": 6, "g10b": 7, "g60": "" },
+      { "id": "12sB-7", "name": "عمران میفان هشام عزیز", "pin": "1207", "g10a": 9, "g20": 13, "g10b": 9, "g60": "" },
+      { "id": "12sB-8", "name": "غزوان عزت ادریس نعمان", "pin": "1208", "g10a": 7, "g20": 6, "g10b": 4, "g60": "" },
+      { "id": "12sB-9", "name": "لیهات غربی خیرالدین احمد", "pin": "1209", "g10a": 8, "g20": 11, "g10b": 7, "g60": "" },
+      { "id": "12sB-10", "name": "محمد خالد فتاح حمو", "pin": "1210", "g10a": 7, "g20": 9, "g10b": 7, "g60": "" },
+      { "id": "12sB-11", "name": "محمد رمضان نعمت رمضان", "pin": "1211", "g10a": 8, "g20": 12, "g10b": 7, "g60": "" },
+      { "id": "12sB-12", "name": "محمد شوکت بالین احمد", "pin": "1212", "g10a": 7, "g20": 4, "g10b": 8, "g60": "" },
+      { "id": "12sB-13", "name": "محمد مهدي یاسین جبرائیل", "pin": "1213", "g10a": 6, "g20": 12, "g10b": 10, "g60": "" },
+      { "id": "12sB-14", "name": "محمدامین میران محمدامین سلو", "pin": "1214", "g10a": 6, "g20": 5, "g10b": 8, "g60": "" },
+      { "id": "12sB-15", "name": "هاوکار محي الدین عزیز شمزین", "pin": "1215", "g10a": 8, "g20": 4, "g10b": 8, "g60": "" },
+      { "id": "12sB-16", "name": "هڵگورد انداد محمد عبدالرحمن", "pin": "1216", "g10a": 7, "g20": 9, "g10b": 8, "g60": "" },
+      { "id": "12sB-17", "name": "احمد عارف", "pin": "1217", "g10a": 6, "g20": 5, "g10b": 5, "g60": "" }
     ],
     "12sA": [
-      { "id": "12sA-1", "name": "تریفه محمد جابر", "pin": "1301", "g10a": 5, "g20": 10, "g10b": 6, "g60": "" }
+      { "id": "12sA-1", "name": "تریفه محمد جابر", "pin": "1301", "g10a": 5, "g20": 10, "g10b": 6, "g60": "" },
+      { "id": "12sA-2", "name": "جیمن جیتۆ احمد", "pin": "1302", "g10a": 9, "g20": 4, "g10b": 8, "g60": "" },
+      { "id": "12sA-3", "name": "خدیجة زبیر حمد محمد", "pin": "1303", "g10a": 8, "g20": 4, "g10b": 6, "g60": "" },
+      { "id": "12sA-4", "name": "خندی ایوب احمد", "pin": "1304", "g10a": 7, "g20": 8, "g10b": 7, "g60": "" },
+      { "id": "12sA-5", "name": "خولە شکر عبدالله اسماعیل", "pin": "1305", "g10a": 6, "g20": 8, "g10b": 6, "g60": "" },
+      { "id": "12sA-6", "name": "دعاء رضوان حاجی", "pin": "1306", "g10a": 8, "g20": 9, "g10b": 7, "g60": "" },
+      { "id": "12sA-7", "name": "دعاء وسمان بهرام احمد", "pin": "1307", "g10a": 10, "g20": 7, "g10b": 6, "g60": "" },
+      { "id": "12sA-8", "name": "روزین ریکان تحسین", "pin": "1308", "g10a": 7, "g20": 13, "g10b": 6, "g60": "" },
+      { "id": "12sA-9", "name": "زینة رزکار محمدامین", "pin": "1309", "g10a": 8, "g20": 5, "g10b": 8, "g60": "" },
+      { "id": "12sA-10", "name": "سجی راکان محمدراضی", "pin": "1310", "g10a": 10, "g20": 16, "g10b": 10, "g60": "" },
+      { "id": "12sA-11", "name": "سحر سامان نادر خلیل", "pin": "1311", "g10a": 8, "g20": 7, "g10b": 6, "g60": "" },
+      { "id": "12sA-12", "name": "سیدرە زیاد محمدامین", "pin": "1312", "g10a": 6, "g20": 8, "g10b": 6, "g60": "" },
+      { "id": "12sA-13", "name": "سیما مراد مولود", "pin": "1313", "g10a": 7, "g20": 7, "g10b": 6, "g60": "" },
+      { "id": "12sA-14", "name": "شفاء مسعود محمد عبدالله", "pin": "1314", "g10a": 7, "g20": 9, "g10b": 9, "g60": "" },
+      { "id": "12sA-15", "name": "فاطمة رحمان ملا حاجی", "pin": "1315", "g10a": 10, "g20": 19, "g10b": 10, "g60": "" },
+      { "id": "12sA-16", "name": "فاطمة مصطفی رمضان حاجی", "pin": "1316", "g10a": 6, "g20": 8, "g10b": 7, "g60": "" },
+      { "id": "12sA-17", "name": "فینك رمضان صالح محمود", "pin": "1317", "g10a": 6, "g20": 5, "g10b": 6, "g60": "" },
+      { "id": "12sA-18", "name": "گزنگ عمر زۆرابک محمد", "pin": "1318", "g10a": 9, "g20": 11, "g10b": 6, "g60": "" },
+      { "id": "12sA-19", "name": "هدی اخر عزیز عبدالرحمن", "pin": "1319", "g10a": 9, "g20": 5, "g10b": 6, "g60": "" },
+      { "id": "12sA-20", "name": "هدی صمد جابر خضر", "pin": "1320", "g10a": 9, "g20": 12, "g10b": 7, "g60": "" },
+      { "id": "12sA-21", "name": "وفاء قائد حاجی محمد", "pin": "1321", "g10a": 6, "g20": 9, "g10b": 6, "g60": "" },
+      { "id": "12sA-22", "name": "فاطمه حسین", "pin": "1322", "g10a": 9, "g20": 15, "g10b": 8, "g60": "" },
+      { "id": "12sA-23", "name": "شیلان سیروان", "pin": "1323", "g10a": 6, "g20": 9, "g10b": 6, "g60": "" }
     ],
     "12L1": [
-      { "id": "12L1-1", "name": "امید دلشاد خالد حدی", "pin": "1401", "g10a": 5, "g20": 5, "g10b": 6, "g60": "" }
+      { "id": "12L1-1", "name": "امید دلشاد خالد حدی", "pin": "1401", "g10a": 5, "g20": 5, "g10b": 6, "g60": "" },
+      { "id": "12L1-2", "name": "حسین حارس محمد خضر", "pin": "1402", "g10a": 4, "g20": 2, "g10b": 4, "g60": "" },
+      { "id": "12L1-3", "name": "حواء یوسف نعمت علی", "pin": "1403", "g10a": 5, "g20": 1, "g10b": 5, "g60": "" },
+      { "id": "12L1-4", "name": "دعاء سیروان عمر ابراهیم", "pin": "1404", "g10a": 5, "g20": 3, "g10b": 5, "g60": "" },
+      { "id": "12L1-5", "name": "دلدار دلشاد عزیز محمد", "pin": "1405", "g10a": 4, "g20": 7, "g10b": 7, "g60": "" },
+      { "id": "12L1-6", "name": "دیار عنتر عبدالرحمن خضر", "pin": "1406", "g10a": 6, "g20": 8, "g10b": 7, "g60": "" },
+      { "id": "12L1-7", "name": "ربیع ادریس اسعد عطا الله", "pin": "1407", "g10a": 8, "g20": 4, "g10b": 5, "g60": "" },
+      { "id": "12L1-8", "name": "رحمان حکمت یوسف کران", "pin": "1408", "g10a": 7, "g20": 5, "g10b": 6, "g60": "" },
+      { "id": "12L1-9", "name": "ریباز غیدان وهاب حدی", "pin": "1409", "g10a": 4, "g20": 5, "g10b": 6, "g60": "" },
+      { "id": "12L1-10", "name": "ریاض لقمان عبدالله اسماعیل", "pin": "1410", "g10a": 3, "g20": 4, "g10b": 5, "g60": "" },
+      { "id": "12L1-11", "name": "زیتون شعبان خیرالدین عزیز", "pin": "1411", "g10a": 4, "g20": 3, "g10b": 5, "g60": "" },
+      { "id": "12L1-12", "name": "سامان سلیم محمد علی", "pin": "1412", "g10a": 5, "g20": 4, "g10b": 5, "g60": "" },
+      { "id": "12L1-13", "name": "سروان سلیم محمد علی", "pin": "1413", "g10a": 3, "g20": 3, "g10b": 5, "g60": "" },
+      { "id": "12L1-14", "name": "سعید تحسین مصطفی عبدالله", "pin": "1414", "g10a": 3, "g20": 6, "g10b": 8, "g60": "" },
+      { "id": "12L1-15", "name": "سفین محمد بهرام احمد", "pin": "1415", "g10a": 7, "g20": 6, "g10b": 6, "g60": "" },
+      { "id": "12L1-16", "name": "شمسین مجید عزیز شمزین", "pin": "1416", "g10a": 3, "g20": 0, "g10b": 3, "g60": "" },
+      { "id": "12L1-17", "name": "سنگر حجام عبدالرحمن خضر", "pin": "1417", "g10a": 4, "g20": 0, "g10b": 3, "g60": "" },
+      { "id": "12L1-18", "name": "سەرۆدەر صلاح خالد جوهر", "pin": "1418", "g10a": 4, "g20": 10, "g10b": 8, "g60": "" },
+      { "id": "12L1-19", "name": "شنۆ مهدي زۆربک محمد", "pin": "1419", "g10a": 0, "g20": 0, "g10b": 0, "g60": "" },
+      { "id": "12L1-20", "name": "عبدالرؤوف فرهاد رشید کابابز", "pin": "1420", "g10a": 4, "g20": 5, "g10b": 7, "g60": "" },
+      { "id": "12L1-21", "name": "علی احمد رزۆ محمد", "pin": "1421", "g10a": 0, "g20": 0, "g10b": 3, "g60": "" },
+      { "id": "12L1-22", "name": "عماد دلشاد عمر محمد", "pin": "1422", "g10a": 6, "g20": 7, "g10b": 7, "g60": "" },
+      { "id": "12L1-23", "name": "غفران عمران عمر محمد", "pin": "1423", "g10a": 5, "g20": 3, "g10b": 5, "g60": "" },
+      { "id": "12L1-24", "name": "کاروان رزاق صالح مصطفی", "pin": "1424", "g10a": 5, "g20": 1, "g10b": 4, "g60": "" },
+      { "id": "12L1-25", "name": "گۆڵناز مقداد نجم الدین حمزه", "pin": "1425", "g10a": 5, "g20": 5, "g10b": 6, "g60": "" },
+      { "id": "12L1-26", "name": "محمد احمد قرطاس بالین", "pin": "1426", "g10a": 3, "g20": 3, "g10b": 5, "g60": "" },
+      { "id": "12L1-27", "name": "محمد فلاح حسن رزوان", "pin": "1427", "g10a": 4, "g20": 7, "g10b": 7, "g60": "" },
+      { "id": "12L1-28", "name": "ملیکه شاکر میراز رشو", "pin": "1428", "g10a": 9, "g20": 9, "g10b": 8, "g60": "" },
+      { "id": "12L1-29", "name": "منهل وزیر صالح رشید", "pin": "1429", "g10a": 6, "g20": 4, "g10b": 5, "g60": "" },
+      { "id": "12L1-30", "name": "نورا رحمان ملا حاجی", "pin": "1430", "g10a": 3, "g20": 5, "g10b": 6, "g60": "" },
+      { "id": "12L1-31", "name": "نۆردار عبدالقهار عمر محمود", "pin": "1431", "g10a": 3, "g20": 6, "g10b": 5, "g60": "" },
+      { "id": "12L1-32", "name": "هنار رشاد عبدالرزاق زبیر", "pin": "1432", "g10a": 9, "g20": 3, "g10b": 5, "g60": "" },
+      { "id": "12L1-33", "name": "یاسر سعدالله حاجی عبدالله", "pin": "1433", "g10a": 5, "g20": 7, "g10b": 6, "g60": "" }
     ]
   },
   "lessons": [], "books": [], "homework": [], "teacherPlans": [],
@@ -178,7 +281,7 @@
     </script>
 
     <script>
-        const KEY = 'waleed_portal_v7';
+        const KEY = 'waleed_portal_v9';
         const embedded = JSON.parse(document.getElementById('EMBEDDED_PORTAL_DATA').textContent);
         let db = JSON.parse(localStorage.getItem(KEY) || 'null') || structuredClone(embedded);
         let role = null, gid = '11sA', sid = null, sec = 'grades';
@@ -306,11 +409,21 @@
                 box.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-2 mb-3">
                     <h3 class="font-extrabold text-academy-navy">نمرەکانی پۆل (پرتەقاڵی = ١٠ ، زەرد = ٢٠)</h3>
                     <div class="flex flex-wrap gap-2">
+                        <button onclick="toggleAddStudent()" class="px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold"><i class="fa-solid fa-user-plus ml-1"></i>زیادکردنی قوتابی</button>
+                        <button onclick="addNewGroup()" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold"><i class="fa-solid fa-folder-plus ml-1"></i>زیادکردنی پۆل</button>
+                        <button onclick="renameCurrentGroup()" class="px-3 py-2 rounded-xl bg-slate-700 text-white text-xs font-bold"><i class="fa-solid fa-pen ml-1"></i>گۆڕینی ناوی پۆل</button>
                         <label class="px-3 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-file-excel ml-1"></i>هاوردنی Excel/CSV<input type="file" accept=".xlsx,.xls,.csv" onchange="importExcel(event)" class="hidden"></label>
                         <button onclick="exportExcel()" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"><i class="fa-solid fa-download ml-1"></i>داگرتنی Excel</button>
                         <button onclick="saveLocal();toast('نمرەکان سەیڤ کران.')" class="px-3.5 py-2 rounded-xl bg-academy-navy text-white text-xs font-bold">سەیڤکردن</button>
                     </div>
-                </div><div class="overflow-x-auto"><table class="w-full text-xs sm:text-sm"><thead><tr class="bg-academy-navy text-white"><th class="p-2">ز</th><th class="p-2 text-right">ناوی قوتابی</th><th class="p-2">PIN</th><th class="p-2 bg-orange-600">دەیەی ١ (١٠)</th><th class="p-2 bg-amber-500 text-slate-900">تاقیکردنەوە (٢٠)</th><th class="p-2 bg-orange-600">دەیەی ٢ (١٠)</th><th class="p-2">کۆتایی (٦٠)</th><th class="p-2">کۆ (١٠٠)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+                </div>
+                <form id="add-student-form" onsubmit="addStudent(event)" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 mb-3 grid grid-cols-1 sm:grid-cols-5 gap-2">
+                    <input id="ns-name" required placeholder="ناوی سیانی قوتابی" class="sm:col-span-2 border rounded-xl px-3 py-2 text-xs bg-white">
+                    <input id="ns-pin" required dir="ltr" placeholder="PIN (نموونە: 1501)" class="border rounded-xl px-3 py-2 text-xs bg-white text-center font-mono">
+                    <input id="ns-g10a" type="number" step="0.5" placeholder="دەیەی ١ (١٠)" class="border rounded-xl px-3 py-2 text-xs bg-white text-center">
+                    <button class="rounded-xl bg-academy-navy text-white text-xs font-bold py-2">تۆمارکردن</button>
+                </form>
+                <div class="overflow-x-auto"><table class="w-full text-xs sm:text-sm"><thead><tr class="bg-academy-navy text-white"><th class="p-2">ز</th><th class="p-2 text-right">ناوی قوتابی</th><th class="p-2">PIN</th><th class="p-2 bg-orange-600">دەیەی ١ (١٠)</th><th class="p-2 bg-amber-500 text-slate-900">تاقیکردنەوە (٢٠)</th><th class="p-2 bg-orange-600">دەیەی ٢ (١٠)</th><th class="p-2">کۆتایی (٦٠)</th><th class="p-2">کۆ (١٠٠)</th></tr></thead><tbody>${rows}</tbody></table></div>`;
             } else if(sec==='lessons') box.innerHTML = renderResourceList('lessons','وانە و ڤیدیۆکان','ناونیشانی وانە یان ڤیدیۆ','تێبینی و ڕوونکردنەوەی وانەکە...',isT);
             else if(sec==='books') box.innerHTML = renderResourceList('books','پەرتووک و مەلزەمەکان','ناوی پەرتووک یان مەلزەمە','ڕوونکردنەوە یان ژمارەی لاپەڕەکان...',isT);
             else if(sec==='homework') box.innerHTML = renderResourceList('homework','ئەرکی ماڵەوە','ناونیشانی ئەرکی ماڵەوە','وردەکاری ئەرکەکە و کاتی ناردنەوە...',isT);
@@ -336,6 +449,36 @@
         function savePass(e){ e.preventDefault(); db.teacherPasscode=document.getElementById('pass-in').value.trim(); saveLocal(); toast('کۆدی مامۆستا گۆڕدرا.'); }
         function saveProfile(e){ e.preventDefault(); db.teacherProfile={ name:document.getElementById('p-name').value.trim(), school:document.getElementById('p-school').value.trim(), experience:document.getElementById('p-exp').value.trim(), phone:document.getElementById('p-phone').value.trim(), bio:document.getElementById('p-bio').value.trim() }; saveLocal(); toast('زانیارییەکانی مامۆستا سەیڤ کران.'); }
         function sendMsg(e){ e.preventDefault(); const inp=document.getElementById('chat-in'); db.chats[gid]=db.chats[gid]||[]; const st=role==='student'?(db.gradebooks[gid]||[]).find(x=>x.id===sid):null; db.chats[gid].push({role,by:role==='teacher'?'م. وەلید':(st?.name||'قوتابی'),text:inp.value.trim()}); saveLocal(); inp.value=''; renderBadges(); renderStage(); }
+
+        function toggleAddStudent(){ const f=document.getElementById('add-student-form'); if(f) f.classList.toggle('hidden'); }
+        function addStudent(e){
+            e.preventDefault();
+            const name = document.getElementById('ns-name').value.trim();
+            const pin = document.getElementById('ns-pin').value.trim();
+            const g10a = document.getElementById('ns-g10a').value === '' ? 0 : Number(document.getElementById('ns-g10a').value);
+            if(!name || !pin) return;
+            db.gradebooks[gid] = db.gradebooks[gid] || [];
+            db.gradebooks[gid].push({ id: `${gid}-${Date.now()}`, name, pin, g10a, g20: 0, g10b: 0, g60: '' });
+            saveLocal(); renderFolders(); renderStage(); toast('قوتابی بە سەرکەوتوویی زیاد کرا.');
+        }
+        function addNewGroup(){
+            const name = prompt('ناوی پۆلی نوێ بنووسە (بۆ نموونە: پۆلی یازدەمی وێژەیی):');
+            if(!name || !name.trim()) return;
+            const id = 'grp-' + Date.now();
+            db.groups.push({ id, name: name.trim(), icon: 'fa-users' });
+            db.gradebooks[id] = [];
+            db.chats[id] = [];
+            gid = id;
+            saveLocal(); renderFolders(); renderBadges(); renderStage(); toast('پۆلی نوێ زیاد کرا.');
+        }
+        function renameCurrentGroup(){
+            const grp = db.groups.find(g=>g.id===gid);
+            if(!grp) return;
+            const name = prompt('ناوی نوێ بۆ پۆلەکە بنووسە:', grp.name);
+            if(!name || !name.trim()) return;
+            grp.name = name.trim();
+            saveLocal(); renderFolders(); toast('ناوی پۆل گۆڕدرا.');
+        }
 
         function exportExcel(){
             const data = (db.gradebooks[gid]||[]).map((s,i)=>({'ز':i+1,'ناوی قوتابی':s.name,'PIN':s.pin,'دەیەی ١ (١٠)':s.g10a,'تاقیکردنەوە (٢٠)':s.g20,'دەیەی ٢ (١٠)':s.g10b,'کۆتایی (٦٠)':s.g60,'کۆ (١٠٠)':total(s)}));
