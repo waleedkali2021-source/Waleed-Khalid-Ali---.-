@@ -35,65 +35,71 @@
         .folder-card:hover { border-color:#c59b27; }
         .folder-card.active { background:#fbf6e6; border-color:#c59b27; box-shadow:0 0 0 3px rgba(197,155,39,.2); }
 
-        .gateway-bg { position: relative; background: #0b2036; overflow: hidden; }
-        .gateway-bg::before {
-            content: ''; position: fixed; inset: 0;
-            background-image: url('teacher.jpg'); background-size: cover; background-position: center 18%;
-            opacity: 0.28; filter: saturate(1.15) contrast(1.08); pointer-events: none; z-index: 0;
-        }
-        .gateway-bg::after {
-            content: ''; position: fixed; inset: 0;
+        .gateway-clean {
             background:
-                linear-gradient(160deg, rgba(9,27,45,0.86) 0%, rgba(15,41,66,0.72) 55%, rgba(9,27,45,0.90) 100%),
-                url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 900 600'%3E%3Crect width='900' height='200' fill='%23d81e05'/%3E%3Crect y='200' width='900' height='200' fill='%23ffffff'/%3E%3Crect y='400' width='900' height='200' fill='%23007a3d'/%3E%3Cg transform='translate(450,300)' fill='%23efc000'%3E%3Ccircle r='78'/%3E%3Cg id='r'%3E%3Cpolygon points='0,-78 14,-195 -14,-195'/%3E%3C/g%3E%3Cuse href='%23r' transform='rotate(17.14)'/%3E%3Cuse href='%23r' transform='rotate(34.28)'/%3E%3Cuse href='%23r' transform='rotate(51.42)'/%3E%3Cuse href='%23r' transform='rotate(68.57)'/%3E%3Cuse href='%23r' transform='rotate(85.71)'/%3E%3Cuse href='%23r' transform='rotate(102.85)'/%3E%3Cuse href='%23r' transform='rotate(120)'/%3E%3Cuse href='%23r' transform='rotate(137.14)'/%3E%3Cuse href='%23r' transform='rotate(154.28)'/%3E%3Cuse href='%23r' transform='rotate(171.42)'/%3E%3Cuse href='%23r' transform='rotate(188.57)'/%3E%3Cuse href='%23r' transform='rotate(205.71)'/%3E%3Cuse href='%23r' transform='rotate(222.85)'/%3E%3Cuse href='%23r' transform='rotate(240)'/%3E%3Cuse href='%23r' transform='rotate(257.14)'/%3E%3Cuse href='%23r' transform='rotate(274.28)'/%3E%3Cuse href='%23r' transform='rotate(291.42)'/%3E%3Cuse href='%23r' transform='rotate(308.57)'/%3E%3Cuse href='%23r' transform='rotate(325.71)'/%3E%3Cuse href='%23r' transform='rotate(342.85)'/%3E%3C/g%3E%3C/svg%3E") center/cover no-repeat;
-            background-blend-mode: overlay, normal; opacity: 0.28; pointer-events: none; z-index: 0;
+                radial-gradient(circle at top, rgba(197,155,39,0.16), transparent 45%),
+                linear-gradient(180deg, #091b2d 0%, #0f2942 55%, #132f4c 100%);
         }
-        .kurd-flag-bar { height: 6px; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #d81e05 0% 33.3%, #ffffff 33.3% 66.6%, #007a3d 66.6% 100%); }
-        .gateway-bg > * { position: relative; z-index: 1; }
+        .kurd-flag-bar { height: 5px; width: 100%; border-radius: 999px; background: linear-gradient(90deg, #d81e05 0% 33.3%, #ffffff 33.3% 66.6%, #007a3d 66.6% 100%); }
+        .teacher-frame {
+            width: 112px;
+            height: 112px;
+            border-radius: 24px;
+            object-fit: cover;
+            object-position: center 18%;
+            border: 3px solid #e5be4b;
+            box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+            background: #183b5e;
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col">
 
     <div id="toast" class="fixed bottom-5 left-5 z-50 hidden bg-academy-navy text-white px-4 py-3 rounded-xl border-r-4 border-academy-gold text-xs font-bold shadow-lg"></div>
 
-    <div id="gateway" class="fixed inset-0 z-40 gateway-bg overflow-y-auto p-4 flex items-center justify-center">
-        <div class="max-w-2xl w-full space-y-6 my-auto">
-            <div class="bg-academy-navyDark/75 backdrop-blur-md border border-academy-gold/40 rounded-3xl p-6 text-center text-white space-y-3 shadow-2xl">
-                <div class="kurd-flag-bar max-w-xs mx-auto"></div>
-                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-academy-gold to-amber-500 text-academy-navyDark flex items-center justify-center text-3xl mx-auto shadow-xl">
-                    <i class="fa-solid fa-graduation-cap"></i>
+    <div id="gateway" class="fixed inset-0 z-40 gateway-clean overflow-y-auto p-4 flex items-center justify-center">
+        <div class="max-w-2xl w-full space-y-5 my-auto">
+            <div class="bg-white/95 text-academy-navy rounded-3xl p-6 sm:p-7 shadow-2xl border border-academy-gold/40 space-y-4">
+                <div class="kurd-flag-bar"></div>
+                <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-right">
+                    <img src="teacher.jpg" alt="م. وەلید خالد عەلی" class="teacher-frame shrink-0" onerror="this.style.display='none'">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-academy-goldSoft text-amber-800 border border-academy-gold/30">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            هەرێمی کوردستان • هەولێر • پرۆگرامی Sunrise
+                        </div>
+                        <h1 class="text-xl sm:text-2xl font-extrabold text-academy-navy">پۆرتاڵی ئەکادیمی — ئامادەیی چەمەی تێکەڵاو</h1>
+                        <p class="text-sm font-bold text-amber-700">م. وەلید خالد عەلی (Waleed Khalid Ali)</p>
+                        <p class="text-xs text-slate-500">چوونەژوورەوەی فەرمی بۆ قوتابیان و بەڕێوەبردنی پۆلەکان</p>
+                    </div>
                 </div>
-                <div class="inline-block text-[11px] font-bold px-3 py-1 rounded-full bg-academy-gold/20 text-academy-goldLight border border-academy-gold/30">
-                    هەرێمی کوردستان • هەولێر • پرۆگرامی Sunrise
-                </div>
-                <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight">پۆرتاڵی ئەکادیمی — ئامادەیی چەمەی تێکەڵاو</h1>
-                <p class="text-sm sm:text-base text-academy-goldLight font-bold">م. وەلید خالد عەلی (Waleed Khalid Ali)</p>
             </div>
+
             <div id="gw-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <button type="button" onclick="openStudentLogin()" class="bg-white/95 backdrop-blur rounded-3xl p-7 text-center shadow-2xl hover:border-academy-gold border-2 border-transparent transition space-y-2">
-                    <div class="text-4xl text-academy-gold"><i class="fa-solid fa-user-graduate"></i></div>
+                <button type="button" onclick="openStudentLogin()" class="bg-white rounded-3xl p-7 text-center shadow-xl hover:border-academy-gold border-2 border-transparent transition space-y-2">
+                    <div class="w-14 h-14 rounded-2xl bg-amber-50 text-academy-gold flex items-center justify-center text-3xl mx-auto"><i class="fa-solid fa-user-graduate"></i></div>
                     <div class="text-lg font-extrabold text-academy-navy">بەشی قوتابی</div>
-                    <div class="text-xs text-slate-500">پۆل + ناوی قوتابی + سێریاڵ (PIN)</div>
+                    <div class="text-xs text-slate-500">پۆل + ناوی قوتابی + سێریاڵی تایبەت</div>
                 </button>
-                <button type="button" onclick="openTeacherLogin()" class="bg-white/95 backdrop-blur rounded-3xl p-7 text-center shadow-2xl hover:border-academy-navy border-2 border-transparent transition space-y-2">
-                    <div class="text-4xl text-academy-navy"><i class="fa-solid fa-user-tie"></i></div>
+                <button type="button" onclick="openTeacherLogin()" class="bg-white rounded-3xl p-7 text-center shadow-xl hover:border-academy-navy border-2 border-transparent transition space-y-2">
+                    <div class="w-14 h-14 rounded-2xl bg-slate-100 text-academy-navy flex items-center justify-center text-3xl mx-auto"><i class="fa-solid fa-user-tie"></i></div>
                     <div class="text-lg font-extrabold text-academy-navy">بەشی مامۆستا</div>
                     <div class="text-xs font-bold text-amber-700">م. وەلید خالد عەلی</div>
                 </button>
             </div>
 
-            <form id="gw-student" onsubmit="loginStudent(event)" class="hidden bg-white/95 backdrop-blur rounded-3xl p-6 shadow-2xl space-y-3 max-w-md mx-auto">
+            <form id="gw-student" onsubmit="loginStudent(event)" class="hidden bg-white rounded-3xl p-6 shadow-2xl space-y-3 max-w-md mx-auto">
                 <div class="flex justify-between items-center border-b pb-2">
                     <span class="font-extrabold text-academy-navy">چوونەژوورەوەی قوتابی</span>
                     <button type="button" onclick="resetGw()" class="text-xs text-slate-500 hover:text-slate-800">گەڕانەوە</button>
                 </div>
                 <select id="s-group" onchange="fillStudents()" class="w-full border rounded-xl p-2.5 text-sm font-bold bg-white"></select>
                 <select id="s-name" class="w-full border rounded-xl p-2.5 text-sm bg-white"></select>
-                <input id="s-pin" type="password" dir="ltr" required placeholder="سێریاڵی قوتابی (نموونە: 3165512)" class="w-full border rounded-xl p-2.5 text-center font-mono text-lg tracking-widest">
+                <input id="s-pin" type="password" dir="ltr" required placeholder="سێریاڵی تایبەتی خۆت بنووسە" class="w-full border rounded-xl p-2.5 text-center font-mono text-lg tracking-widest">
                 <button class="w-full py-3 rounded-xl bg-academy-navy hover:bg-academy-navyLight text-white font-bold text-sm">چوونە ژوورەوە</button>
             </form>
 
-            <form id="gw-teacher" autocomplete="off" onsubmit="loginTeacher(event)" class="hidden bg-white/95 backdrop-blur rounded-3xl p-6 shadow-2xl space-y-3 max-w-sm mx-auto">
+            <form id="gw-teacher" autocomplete="off" onsubmit="loginTeacher(event)" class="hidden bg-white rounded-3xl p-6 shadow-2xl space-y-3 max-w-sm mx-auto">
                 <div class="flex justify-between items-center border-b pb-2">
                     <div>
                         <div class="font-extrabold text-academy-navy">بەشی مامۆستا</div>
@@ -110,13 +116,19 @@
     <div id="portal" class="hidden flex-1 flex flex-col">
         <header class="academic-pattern text-white border-b-2 border-academy-gold sticky top-0 z-30 shadow-md">
             <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-                <div>
-                    <div class="font-extrabold text-base sm:text-lg">م. وەلید خالد عەلی <span id="role-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-academy-gold/25 text-academy-goldLight mr-1"></span></div>
-                    <div id="sub-info" class="text-xs text-slate-300"></div>
+                <div class="flex items-center gap-3">
+                    <img src="teacher.jpg" alt="م. وەلید" class="w-11 h-11 rounded-xl object-cover object-top border border-academy-gold" onerror="this.style.display='none'">
+                    <div>
+                        <div class="font-extrabold text-base sm:text-lg">م. وەلید خالد عەلی <span id="role-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-academy-gold/25 text-academy-goldLight mr-1"></span></div>
+                        <div id="sub-info" class="text-xs text-slate-300"></div>
+                    </div>
                 </div>
                 <div class="flex flex-wrap items-center gap-2">
                     <button onclick="syncLiveData(true)" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow">
                         <i class="fa-solid fa-rotate ml-1"></i>نوێکردنەوەی داتا
+                    </button>
+                    <button id="btn-push-gh" onclick="pushToGitHub()" class="hidden px-3 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow">
+                        <i class="fa-brands fa-github ml-1"></i>بڵاوکردنەوەی ڕاستەوخۆ
                     </button>
                     <button id="btn-save-json" onclick="downloadJsonData()" class="hidden px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow">
                         <i class="fa-solid fa-file-code ml-1"></i>portal-data.json
@@ -153,8 +165,11 @@
 
     <script id="EMBEDDED_PORTAL_DATA" type="application/json">
 {
-  "version": "2026-12-22-serials",
+  "version": "2026-12-23-live-sync",
   "liveSyncUrl": "portal-data.json",
+  "githubRepo": "waleedkali2021-source/Waleed-Khalid-Ali---.-",
+  "githubBranch": "main",
+  "githubPath": "portal-data.json",
   "teacherPasscode": "Waleed2026",
   "teacherProfile": {
     "name": "م. وەلید خالد عەلی (Waleed Khalid Ali)",
@@ -287,34 +302,87 @@
     </script>
 
     <script>
-        const KEY = 'waleed_portal_v10';
+        const KEY = 'waleed_portal_v12';
+        const GH_TOKEN_KEY = 'waleed_gh_token_v1';
         const embedded = JSON.parse(document.getElementById('EMBEDDED_PORTAL_DATA').textContent);
         let db = JSON.parse(localStorage.getItem(KEY) || 'null') || structuredClone(embedded);
         let role = null, gid = '12sB', sid = null, sec = 'grades';
 
-        function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),2800); }
+        function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),3200); }
         function resetGw(){ ['gw-cards','gw-student','gw-teacher'].forEach(id=>document.getElementById(id).classList.add('hidden')); document.getElementById('gw-cards').classList.remove('hidden'); }
         function openStudentLogin(){ resetGw(); document.getElementById('gw-cards').classList.add('hidden'); document.getElementById('gw-student').classList.remove('hidden'); const g=document.getElementById('s-group'); g.innerHTML=db.groups.map(x=>`<option value="${x.id}">${x.name}</option>`).join(''); fillStudents(); }
-        function fillStudents(){ const g=document.getElementById('s-group').value; document.getElementById('s-name').innerHTML=(db.gradebooks[g]||[]).map(s=>`<option value="${s.id}">${s.name} (${s.pin})</option>`).join(''); }
+        function fillStudents(){
+            const g=document.getElementById('s-group').value;
+            document.getElementById('s-name').innerHTML=(db.gradebooks[g]||[]).map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
+        }
         function openTeacherLogin(){ resetGw(); document.getElementById('gw-cards').classList.add('hidden'); document.getElementById('gw-teacher').classList.remove('hidden'); const tp=document.getElementById('t-pass'); if(tp){ tp.value=''; tp.focus(); } }
 
-        function loginStudent(e){ e.preventDefault(); gid=document.getElementById('s-group').value; sid=document.getElementById('s-name').value; const pin=document.getElementById('s-pin').value.trim(); const st=(db.gradebooks[gid]||[]).find(x=>x.id===sid); if(!st||String(st.pin).trim()!==pin) return toast('سێریاڵی قوتابی هەڵەیە!'); role='student'; enter(); syncLiveData(false); }
+        async function loginStudent(e){
+            e.preventDefault();
+            await syncLiveData(false);
+            gid=document.getElementById('s-group').value;
+            sid=document.getElementById('s-name').value;
+            const pin=document.getElementById('s-pin').value.trim();
+            const st=(db.gradebooks[gid]||[]).find(x=>x.id===sid);
+            if(!st||String(st.pin).trim()!==pin) return toast('سێریاڵی قوتابی هەڵەیە!');
+            role='student'; enter();
+        }
         function loginTeacher(e){ e.preventDefault(); const tp=document.getElementById('t-pass'); const val=tp.value.trim(); tp.value=''; if(val!==db.teacherPasscode) return toast('کۆدی مامۆستا هەڵەیە!'); role='teacher'; sid=null; enter(); }
         function logout(){ role=null; sid=null; const tp=document.getElementById('t-pass'); if(tp) tp.value=''; const sp=document.getElementById('s-pin'); if(sp) sp.value=''; document.getElementById('portal').classList.add('hidden'); document.getElementById('gateway').classList.remove('hidden'); resetGw(); }
 
         function total(s){ return (Number(s.g10a)||0)+(Number(s.g20)||0)+(Number(s.g10b)||0)+(Number(s.g60)||0); }
         function saveLocal(){ db.version = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(db)); }
 
+        function toBase64Utf8(str){
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for(let i=0;i<bytes.length;i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin);
+        }
+
+        async function pushToGitHub(){
+            const token = localStorage.getItem(GH_TOKEN_KEY) || '';
+            const repo = (db.githubRepo || '').trim();
+            const branch = (db.githubBranch || 'main').trim();
+            const path = (db.githubPath || 'portal-data.json').trim();
+            if(!token || !repo) return toast('لە ڕێکخستنی مامۆستا GitHub Repo و Token دابنێ.');
+            saveLocal();
+            const payloadObj = structuredClone(db);
+            delete payloadObj.teacherPasscode;
+            const content = toBase64Utf8(JSON.stringify(payloadObj, null, 2));
+            const apiUrl = `https://api.github.com/repos/${repo}/contents/${encodeURIComponent(path)}`;
+            try{
+                let sha = null;
+                const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+                    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
+                });
+                if(getRes.ok){ const j = await getRes.json(); sha = j.sha; }
+                const putRes = await fetch(apiUrl, {
+                    method: 'PUT',
+                    headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message: `Update portal data ${new Date().toISOString()}`, content, branch, ...(sha ? { sha } : {}) })
+                });
+                if(!putRes.ok) throw new Error('GitHub write failed');
+                toast('گۆڕانکارییەکان ڕاستەوخۆ بۆ هەموو قوتابییەکان بڵاو کرانەوە.');
+            }catch(err){
+                toast('بڵاوکردنەوەی GitHub سەرکەوتوو نەبوو؛ Token یان Repo بپشکنە.');
+            }
+        }
+
         async function syncLiveData(showMsg){
             const url = (db.liveSyncUrl || 'portal-data.json').trim();
             if(!url) return;
             try{
                 const sep = url.includes('?') ? '&' : '?';
-                const res = await fetch(`${url}${sep}nocache=${Date.now()}`, { cache: 'no-store' });
+                const res = await fetch(`${url}${sep}v=${Date.now()}`, { cache: 'no-store' });
                 if(!res.ok) throw new Error('no json');
                 const remote = await res.json();
                 if(remote && remote.gradebooks){
-                    db = { ...db, ...remote };
+                    const keepPass = db.teacherPasscode;
+                    const keepRepo = db.githubRepo;
+                    const keepBranch = db.githubBranch;
+                    const keepPath = db.githubPath;
+                    db = { ...db, ...remote, teacherPasscode: keepPass, githubRepo: remote.githubRepo || keepRepo, githubBranch: remote.githubBranch || keepBranch, githubPath: remote.githubPath || keepPath };
                     localStorage.setItem(KEY, JSON.stringify(db));
                     if(role){ renderFolders(); renderBadges(); renderStage(); }
                     if(showMsg) toast('داتا نوێیەکان بەبێ کاش هێنرانەوە.');
@@ -331,9 +399,10 @@
             document.getElementById('role-badge').textContent = isT ? 'بەشی مامۆستا' : 'بەشی قوتابی';
             document.getElementById('btn-save-all').classList.toggle('hidden', !isT);
             document.getElementById('btn-save-json').classList.toggle('hidden', !isT);
+            document.getElementById('btn-push-gh').classList.toggle('hidden', !isT);
             document.querySelectorAll('.teacher-only').forEach(el=>el.classList.toggle('hidden', !isT));
             const st = !isT ? (db.gradebooks[gid]||[]).find(x=>x.id===sid) : null;
-            document.getElementById('sub-info').textContent = isT ? 'ئامادەیی چەمەی تێکەڵاو — بەڕێوەبردنی هەموو پۆلەکان' : `قوتابی: ${st?.name||''} | سێریاڵ: ${st?.pin||''}`;
+            document.getElementById('sub-info').textContent = isT ? 'ئامادەیی چەمەی تێکەڵاو — بەڕێوەبردنی هەموو پۆلەکان' : `قوتابی: ${st?.name||''} | سێریاڵی خۆت: ${st?.pin||''}`;
             renderFolders(); renderBadges(); setSec('grades');
         }
 
@@ -410,7 +479,7 @@
                 if(!isT){
                     const st = (db.gradebooks[gid]||[]).find(x=>x.id===sid);
                     box.innerHTML = `<div class="academic-pattern text-white rounded-2xl p-6 space-y-4">
-                        <h3 class="font-extrabold text-lg">نمرەی تایبەتی: ${st.name} <span class="text-xs text-academy-goldLight">(${st.pin})</span></h3>
+                        <h3 class="font-extrabold text-lg">نمرەی تایبەتی: ${st.name}</h3>
                         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center">
                             <div class="p-3 rounded-xl bg-white/10"><div class="text-xs">هەڵسەنگاندن (١٠)</div><div class="text-2xl font-bold">${st.g10a}</div></div>
                             <div class="p-3 rounded-xl bg-amber-400/25"><div class="text-xs">نووسینەکی (٢٠)</div><div class="text-2xl font-bold">${st.g20}</div></div>
@@ -433,7 +502,7 @@
                         <td id="t-${s.id}" class="p-1.5 text-center font-extrabold text-academy-navy">${total(s)}</td>
                     </tr>`).join('');
                 box.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                    <h3 class="font-extrabold text-academy-navy">نمرەکانی پۆل (سێریاڵ وەک کۆدی قوتابی)</h3>
+                    <h3 class="font-extrabold text-academy-navy">نمرەکانی پۆل (سێریاڵ تەنها بۆ مامۆستا دیارە)</h3>
                     <div class="flex flex-wrap gap-2">
                         <button onclick="toggleAddStudent()" class="px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold"><i class="fa-solid fa-user-plus ml-1"></i>زیادکردنی قوتابی</button>
                         <button onclick="addNewGroup()" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold"><i class="fa-solid fa-folder-plus ml-1"></i>زیادکردنی پۆل</button>
@@ -467,19 +536,39 @@
                     ? `<form onsubmit="saveProfile(event)" class="space-y-3 max-w-xl"><h3 class="font-extrabold text-lg text-academy-navy">دەربارەی مامۆستا</h3><input id="p-name" value="${p.name||''}" class="w-full border rounded-xl px-3 py-2 text-sm font-bold"><input id="p-school" value="${p.school||''}" class="w-full border rounded-xl px-3 py-2 text-sm"><input id="p-exp" value="${p.experience||''}" class="w-full border rounded-xl px-3 py-2 text-sm"><input id="p-phone" value="${p.phone||''}" dir="ltr" class="w-full border rounded-xl px-3 py-2 text-sm"><textarea id="p-bio" rows="5" class="w-full border rounded-xl px-3 py-2 text-sm">${p.bio||''}</textarea><button class="px-5 py-2.5 rounded-xl bg-academy-navy text-white text-xs font-bold">پاشەکەوتکردن</button></form>`
                     : `<div class="space-y-2 max-w-xl"><h3 class="font-extrabold text-xl text-academy-navy">${p.name||''}</h3><div class="text-sm font-bold text-amber-700">${p.school||''}</div><div class="text-sm text-slate-600">${p.experience||''}</div><p class="text-sm text-slate-700 pt-2">${p.bio||''}</p></div>`;
             } else if(sec==='settings' && isT){
+                const savedTok = localStorage.getItem(GH_TOKEN_KEY) || '';
                 box.innerHTML = `<form onsubmit="saveSettings(event)" class="max-w-md space-y-3">
-                    <h3 class="font-extrabold text-academy-navy">ڕێکخستنی مامۆستا و داتای زیندوو</h3>
+                    <h3 class="font-extrabold text-academy-navy">ڕێکخستنی مامۆستا و بڵاوکردنەوەی ڕاستەوخۆ</h3>
                     <label class="block text-xs font-bold">کۆدی نهێنی مامۆستا</label>
                     <input id="pass-in" type="password" autocomplete="new-password" dir="ltr" value="${db.teacherPasscode}" class="w-full border rounded-xl px-3 py-2 font-mono">
-                    <label class="block text-xs font-bold">بەستەری داتای زیندوو (JSON / API بێ کاش)</label>
+                    <label class="block text-xs font-bold">بەستەری داتای زیندوو (JSON)</label>
                     <input id="sync-in" dir="ltr" value="${db.liveSyncUrl||'portal-data.json'}" class="w-full border rounded-xl px-3 py-2 font-mono text-xs">
+                    <label class="block text-xs font-bold">GitHub Repo (owner/repo)</label>
+                    <input id="gh-repo" dir="ltr" value="${db.githubRepo||''}" class="w-full border rounded-xl px-3 py-2 font-mono text-xs">
+                    <label class="block text-xs font-bold">GitHub Branch & File</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <input id="gh-branch" dir="ltr" value="${db.githubBranch||'main'}" class="border rounded-xl px-3 py-2 font-mono text-xs">
+                        <input id="gh-path" dir="ltr" value="${db.githubPath||'portal-data.json'}" class="border rounded-xl px-3 py-2 font-mono text-xs">
+                    </div>
+                    <label class="block text-xs font-bold">GitHub Token (تەنها لەم ئامێرەدا خەزن دەبێت)</label>
+                    <input id="gh-token" type="password" dir="ltr" value="${savedTok}" placeholder="github_pat_..." class="w-full border rounded-xl px-3 py-2 font-mono text-xs">
                     <button class="px-4 py-2 rounded-xl bg-academy-navy text-white text-xs font-bold">پاشەکەوتکردن</button>
                 </form>`;
             }
         }
 
         function upd(id,f,v){ const st=(db.gradebooks[gid]||[]).find(x=>x.id===id); if(!st) return; st[f]=v===''?'':Number(v); saveLocal(); const el=document.getElementById('t-'+id); if(el) el.textContent=total(st); }
-        function saveSettings(e){ e.preventDefault(); db.teacherPasscode=document.getElementById('pass-in').value.trim(); db.liveSyncUrl=document.getElementById('sync-in').value.trim(); saveLocal(); toast('ڕێکخستنەکان سەیڤ کران.'); }
+        function saveSettings(e){
+            e.preventDefault();
+            db.teacherPasscode=document.getElementById('pass-in').value.trim();
+            db.liveSyncUrl=document.getElementById('sync-in').value.trim();
+            db.githubRepo=document.getElementById('gh-repo').value.trim();
+            db.githubBranch=document.getElementById('gh-branch').value.trim()||'main';
+            db.githubPath=document.getElementById('gh-path').value.trim()||'portal-data.json';
+            const tok=document.getElementById('gh-token').value.trim();
+            if(tok) localStorage.setItem(GH_TOKEN_KEY, tok); else localStorage.removeItem(GH_TOKEN_KEY);
+            saveLocal(); toast('ڕێکخستنەکان سەیڤ کران.');
+        }
         function saveProfile(e){ e.preventDefault(); db.teacherProfile={ name:document.getElementById('p-name').value.trim(), school:document.getElementById('p-school').value.trim(), experience:document.getElementById('p-exp').value.trim(), phone:document.getElementById('p-phone').value.trim(), bio:document.getElementById('p-bio').value.trim() }; saveLocal(); toast('زانیارییەکانی مامۆستا سەیڤ کران.'); }
         function sendMsg(e){ e.preventDefault(); const inp=document.getElementById('chat-in'); db.chats[gid]=db.chats[gid]||[]; const st=role==='student'?(db.gradebooks[gid]||[]).find(x=>x.id===sid):null; db.chats[gid].push({role,by:role==='teacher'?'م. وەلید':(st?.name||'قوتابی'),text:inp.value.trim()}); saveLocal(); inp.value=''; renderBadges(); renderStage(); }
 
@@ -493,7 +582,9 @@
 
         function downloadJsonData(){
             saveLocal();
-            const blob = new Blob([JSON.stringify(db, null, 2)], {type:'application/json;charset=utf-8'});
+            const payloadObj = structuredClone(db);
+            delete payloadObj.teacherPasscode;
+            const blob = new Blob([JSON.stringify(payloadObj, null, 2)], {type:'application/json;charset=utf-8'});
             const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'portal-data.json'; a.click();
             toast('portal-data.json داگیرا (لە تەنیشت index.html لە GitHub دایبنێ).');
         }
