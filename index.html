@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پۆرتاڵی ئەکادیمی وليد خالد علي | ئامادەیی چەمەی تێکەڵاو</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<style>
+:root{--ink:#10233f;--deep:#0b1a30;--gold:#d9a521;--soft:#fdf4dc;--bg:#f3f1ec;--card:#fff;--line:#e6e1d6;--mute:#6d7383;--red:#c8332b;--green:#14784a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.7}
+.hidden{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fff}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #d9a52155;border-color:var(--gold)}
+.btn{border:0;border-radius:12px;padding:9px 16px;font-weight:700;cursor:pointer;background:var(--ink);color:#fff;text-decoration:none;display:inline-flex;gap:8px;align-items:center;justify-content:center;white-space:nowrap}
+.btn:disabled{opacity:.5}.btn.gold{background:var(--gold);color:var(--deep)}.btn.ghost{background:#eeeae0;color:var(--ink)}.btn.red{background:#fdecea;color:var(--red)}.btn.sm{padding:5px 11px;font-size:13px}
+.flag{height:6px;background:linear-gradient(#d81e05 0 0) right/33.4% 100% no-repeat,linear-gradient(#007a3d 0 0) left/33.4% 100% no-repeat,#fff}
+#gate{min-height:100vh;display:grid;place-items:center;padding:20px;background:radial-gradient(circle at 80% 0,#d9a52140,transparent 40%),var(--deep)}
+.gatebox{width:min(440px,100%);background:var(--card);border-radius:28px;overflow:hidden;box-shadow:0 30px 60px #0008}
+.gatebody{padding:28px;display:grid;gap:14px;text-align:center}
+.photo{width:110px;height:110px;border-radius:50%;border:4px solid var(--gold);object-fit:cover;object-position:center 18%;margin:auto;background:var(--soft) }
+h1{font-size:21px;font-weight:900;line-height:1.5}h2{font-size:20px;font-weight:900;margin-bottom:14px}
+.muted{color:var(--mute);font-size:13px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.role{border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:18px 8px;cursor:pointer;font-weight:900}
+.role i{display:block;font-size:30px;color:var(--gold);margin-bottom:8px}.role:hover{border-color:var(--gold);background:var(--soft)}
+form.stack{display:grid;gap:10px;text-align:right}
+.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+aside{background:var(--deep);color:#fff;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow:auto}
+.who{padding:20px;text-align:center;border-bottom:1px solid #ffffff1c}.who .photo{width:76px;height:76px}
+nav{padding:12px;display:grid;gap:4px}
+nav button{display:flex;gap:12px;align-items:center;border:0;background:none;color:#cfd6e4;padding:11px 14px;border-radius:12px;cursor:pointer;text-align:right;font-weight:500}
+nav button i{width:20px;text-align:center}nav button.on{background:var(--gold);color:var(--deep);font-weight:900}
+nav b{margin-inline-start:auto;font-size:12px;background:#ffffff22;border-radius:99px;padding:0 8px}
+main{padding:22px;min-width:0}
+.top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:16px;align-items:center}
+.chips{display:flex;gap:8px;overflow:auto;padding-bottom:10px;margin-bottom:8px}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 16px;cursor:pointer;white-space:nowrap;font-weight:700}
+.chip.on{background:var(--soft);border-color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}
+.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:var(--ink);color:#fff;padding:9px;font-weight:700;white-space:nowrap}td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+td.name{text-align:right;font-weight:700}td input{width:68px;padding:5px;text-align:center}
+td input.saved{border-color:var(--green);background:#e8f6ee}td input.bad{border-color:var(--red);background:#fdecea}
+.scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.score{border:1px solid var(--line);border-radius:18px;padding:16px;text-align:center;background:#fff}
+.score strong{display:block;font-size:34px;font-weight:900}.score.total{background:var(--ink);color:#fff;border-color:var(--ink)}
+.msgs{display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow:auto;margin-bottom:12px}
+.msg{max-width:80%;padding:9px 14px;border-radius:16px;background:#efede6;align-self:flex-start;overflow-wrap:anywhere;white-space:pre-wrap}
+.msg.t{background:var(--soft);border:1px solid #ecd48d;align-self:flex-end}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+progress{width:100%;height:10px;accent-color:var(--gold)}
+#viewer{position:fixed;inset:0;background:#000c;z-index:20;display:grid;place-items:center;padding:14px}
+#viewer>div{width:min(960px,100%);background:#fff;border-radius:20px;padding:14px}
+#viewer iframe,#viewer video{width:100%;height:72vh;border:0;border-radius:12px;background:#000}#viewer img{max-width:100%;max-height:72vh;display:block;margin:auto}
+#toast{position:fixed;bottom:18px;left:18px;right:18px;margin:auto;max-width:440px;z-index:30;background:var(--deep);color:#fff;border-radius:14px;padding:12px 18px;border-right:5px solid var(--gold)}
+@media(max-width:760px){
+.shell{display:block}aside{position:sticky;height:auto;z-index:10;overflow:visible}.who{display:none}
+nav{display:flex;overflow-x:auto;padding:8px}nav button{white-space:nowrap;padding:8px 12px}nav b{margin:0}
+main{padding:14px}.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="toast" class="hidden" role="status"></div>
+
+<section id="gate">
+  <div class="gatebox"><div class="flag"></div>
+    <div class="gatebody">
+      <img class="photo" src="teacher.jpg" alt="وليد خالد علي" onerror="this.style.display='none'">
+      <div class="muted">هەرێمی کوردستان • هەولێر • پرۆگرامی سەنرایز</div>
+      <h1>پۆرتاڵی ئەکادیمی<br>ئامادەیی چەمەی تێکەڵاو</h1>
+      <div>مامۆستا وليد خالد علي</div>
+      <div id="roles" class="roles">
+        <button class="role" onclick="gate('fs')"><i class="fa-solid fa-user-graduate"></i>بەشی قوتابی</button>
+        <button class="role" onclick="gate('ft')"><i class="fa-solid fa-chalkboard-user"></i>بەشی مامۆستا</button>
+      </div>
+      <form id="fs" class="stack hidden" onsubmit="loginStudent(event)">
+        <select id="s-group" aria-label="پۆل" onchange="fillNames()"></select>
+        <select id="s-name" aria-label="ناوی قوتابی" required></select>
+        <input id="s-pin" type="password" dir="ltr" required placeholder="سێریاڵی تایبەت" autocomplete="off">
+        <button class="btn">چوونە ژوورەوە</button>
+        <button type="button" class="btn ghost" onclick="gate()">گەڕانەوە</button>
+      </form>
+      <form id="ft" class="stack hidden" onsubmit="loginTeacher(event)">
+        <input id="t-mail" type="email" dir="ltr" required placeholder="ئیمەیڵی مامۆستا" autocomplete="username">
+        <input id="t-pass" type="password" dir="ltr" required placeholder="وشەی نهێنی" autocomplete="current-password">
+        <button class="btn">کردنەوە</button>
+        <button type="button" class="btn ghost" onclick="gate()">گەڕانەوە</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div id="app" class="shell hidden">
+  <aside>
+    <div class="flag"></div>
+    <div class="who">
+      <img class="photo" src="teacher.jpg" alt="وليد خالد علي" onerror="this.style.display='none'">
+      <div style="font-weight:900">وليد خالد علي</div>
+      <div id="sub" style="font-size:12px;color:#aab4c8"></div>
+    </div>
+    <nav id="nav"></nav>
+  </aside>
+  <main>
+    <div class="top">
+      <div id="chips" class="chips"></div>
+      <div class="row">
+        <button class="btn ghost sm" onclick="refresh(true)"><i class="fa-solid fa-rotate"></i>نوێکردنەوە</button>
+        <button class="btn red sm" onclick="logout()">چوونەدەرەوە</button>
+      </div>
+    </div>
+    <div id="stage"></div>
+  </main>
+</div>
+
+<div id="viewer" class="hidden"><div>
+  <div class="row between" style="margin-bottom:10px"><b id="v-title"></b>
+    <div class="row"><a id="v-open" class="btn sm ghost" target="_blank" rel="noopener">کردنەوە</a><button class="btn sm red" onclick="closeViewer()">داخستن</button></div></div>
+  <div id="v-body"></div>
+</div></div>
+
+<script>
+// ===== ڕێکخستنی سێرڤەر =====
+// تەنها بەستەری پڕۆژە، بەبێ /rest/v1/ لە کۆتایی
+const SUPABASE_URL = 'https://tfbzzmhqflojleekvcyb.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_yes6KHDD5O6KW9Y3uYENIw_-uyRO3YE';
+const BUCKET = 'wk-files';
+const MAX_MB = 50; // ئەگەر پلانی Pro بکڕیت دەتوانیت زیادی بکەیت (لە Supabase ـیش)
+
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u || '') ? u : '';
+const KINDS = {lessons:['وانە و ڤیدیۆکان','fa-circle-play','video/*,.pdf'], books:['پەرتووک و مەلزەمەکان','fa-book','.pdf,image/*,.doc,.docx'],
+  homework:['ئەرکی ماڵەوە','fa-house-laptop','.pdf,image/*,video/*,.doc,.docx'], plans:['پلانی مامۆستا','fa-calendar-check','.pdf,.doc,.docx']};
+
+let role = null, sec = 'grades', gid = null, me = null, creds = null, timer = null, busy = false, lastSnap = '';
+let groups = [], students = [], items = [], messages = [], profile = {};
+
+function toast(m){ const t=$('toast'); t.textContent=m; t.classList.remove('hidden'); clearTimeout(toast.t); toast.t=setTimeout(()=>t.classList.add('hidden'),5000); }
+async function q(request){ const {data,error} = await request; if(error){ console.error(error); toast('هەڵە: ' + error.message); throw error; } return data; }
+const total = s => ['g10a','g20','g10b','g60'].reduce((a,k)=>a+(Number(s[k])||0),0);
+
+function gate(id){ ['roles','fs','ft'].forEach(x=>$(x).classList.toggle('hidden', x !== (id||'roles'))); }
+async function loadPublic(){
+  groups = await q(sb.from('wk_groups').select('*').order('sort'));
+  profile = (await q(sb.from('wk_profile').select('*')))[0] || {};
+  if(!groups.some(g=>g.id===gid)) gid = groups[0]?.id;
+  $('s-group').innerHTML = groups.map(g=>`<option value="${esc(g.id)}">${esc(g.name)}</option>`).join('');
+  await fillNames();
+}
+async function fillNames(){
+  const list = await q(sb.rpc('wk_names', {p_group: $('s-group').value}));
+  $('s-name').innerHTML = list.map(s=>`<option value="${esc(s.id)}">${esc(s.name)}</option>`).join('');
+}
+
+async function loginStudent(e){
+  e.preventDefault();
+  const c = {p_id:$('s-name').value, p_pin:$('s-pin').value.trim()};
+  const data = await q(sb.rpc('wk_student', c));
+  if(!data) return toast('سێریاڵ هەڵەیە. دوای چەند هەوڵێکی هەڵە، ١٠ خولەک چاوەڕێ بکە.');
+  role='student'; creds=c; applyStudent(data); $('s-pin').value=''; enter();
+}
+async function loginTeacher(e){
+  e.preventDefault();
+  const {error} = await sb.auth.signInWithPassword({email:$('t-mail').value.trim(), password:$('t-pass').value});
+  if(error) return toast('ئیمەیڵ یان وشەی نهێنی هەڵەیە.');
+  $('t-pass').value='';
+  await startTeacher();
+}
+async function startTeacher(){
+  if(!await q(sb.rpc('wk_is_admin'))){ await sb.auth.signOut(); return toast('ئەم هەژمارە مۆڵەتی مامۆستای نییە.'); }
+  role='teacher'; await loadTeacher(); enter();
+}
+function applyStudent(d){ me=d.student; gid=me.group_id; items=d.items; messages=d.messages; }
+async function loadTeacher(){
+  [groups, students, items, messages] = await Promise.all([
+    q(sb.from('wk_groups').select('*').order('sort')),
+    q(sb.from('wk_students').select('*').order('sort').order('name')),
+    q(sb.from('wk_items').select('*').order('created_at',{ascending:false})),
+    q(sb.from('wk_messages').select('*').order('id',{ascending:false}).limit(500)).then(a=>a.reverse())
+  ]);
+  profile = (await q(sb.from('wk_profile').select('*')))[0] || {};
+  if(!groups.some(g=>g.id===gid)) gid = groups[0]?.id;
+}
+
+function enter(){
+  $('gate').classList.add('hidden'); $('app').classList.remove('hidden');
+  sec='grades'; render(); lastSnap = snapshot();
+  clearInterval(timer); timer = setInterval(()=>{ if(!document.hidden) refresh(false); }, 10000);
+}
+async function logout(){
+  clearInterval(timer); if(role==='teacher') await sb.auth.signOut();
+  role=me=creds=null; students=[]; items=[]; messages=[];
+  $('app').classList.add('hidden'); $('gate').classList.remove('hidden'); $('stage').innerHTML=''; gate();
+}
+const snapshot = () => JSON.stringify([groups, students, items, messages, me, profile]);
+async function refresh(manual){
+  if(!role || busy) return;
+  try{
+    if(role==='student'){
+      const d = await q(sb.rpc('wk_student', creds));
+      if(!d) return logout();
+      applyStudent(d); profile = (await q(sb.from('wk_profile').select('*')))[0] || {};
+    } else await loadTeacher();
+    const snap = snapshot(), typing = $('stage').contains(document.activeElement) && /INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName);
+    if(snap !== lastSnap){
+      if(sec==='chat'){ renderMessages(); renderNav(); lastSnap=snap; }
+      else if(!typing && !['settings','about'].includes(sec) && !formDirty()){ lastSnap=snap; render(); }
+    }
+    if(manual){ render(); toast('داتاکان نوێ کرانەوە.'); }
+  }catch(e){ if(manual) toast('پەیوەندی بە سێرڤەر سەرکەوتوو نەبوو.'); }
+}
+const formDirty = () => [...$('stage').querySelectorAll('form input:not([type=hidden]),form textarea')].some(x=>x.value);
+
+const mine = list => list.filter(x=>x.group_id===null || x.group_id===gid);
+const chatList = () => messages.filter(m=>m.group_id===gid);
+function renderNav(){
+  const tabs = [['grades','نمرەکان','fa-chart-simple'], ...Object.entries(KINDS).map(([k,v])=>[k,v[0],v[1],mine(items).filter(i=>i.kind===k).length]),
+    ['chat','چات لەگەڵ مامۆستا','fa-comments',chatList().length], ['ai','زیرەکی دەستکرد','fa-robot'], ['about','دەربارەی مامۆستا','fa-circle-info']];
+  if(role==='teacher') tabs.push(['settings','ڕێکخستن','fa-gear']);
+  $('nav').innerHTML = tabs.map(([k,n,i,c])=>`<button class="${sec===k?'on':''}" onclick="go('${k}')"><i class="fa-solid ${i}"></i>${n}${c?`<b>${c}</b>`:''}</button>`).join('');
+}
+function go(s){ sec=s; render(); }
+function pick(i){ gid=groups[i].id; render(); }
+function render(){
+  renderNav();
+  const T = role==='teacher', g = groups.find(x=>x.id===gid);
+  $('sub').textContent = T ? 'بەشی مامۆستا' : `قوتابی: ${me.name}`;
+  $('chips').innerHTML = (T ? groups : g ? [g] : []).map(x=>`<button class="chip ${x.id===gid?'on':''}" ${T?`onclick="pick(${groups.indexOf(x)})"`:''}><i class="fa-solid ${esc(x.icon)}"></i> ${esc(x.name)}${T?` (${students.filter(s=>s.group_id===x.id).length})`:''}</button>`).join('');
+  const box = $('stage');
+  if(sec==='grades') box.innerHTML = T ? teacherGrades() : studentGrades();
+  else if(KINDS[sec]) box.innerHTML = resources(sec);
+  else if(sec==='chat'){
+    box.innerHTML = `<h2>چات لەگەڵ مامۆستا</h2><div class="card"><div id="msgs" class="msgs"></div>
+      <form class="row" style="flex-wrap:nowrap" onsubmit="sendMsg(event)"><input id="chat-in" required maxlength="2000" placeholder="پەیام بنووسە..."><button class="btn">ناردن</button></form>
+      <p class="muted">پەیامەکان لەلای مامۆستا و هەموو قوتابیانی ئەم پۆلە دەردەکەون.</p></div>`;
+    renderMessages();
+  }
+  else if(sec==='ai') box.innerHTML = `<h2>یاریدەدەری زیرەکی دەستکرد</h2><a class="btn gold" href="https://gemini.google.com" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i>کردنەوەی زیرەکی دەستکرد</a>`;
+  else if(sec==='about') box.innerHTML = about(T);
+  else box.innerHTML = settings();
+}
+
+// ===== نمرەکان =====
+function studentGrades(){
+  const cell = (l,v,c='') => `<div class="score ${c}"><span>${l}</span><strong>${v ?? '—'}</strong></div>`;
+  return `<h2>کارتی نمرەی قوتابی: ${esc(me.name)}</h2><div class="scores">
+    ${cell('هەڵسەنگاندنی یەکەم (10)',me.g10a)}${cell('نووسین (20)',me.g20)}${cell('هەڵسەنگاندنی دووەم (10)',me.g10b)}${cell('تاقیکردنەوەی کۆتایی (60)',me.g60)}${cell('کۆی گشتی (100)',total(me),'total')}</div>
+    <p class="muted" style="margin-top:10px">سێریاڵ: <span dir="ltr">${esc(me.pin)}</span></p>`;
+}
+const inGroup = () => students.filter(s=>s.group_id===gid);
+function teacherGrades(){
+  const rows = inGroup().map((s,i)=>`<tr><td>${i+1}</td><td class="name">${esc(s.name)}</td><td dir="ltr">${esc(s.pin)}</td>
+    ${[['g10a',10],['g20',20],['g10b',10],['g60',60]].map(([k,m])=>`<td><input type="number" step="0.5" min="0" max="${m}" value="${s[k] ?? ''}" aria-label="${esc(s.name)} ${m}" onchange="saveGrade(this,${students.indexOf(s)},'${k}',${m})"></td>`).join('')}
+    <td><b id="tot-${students.indexOf(s)}">${total(s)}</b></td>
+    <td><button class="btn ghost sm" title="دەستکاری" onclick="editStudent(${students.indexOf(s)})"><i class="fa-solid fa-pen"></i></button> <button class="btn red sm" title="سڕینەوە" onclick="delStudent(${students.indexOf(s)})"><i class="fa-solid fa-trash"></i></button></td></tr>`).join('');
+  return `<div class="row between"><h2>تۆماری نمرەکان</h2><div class="row" style="margin-bottom:12px">
+    <button class="btn gold sm" onclick="addStudent()"><i class="fa-solid fa-user-plus"></i>قوتابی</button>
+    <button class="btn sm" onclick="addGroup()"><i class="fa-solid fa-folder-plus"></i>پۆل</button>
+    <button class="btn ghost sm" onclick="renameGroup()">گۆڕینی ناوی پۆل</button>
+    <label class="btn ghost sm"><i class="fa-solid fa-file-import"></i>هاوردنی ئێکسڵ<input type="file" accept=".xlsx,.xls,.csv" class="hidden" onchange="importExcel(this)"></label>
+    <button class="btn ghost sm" onclick="exportExcel()"><i class="fa-solid fa-file-excel"></i>داگرتنی ئێکسڵ</button></div></div>
+    <div class="card tablewrap"><table><thead><tr><th>#</th><th>ناوی قوتابی</th><th>سێریاڵ</th><th>10</th><th>20</th><th>10</th><th>60</th><th>کۆ</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>
+    <p class="muted">هەر نمرەیەک خۆکار پاشەکەوت دەبێت (سەوز = گەیشتە سێرڤەر).</p>`;
+}
+async function saveGrade(el,i,k,max){
+  const s=students[i], v = el.value==='' ? null : Number(el.value);
+  el.className='';
+  if(v!==null && (v<0 || v>max)){ el.className='bad'; return toast(`نمرە دەبێت لە نێوان 0 و ${max} بێت.`); }
+  busy=true;
+  try{ await q(sb.from('wk_students').update({[k]:v}).eq('id',s.id).select().single()); s[k]=v; el.className='saved'; $('tot-'+i).textContent=total(s); lastSnap=snapshot(); }
+  catch(e){ el.className='bad'; }
+  finally{ busy=false; }
+}
+async function change(request, msg){ await q(request); await loadTeacher(); render(); lastSnap=snapshot(); if(msg) toast(msg); }
+function addStudent(){
+  const name=prompt('ناوی سیانی قوتابی:'); if(!name?.trim()) return;
+  const pin=prompt('سێریاڵ:'); if(!pin?.trim()) return;
+  change(sb.from('wk_students').insert({group_id:gid,name:name.trim(),pin:pin.trim()}),'قوتابی زیاد کرا.');
+}
+function editStudent(i){
+  const s=students[i];
+  const name=prompt('ناوی قوتابی:',s.name); if(name===null) return;
+  const pin=prompt('سێریاڵ:',s.pin); if(pin===null) return;
+  change(sb.from('wk_students').update({name:name.trim()||s.name,pin:pin.trim()||s.pin,fails:0,locked_until:null}).eq('id',s.id),'پاشەکەوت کرا.');
+}
+function delStudent(i){ if(confirm(`سڕینەوەی ${students[i].name}؟`)) change(sb.from('wk_students').delete().eq('id',students[i].id),'سڕایەوە.'); }
+function addGroup(){
+  const name=prompt('ناوی پۆلی نوێ:'); if(!name?.trim()) return;
+  gid='grp-'+Date.now(); change(sb.from('wk_groups').insert({id:gid,name:name.trim(),sort:groups.length}),'پۆل زیاد کرا.');
+}
+function renameGroup(){
+  const g=groups.find(x=>x.id===gid), name=prompt('ناوی نوێ:',g?.name); if(!name?.trim()) return;
+  change(sb.from('wk_groups').update({name:name.trim()}).eq('id',gid),'ناو گۆڕدرا.');
+}
+function exportExcel(){
+  const data=inGroup().map((s,i)=>({'#':i+1,'ناوی قوتابی':s.name,'سێریاڵ':s.pin,'10':s.g10a,'20':s.g20,'10b':s.g10b,'60':s.g60,'کۆی گشتی':total(s)}));
+  const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(data),'grades'); XLSX.writeFile(wb,`grades-${gid}.xlsx`);
+}
+// قوتابی بە سێریاڵ (یان ناو) دەناسرێتەوە؛ هیچ قوتابیەک ناسڕێتەوە
+async function importExcel(input){
+  const file=input.files[0]; if(!file) return;
+  const wb=XLSX.read(await file.arrayBuffer()), rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
+  input.value='';
+  const num=(v,m)=>v===undefined||v===''?undefined:(Number(v)>=0&&Number(v)<=m?Number(v):NaN);
+  const out=[];
+  for(const [n,r] of rows.entries()){
+    const name=String(r['ناوی قوتابی']??r['name']??'').trim(), pin=String(r['سێریاڵ']??r['pin']??r['PIN']??'').trim();
+    const old=inGroup().find(s=>pin && s.pin===pin) || inGroup().find(s=>s.name===name);
+    const row={id:old?.id||crypto.randomUUID(), group_id:gid, name:name||old?.name, pin:pin||old?.pin, sort:old?.sort??1000+n};
+    for(const [k,h,m] of [['g10a','10',10],['g20','20',20],['g10b','10b',10],['g60','60',60]]){
+      const v=num(r[h]??r[k],m);
+      if(Number.isNaN(v)) return toast(`نمرەی هەڵە لە ڕیزی ${n+2}.`);
+      row[k]=v===undefined?(old?.[k]??null):v;
+    }
+    if(!row.name||!row.pin) return toast(`ناو یان سێریاڵ نییە لە ڕیزی ${n+2}.`);
+    out.push(row);
+  }
+  if(!out.length) return toast('فایلەکە بەتاڵە.');
+  if(confirm(`${out.length} قوتابی هاوردە بکرێن؟`)) change(sb.from('wk_students').upsert(out),'هاوردە کرا.');
+}
+
+// ===== وانە، پەرتووک، ئەرک، پلان =====
+function resources(kind){
+  const [title,icon,accept]=KINDS[kind], T=role==='teacher';
+  const form = !T ? '' : `<form class="card stack" onsubmit="addItem(event,'${kind}')">
+    <div class="grid2"><input id="r-title" required placeholder="ناونیشان"><input id="r-link" dir="ltr" type="url" placeholder="بەستەر (YouTube / Drive) - ئیختیاری"></div>
+    <label class="muted">فایل (زۆرترین قەبارە ${MAX_MB}MB)<input id="r-file" type="file" accept="${accept}"></label>
+    <textarea id="r-desc" rows="2" placeholder="تێبینی"></textarea>
+    <div class="row"><select id="r-scope" style="width:auto"><option value="one">تەنها ئەم پۆلە</option><option value="all">هەموو پۆلەکان</option></select><button id="r-send" class="btn">ناردن بۆ قوتابیان</button></div>
+    <progress id="r-bar" class="hidden" max="100" value="0"></progress></form>`;
+  const list = mine(items).filter(x=>x.kind===kind).map(x=>`<div class="card row between">
+    <div><b><i class="fa-solid ${icon}" style="color:var(--gold)"></i> ${esc(x.title)}</b>${x.descr?`<div>${esc(x.descr)}</div>`:''}<div class="muted">${new Date(x.created_at).toLocaleDateString('en-GB')} • ${x.group_id?'ئەم پۆلە':'هەموو پۆلەکان'}</div></div>
+    <div class="row">${safeUrl(x.link)?`<button class="btn sm" onclick="openViewer(${x.id})"><i class="fa-solid fa-eye"></i>بینین</button><a class="btn ghost sm" target="_blank" rel="noopener" href="${esc(x.path?x.link+'?download':x.link)}"><i class="fa-solid fa-download"></i>داگرتن</a>`:''}
+    ${T?`<button class="btn red sm" onclick="delItem(${x.id})">سڕینەوە</button>`:''}</div></div>`).join('');
+  return `<h2>${title}</h2>${form}${list || '<p class="muted">هێشتا هیچ شتێک زیاد نەکراوە.</p>'}`;
+}
+async function upload(file, path){
+  const {data:{session}} = await sb.auth.getSession();
+  return new Promise((ok,no)=>{
+    const x=new XMLHttpRequest();
+    x.open('POST',`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`);
+    x.setRequestHeader('apikey',SUPABASE_KEY); x.setRequestHeader('Authorization','Bearer '+session.access_token);
+    x.setRequestHeader('Content-Type',file.type||'application/octet-stream');
+    x.upload.onprogress=e=>{ if($('r-bar')) $('r-bar').value=e.loaded/e.total*100; };
+    x.onload=()=>x.status<300?ok():no(new Error(`${x.status} ${x.responseText}`));
+    x.onerror=()=>no(new Error('پەیوەندی پچڕا'));
+    x.send(file);
+  });
+}
+async function addItem(e,kind){
+  e.preventDefault();
+  const file=$('r-file').files[0];
+  let link=$('r-link').value.trim(), path='', mime='';
+  if(!file && link && !safeUrl(link)) return toast('بەستەرەکە دەبێت بە https:// دەست پێ بکات.');
+  if(file && file.size > MAX_MB*1024*1024) return toast(`فایلەکە ${(file.size/1048576).toFixed(0)}MB ـە و سنوور ${MAX_MB}MB ـە. بچووکی بکەرەوە، یان لە YouTube/Drive دایبنێ و بەستەرەکەی لێرە بنووسە.`);
+  const data={kind, title:$('r-title').value.trim(), descr:$('r-desc').value.trim(), group_id:$('r-scope').value==='all'?null:gid};
+  $('r-send').disabled=true; busy=true;
+  try{
+    if(file){
+      const ext=(file.name.match(/\.[a-z0-9]+$/i)||[''])[0].toLowerCase();
+      path=`${kind}/${crypto.randomUUID()}${ext}`; mime=file.type;
+      $('r-bar').classList.remove('hidden');
+      await upload(file,path);
+      link=sb.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+    }
+    await change(sb.from('wk_items').insert({...data,link,path,mime}),'نێردرا بۆ قوتابیان.');
+  }catch(err){ console.error(err); toast('نەنێردرا: '+err.message); if($('r-send')) $('r-send').disabled=false; }
+  finally{ busy=false; }
+}
+async function delItem(id){
+  const x=items.find(i=>i.id===id); if(!confirm(`سڕینەوەی «${x.title}»؟`)) return;
+  await change(sb.from('wk_items').delete().eq('id',id),'سڕایەوە.');
+  if(x.path) await sb.storage.from(BUCKET).remove([x.path]);
+}
+function openViewer(id){
+  const x=items.find(i=>i.id===id), u=safeUrl(x.link), yt=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|live\/|embed\/))([\w-]{11})/);
+  const drive=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+  $('v-title').textContent=x.title; $('v-open').href=u;
+  $('v-body').innerHTML = yt ? `<iframe src="https://www.youtube.com/embed/${yt[1]}" allowfullscreen></iframe>`
+    : drive ? `<iframe src="https://drive.google.com/file/d/${drive[1]}/preview" allowfullscreen></iframe>`
+    : x.mime?.startsWith('video/') || /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u) ? `<video controls src="${esc(u)}"></video>`
+    : x.mime?.startsWith('image/') ? `<img src="${esc(u)}" alt="">` : `<iframe src="${esc(u)}"></iframe>`;
+  $('viewer').classList.remove('hidden');
+}
+function closeViewer(){ $('v-body').innerHTML=''; $('viewer').classList.add('hidden'); }
+
+// ===== چات =====
+function renderMessages(){
+  const box=$('msgs'); if(!box) return;
+  box.innerHTML=chatList().map(m=>`<div class="msg ${m.from_teacher?'t':''}"><b>${esc(m.by_name)}</b>${role==='teacher'?` <button class="btn red sm" title="سڕینەوە" onclick="delMsg(${m.id})">×</button>`:''}<div>${esc(m.body)}</div></div>`).join('') || '<p class="muted">هیچ پەیامێک نییە.</p>';
+  box.scrollTop=box.scrollHeight;
+}
+function delMsg(id){ if(confirm('پەیامەکە بسڕدرێتەوە؟')) change(sb.from('wk_messages').delete().eq('id',id)); }
+async function sendMsg(e){
+  e.preventDefault();
+  const input=$('chat-in'), body=input.value.trim(); if(!body) return;
+  if(role==='teacher') await q(sb.from('wk_messages').insert({group_id:gid,by_name:profile.name||'مامۆستا',from_teacher:true,body}));
+  else if(!await q(sb.rpc('wk_send',{...creds,p_body:body}))) return toast('نەنێردرا. دووبارە بچۆ ژوورەوە.');
+  input.value=''; await refresh(false); renderMessages();
+}
+
+// ===== دەربارە و ڕێکخستن =====
+function about(T){
+  const p=profile;
+  if(!T) return `<h2>دەربارەی مامۆستا</h2><div class="card"><h2>${esc(p.name)}</h2><b style="color:#9a7209">${esc(p.school)}</b><p>${esc(p.experience)}</p><p>${esc(p.bio)}</p></div>`;
+  return `<h2>دەربارەی مامۆستا</h2><form class="card stack" onsubmit="saveProfile(event)">
+    ${[['name','ناو'],['school','قوتابخانە'],['experience','ئەزموون'],['phone','تەلەفۆن']].map(([k,l])=>`<label class="muted">${l}<input id="p-${k}" value="${esc(p[k])}"></label>`).join('')}
+    <label class="muted">ژیاننامە<textarea id="p-bio" rows="5">${esc(p.bio)}</textarea></label><button class="btn">پاشەکەوتکردن</button></form>`;
+}
+function saveProfile(e){
+  e.preventDefault();
+  const p={id:1}; ['name','school','experience','phone','bio'].forEach(k=>p[k]=$('p-'+k).value.trim());
+  change(sb.from('wk_profile').upsert(p),'زانیاریەکان پاشەکەوت کران.');
+}
+function settings(){
+  return `<h2>ڕێکخستن</h2><form class="card stack" onsubmit="savePassword(event)"><label class="muted">وشەی نهێنی نوێ (لانی کەم ٨ پیت)<input id="new-pass" type="password" dir="ltr" minlength="8" required autocomplete="new-password"></label><button class="btn">گۆڕینی وشەی نهێنی</button></form>
+    <div class="card"><b>پاشەکەوتی یەدەگ</b><p class="muted">سێریاڵی قوتابیانی تێدایە، لای خۆت هەڵیبگرە.</p><button class="btn ghost" onclick="backup()"><i class="fa-solid fa-download"></i>داگرتنی داتا (JSON)</button></div>`;
+}
+async function savePassword(e){ e.preventDefault(); await q(sb.auth.updateUser({password:$('new-pass').value})); $('new-pass').value=''; toast('وشەی نهێنی گۆڕدرا.'); }
+function backup(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify({groups,students,items,messages,profile},null,2)],{type:'application/json'}));
+  a.download='portal-backup.json'; a.click();
+}
+
+(async()=>{
+  try{
+    await loadPublic();
+    const {data:{session}}=await sb.auth.getSession();
+    if(session) await startTeacher();
+  }catch(e){ toast('سێرڤەر ئامادە نییە. دڵنیابە setup.sql ڕەن کراوە.'); }
+})();
+</script>
+</body>
+</html>
