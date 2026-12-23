@@ -135,7 +135,7 @@
             </section>
 
             <section class="bg-white rounded-3xl p-4 border shadow-sm grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <button onclick="setSec('grades')" class="app-card active" data-sec="grades"><span class="app-art" style="--a:#5b2a86;--b:#9b5fd0"><i class="fa-solid fa-chart-simple"></i></span><span class="app-label" dir="ltr">Grades (10 / 20 / 10 / 60)</span></button>
+                <button onclick="setSec('grades')" class="app-card active" data-sec="grades"><span class="app-art" style="--a:#5b2a86;--b:#9b5fd0"><i class="fa-solid fa-chart-simple"></i></span><span class="app-label">نمرەکان (10 / 20 / 10 / 60)</span></button>
                 <button onclick="setSec('lessons')" class="app-card" data-sec="lessons"><span class="app-art" style="--a:#0f2942;--b:#2f6aa3"><i class="fa-solid fa-circle-play"></i><span id="c-lessons" class="app-badge">0</span></span><span class="app-label">وانە و ڤیدیۆکان</span></button>
                 <button onclick="setSec('books')" class="app-card" data-sec="books"><span class="app-art" style="--a:#0b6b4f;--b:#34b48a"><i class="fa-solid fa-book"></i><span id="c-books" class="app-badge">0</span></span><span class="app-label">پەرتووک و مەلزەمەکان</span></button>
                 <button onclick="setSec('homework')" class="app-card" data-sec="homework"><span class="app-art" style="--a:#b4501a;--b:#f0883e"><i class="fa-solid fa-list-check"></i><span id="c-homework" class="app-badge">0</span></span><span class="app-label">ئەرکی ماڵەوە</span></button>
@@ -150,17 +150,24 @@
         </main>
     </div>
 
+    <div id="viewer-modal" class="fixed inset-0 z-50 hidden bg-black/80 p-4 flex items-center justify-center" oncontextmenu="return false">
+        <div class="bg-white rounded-3xl max-w-4xl w-full p-4 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between border-b pb-2">
+                <div id="viewer-title" class="font-extrabold text-sm text-academy-navy">بینینی ناوەڕۆک لەناو پۆرتاڵ</div>
+                <button onclick="closeViewer()" class="px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-bold">داخستن</button>
+            </div>
+            <div id="viewer-body" class="min-h-[380px] max-h-[75vh] overflow-auto rounded-2xl bg-slate-900 flex items-center justify-center p-2"></div>
+        </div>
+    </div>
+
     <script id="EMBEDDED_PORTAL_DATA" type="application/json">
 {
-  "version": "2026-12-23-full-roster-en-scores",
+  "version": "2026-12-23-kurdish-viewer-fix",
   "liveSyncUrl": "portal-data.json",
   "supabaseUrl": "",
   "supabaseAnonKey": "",
   "supabaseTable": "portal_state",
   "supabaseBucket": "portal-files",
-  "githubRepo": "waleedkali2021-source/Waleed-Khalid-Ali---.-",
-  "githubBranch": "main",
-  "githubPath": "portal-data.json",
   "teacherPasscode": "Waleed2026",
   "teacherProfile": {
     "name": "وليد خالد علي (Waleed Khalid Ali)",
@@ -293,7 +300,7 @@
     </script>
 
     <script>
-        const KEY = 'waleed_portal_v15';
+        const KEY = 'waleed_portal_v16';
         const embedded = JSON.parse(document.getElementById('EMBEDDED_PORTAL_DATA').textContent);
         let db = JSON.parse(localStorage.getItem(KEY) || 'null') || structuredClone(embedded);
         let role = null, gid = '12sB', sid = null, sec = 'grades', editingId = null;
@@ -323,11 +330,16 @@
         function total(s){ return (Number(s.g10a)||0)+(Number(s.g20)||0)+(Number(s.g10b)||0)+(Number(s.g60)||0); }
         function saveLocal(){ db.version = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(db)); }
 
+        function cleanTableName(raw){
+            const t = (raw || 'portal_state').trim().replace(/^public\./i, '');
+            return /^[a-zA-Z0-9_]+$/.test(t) ? t : 'portal_state';
+        }
+
         function getSupabaseConfig(){
             return {
                 url: (db.supabaseUrl || '').trim().replace(/\/+$/, ''),
                 key: (db.supabaseAnonKey || '').trim(),
-                table: (db.supabaseTable || 'portal_state').trim(),
+                table: cleanTableName(db.supabaseTable),
                 bucket: (db.supabaseBucket || 'portal-files').trim()
             };
         }
@@ -339,34 +351,47 @@
             autoPushTimer = setTimeout(()=>{ autoPushTimer = null; pushToServer(true); }, delayMs);
         }
 
+        function readFileAsDataUrl(file){
+            return new Promise((resolve, reject)=>{
+                const r = new FileReader();
+                r.onload = ()=>resolve(r.result);
+                r.onerror = reject;
+                r.readAsDataURL(file);
+            });
+        }
+
         async function uploadToSupabaseStorage(file, folder){
             const sb = getSupabaseConfig();
-            if(!sb.url || !sb.key) throw new Error('سەرەتا Supabase URL و Key لە ڕێکخستن دابنێ.');
-            const safeName = `${Date.now()}-${file.name.replace(/[^\w.\-]/g,'_')}`;
-            const objectPath = `${folder}/${gid}/${safeName}`;
-            const uploadUrl = `${sb.url}/storage/v1/object/${encodeURIComponent(sb.bucket)}/${objectPath}`;
-            const res = await fetch(uploadUrl, {
-                method: 'POST',
-                headers: {
-                    'apikey': sb.key,
-                    'Authorization': `Bearer ${sb.key}`,
-                    'Content-Type': file.type || 'application/octet-stream',
-                    'x-upsert': 'true'
-                },
-                body: file
-            });
-            if(!res.ok){
-                const txt = await res.text();
-                throw new Error(`Storage ${res.status}: ${txt}`);
+            if(sb.url && sb.key){
+                const safeName = `${Date.now()}-${file.name.replace(/[^\w.\-]/g,'_')}`;
+                const objectPath = `${folder}/${gid}/${safeName}`;
+                const uploadUrl = `${sb.url}/storage/v1/object/${sb.bucket}/${objectPath}`;
+                const res = await fetch(uploadUrl, {
+                    method: 'POST',
+                    headers: {
+                        'apikey': sb.key,
+                        'Authorization': `Bearer ${sb.key}`,
+                        'Content-Type': file.type || 'application/octet-stream',
+                        'x-upsert': 'true'
+                    },
+                    body: file
+                });
+                if(res.ok){
+                    return { url: `${sb.url}/storage/v1/object/public/${sb.bucket}/${objectPath}`, mime: file.type || '', name: file.name };
+                }
             }
-            return `${sb.url}/storage/v1/object/public/${encodeURIComponent(sb.bucket)}/${objectPath}`;
+            if(file.size <= 3 * 1024 * 1024){
+                const dataUrl = await readFileAsDataUrl(file);
+                return { url: dataUrl, mime: file.type || '', name: file.name };
+            }
+            throw new Error('فایلەکە گەورەیە؛ تکایە بەکێتی portal-files لە Supabase چالاک بکە یان بەستەری ڕاستەوخۆ دابنێ.');
         }
 
         async function pushToServer(silent = false){
             saveLocal();
             const sb = getSupabaseConfig();
             if(!sb.url || !sb.key){
-                if(!silent) toast('لە ڕێکخستنی مامۆستا Supabase URL و Key دابنێ.');
+                if(!silent) toast('داتاکان لەسەر ئامێرەکەت پاشەکەوت کران (Supabase URL/Key دانەنراوە).');
                 return;
             }
             if(isPushing){ pendingPush = true; return; }
@@ -376,24 +401,36 @@
             delete payloadObj.teacherPasscode;
             delete payloadObj.supabaseAnonKey;
 
+            const headers = {
+                'apikey': sb.key,
+                'Authorization': `Bearer ${sb.key}`,
+                'Content-Type': 'application/json',
+                'Prefer': 'return=minimal'
+            };
+
             try{
-                const endpoint = `${sb.url}/rest/v1/${encodeURIComponent(sb.table)}?on_conflict=id`;
-                const res = await fetch(endpoint, {
-                    method: 'POST',
+                const tableUrl = `${sb.url}/rest/v1/${sb.table}`;
+                let res = await fetch(`${tableUrl}?id=eq.main`, {
+                    method: 'PATCH',
                     cache: 'no-store',
-                    headers: {
-                        'apikey': sb.key,
-                        'Authorization': `Bearer ${sb.key}`,
-                        'Content-Type': 'application/json',
-                        'Prefer': 'resolution=merge-duplicates,return=representation'
-                    },
-                    body: JSON.stringify([{ id: 'main', data: payloadObj, updated_at: db.version }])
+                    headers,
+                    body: JSON.stringify({ data: payloadObj, updated_at: db.version })
                 });
-                if(!res.ok){
-                    const errText = await res.text();
-                    throw new Error(`HTTP ${res.status}: ${errText}`);
+
+                if(res.status === 404 || res.status === 400){
+                    res = await fetch(tableUrl, {
+                        method: 'POST',
+                        cache: 'no-store',
+                        headers: { ...headers, 'Prefer': 'resolution=merge-duplicates,return=minimal' },
+                        body: JSON.stringify({ id: 'main', data: payloadObj, updated_at: db.version })
+                    });
                 }
-                if(!silent) toast('داتاکان لە Supabase سەیڤ و بڵاو کرانەوە.');
+
+                if(!res.ok){
+                    const txt = await res.text();
+                    throw new Error(`HTTP ${res.status}: ${txt}`);
+                }
+                if(!silent) toast('داتاکان لە Supabase پاشەکەوت و بڵاو کرانەوە.');
             }catch(e){
                 console.error(e);
                 toast(`هەڵەی پاشەکەوتکردن: ${e.message}`);
@@ -405,9 +442,9 @@
 
         async function syncLiveData(showMsg = false){
             const sb = getSupabaseConfig();
-            if(!sb.url || !sb.key){ if(showMsg) toast('Supabase URL و Key لە ڕێکخستندا نییە.'); return; }
+            if(!sb.url || !sb.key){ if(showMsg) toast('داتای ناوخۆیی چالاکە.'); return; }
             try{
-                const endpoint = `${sb.url}/rest/v1/${encodeURIComponent(sb.table)}?id=eq.main&select=data,updated_at&_t=${Date.now()}`;
+                const endpoint = `${sb.url}/rest/v1/${sb.table}?id=eq.main&select=data,updated_at&_t=${Date.now()}`;
                 const res = await fetch(endpoint, {
                     cache: 'no-store',
                     headers: { 'apikey': sb.key, 'Authorization': `Bearer ${sb.key}`, 'Pragma': 'no-cache' }
@@ -432,6 +469,9 @@
                     db = {
                         ...embedded, ...remote,
                         gradebooks: { ...embedded.gradebooks, ...remote.gradebooks },
+                        lessons: (remote.lessons && remote.lessons.length) ? remote.lessons : (db.lessons || []),
+                        books: (remote.books && remote.books.length) ? remote.books : (db.books || []),
+                        homework: (remote.homework && remote.homework.length) ? remote.homework : (db.homework || []),
                         teacherPasscode: keepPass,
                         supabaseUrl: keepSbUrl,
                         supabaseAnonKey: keepSbKey,
@@ -442,10 +482,10 @@
                     db.teacherProfile = { ...(db.teacherProfile || {}), name: 'وليد خالد علي (Waleed Khalid Ali)' };
                     localStorage.setItem(KEY, JSON.stringify(db));
                     if(role){ renderFolders(); renderBadges(); renderStage(); }
-                    if(showMsg) toast('داتا نوێیەکان لە Supabase هێنرانەوە.');
+                    if(showMsg) toast('داتا نوێیەکان هێنرانەوە.');
                 }
             }catch(e){
-                if(showMsg) toast('پەیوەندی بە Supabase سەرکەوتوو نەبوو.');
+                if(showMsg) toast('پەیوەندی بە سێرڤەر سەرکەوتوو نەبوو.');
             }
         }
 
@@ -463,7 +503,7 @@
             document.getElementById('btn-push-server').classList.toggle('hidden', !isT);
             document.querySelectorAll('.teacher-only').forEach(el=>el.classList.toggle('hidden', !isT));
             const st = !isT ? (db.gradebooks[gid]||[]).find(x=>x.id===sid) : null;
-            document.getElementById('sub-info').textContent = isT ? 'ئامادەیی چەمەی تێکەڵاو — بەڕێوەبردنی هەموو پۆلەکان' : `قوتابی: ${st?.name||''} | PIN: ${st?.pin||''}`;
+            document.getElementById('sub-info').textContent = isT ? 'ئامادەیی چەمەی تێکەڵاو — بەڕێوەبردنی هەموو پۆلەکان' : `قوتابی: ${st?.name||''} | سێریاڵ: ${st?.pin||''}`;
             renderFolders(); renderBadges(); setSec('grades'); startLivePolling();
         }
 
@@ -475,7 +515,7 @@
                         <div class="w-9 h-9 rounded-xl bg-academy-navy text-academy-gold flex items-center justify-center"><i class="fa-solid ${g.icon}"></i></div>
                         <div>
                             <div class="font-extrabold text-xs text-academy-navy">${g.name}</div>
-                            <div class="text-[11px] text-slate-500">${(db.gradebooks[g.id]||[]).length} Students</div>
+                            <div class="text-[11px] text-slate-500">${(db.gradebooks[g.id]||[]).length} قوتابی</div>
                         </div>
                     </div>
                 </div>`).join('');
@@ -491,6 +531,21 @@
 
         function setSec(s){ sec=s; document.querySelectorAll('.app-card').forEach(c=>c.classList.toggle('active',c.dataset.sec===s)); renderStage(); }
 
+        function openViewer(title, link, mime){
+            document.getElementById('viewer-title').textContent = title || 'بینینی ناوەڕۆک';
+            const body = document.getElementById('viewer-body');
+            if(!link){ body.innerHTML = '<p class="text-white text-sm">هیچ فایلێک نییە.</p>'; }
+            else if(mime?.startsWith('video/') || /\.(mp4|webm|mov|m4v)(\?|$)/i.test(link)){
+                body.innerHTML = `<video controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false" class="w-full max-h-[70vh] rounded-xl bg-black" src="${link}"></video>`;
+            } else if(mime?.startsWith('image/') || link.startsWith('data:image/')){
+                body.innerHTML = `<img src="${link}" oncontextmenu="return false" class="max-h-[70vh] rounded-xl object-contain select-none">`;
+            } else {
+                body.innerHTML = `<iframe src="${link}#toolbar=0&navpanes=0" class="w-full h-[70vh] rounded-xl bg-white" sandbox="allow-scripts allow-same-origin"></iframe>`;
+            }
+            document.getElementById('viewer-modal').classList.remove('hidden');
+        }
+        function closeViewer(){ document.getElementById('viewer-body').innerHTML=''; document.getElementById('viewer-modal').classList.add('hidden'); }
+
         function renderResourceList(key, title, placeholderTitle, placeholderDesc, isT, acceptTypes){
             const items = (db[key]||[]).filter(x=>x.groupId==='all'||x.groupId===gid);
             const formHtml = isT ? `
@@ -498,10 +553,10 @@
                     <div class="font-extrabold text-xs text-academy-navy">زیادکردن و ناردن بۆ قوتابیان — ${title}</div>
                     <div class="grid sm:grid-cols-2 gap-2">
                         <input id="res-title" required placeholder="${placeholderTitle}" class="border rounded-xl px-3 py-2 text-sm bg-white">
-                        <input id="res-link" dir="ltr" placeholder="بەستەر (ئیختیاری ئەگەر فایل ئەپلۆد دەکەیت)" class="border rounded-xl px-3 py-2 text-sm bg-white">
+                        <input id="res-link" dir="ltr" placeholder="بەستەر (ئیختیاری)" class="border rounded-xl px-3 py-2 text-sm bg-white">
                     </div>
                     <div class="bg-white border border-dashed rounded-xl p-3">
-                        <label class="block text-xs font-bold text-academy-navy mb-1"><i class="fa-solid fa-upload ml-1"></i>ئەپلۆدی فایل (PDF / Video / Image / Word)</label>
+                        <label class="block text-xs font-bold text-academy-navy mb-1"><i class="fa-solid fa-upload ml-1"></i>هەڵبژاردنی فایل (Activity Book PDF / ڤیدیۆ / وێنە)</label>
                         <input id="res-file" type="file" accept="${acceptTypes}" class="block w-full text-xs">
                     </div>
                     <textarea id="res-desc" rows="2" placeholder="${placeholderDesc}" class="w-full border rounded-xl px-3 py-2 text-sm bg-white"></textarea>
@@ -510,26 +565,25 @@
                             <option value="${gid}">تەنها ئەم پۆلە</option>
                             <option value="all">هەموو پۆلەکان</option>
                         </select>
-                        <button class="px-4 py-2 rounded-xl bg-academy-navy text-white text-xs font-bold">ئەپلۆد و ناردن بۆ قوتابیان</button>
+                        <button class="px-4 py-2 rounded-xl bg-academy-navy text-white text-xs font-bold">ناردن بۆ قوتابیان</button>
                     </div>
                 </form>` : '';
 
             const listHtml = items.length ? items.map(x=>{
-                const isVideo = /\.(mp4|webm|mov|m4v)(\?|$)/i.test(x.link || '');
+                const safeTitle = (x.title||'').replace(/'/g,"'");
                 return `
                 <div class="border rounded-2xl p-4 space-y-2.5 hover:border-academy-gold transition">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div class="space-y-1">
                             <div class="font-extrabold text-sm text-academy-navy">${x.title}</div>
                             ${x.desc?`<p class="text-xs text-slate-600">${x.desc}</p>`:''}
-                            <div class="text-[11px] text-slate-400">${x.date||''} • ${x.groupId==='all'?'All Classes':gid}</div>
+                            <div class="text-[11px] text-slate-400">${x.date||''} • ${x.groupId==='all'?'هەموو پۆلەکان':gid}</div>
                         </div>
                         <div class="flex items-center gap-2">
-                            ${x.link?`<a href="${x.link}" target="_blank" rel="noopener" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"><i class="fa-solid fa-download ml-1"></i>Open / Download</a>`:''}
-                            ${isT?`<button onclick="delItem('${key}','${x.id}')" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">سڕینەوە</button>`:''}
+                            ${x.link?`<button type="button" onclick="openViewer('${safeTitle}','${x.link}','${x.mime||''}')" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"><i class="fa-solid fa-eye ml-1"></i>بینین لەناو وێبسایت</button>`:''}
+                            ${isT?`<button type="button" onclick="delItem('${key}','${x.id}')" class="px-3 py-2 rounded-xl bg-rose-50 text-rose-600 text-xs font-bold">سڕینەوە</button>`:''}
                         </div>
                     </div>
-                    ${isVideo ? `<video controls class="w-full max-h-80 rounded-xl bg-black" src="${x.link}"></video>` : ''}
                 </div>`;
             }).join('') : `<p class="text-sm text-slate-400 py-6 text-center">هێشتا هیچ شتێک لە بەشی ${title} زیاد نەکراوە.</p>`;
 
@@ -539,17 +593,32 @@
         async function addItem(e, key){
             e.preventDefault();
             let link = document.getElementById('res-link').value.trim();
+            let mime = '';
             const file = document.getElementById('res-file')?.files?.[0];
             if(file){
-                try{ toast('خەریکە فایلەکە ئەپلۆد دەکرێت...'); link = await uploadToSupabaseStorage(file, key); }
-                catch(err){ console.error(err); return toast(`هەڵەی ئەپلۆدی فایل: ${err.message}`); }
+                try{
+                    toast('خەریکە فایلەکە ئامادە و ئەپلۆد دەکرێت...');
+                    const up = await uploadToSupabaseStorage(file, key);
+                    link = up.url; mime = up.mime;
+                }catch(err){
+                    console.error(err);
+                    return toast(`هەڵەی فایل: ${err.message}`);
+                }
             }
             db[key] = db[key] || [];
-            db[key].unshift({ id: key+'-'+Date.now(), title: document.getElementById('res-title').value.trim(), link, desc: document.getElementById('res-desc').value.trim(), groupId: document.getElementById('res-scope').value, date: new Date().toLocaleDateString('en-GB') });
-            renderBadges(); renderStage(); scheduleAutoPush(300); toast('زیادکرا و بۆ قوتابیان نێردرا.');
+            db[key].unshift({
+                id: key+'-'+Date.now(),
+                title: document.getElementById('res-title').value.trim(),
+                link, mime,
+                desc: document.getElementById('res-desc').value.trim(),
+                groupId: document.getElementById('res-scope').value,
+                date: new Date().toLocaleDateString('ckb-IQ')
+            });
+            renderBadges(); renderStage(); scheduleAutoPush(200);
+            toast('نێردرا و لەناو پۆرتاڵ پاشەکەوت کرا.');
         }
 
-        function delItem(key, id){ db[key] = (db[key]||[]).filter(x=>x.id!==id); renderBadges(); renderStage(); scheduleAutoPush(300); toast('سڕایەوە.'); }
+        function delItem(key, id){ db[key] = (db[key]||[]).filter(x=>x.id!==id); renderBadges(); renderStage(); scheduleAutoPush(200); toast('سڕایەوە.'); }
 
         function renderStage(){
             const box = document.getElementById('stage'); const isT = role==='teacher';
@@ -557,7 +626,7 @@
                 if(!isT){
                     const st = (db.gradebooks[gid]||[]).find(x=>x.id===sid);
                     box.innerHTML = `<div class="academic-pattern text-white rounded-2xl p-6 space-y-4">
-                        <h3 class="font-extrabold text-lg">Student Grade Card: ${st.name}</h3>
+                        <h3 class="font-extrabold text-lg">کارتی نمرەی قوتابی: ${st.name}</h3>
                         <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-center" dir="ltr">
                             <div class="p-3 rounded-xl bg-white/10"><div class="text-xs font-semibold">Assessment (10)</div><div class="text-2xl font-mono font-extrabold">${st.g10a}</div></div>
                             <div class="p-3 rounded-xl bg-amber-400/25"><div class="text-xs font-semibold">Written (20)</div><div class="text-2xl font-mono font-extrabold">${st.g20}</div></div>
@@ -581,34 +650,34 @@
                         <td id="t-${s.id}" class="p-1.5 text-center"><span class="score-pill bg-academy-navy text-academy-goldLight">${total(s)}</span></td>
                         <td class="p-1.5 text-center whitespace-nowrap">
                             ${isEd
-                                ? `<button onclick="saveStudentEdit('${s.id}')" class="px-2 py-1 rounded bg-emerald-600 text-white text-xs font-bold">Save</button>
-                                   <button onclick="editingId=null;renderStage();" class="px-2 py-1 rounded bg-slate-200 text-slate-700 text-xs font-bold">Cancel</button>`
-                                : `<button onclick="editingId='${s.id}';renderStage();" class="px-2 py-1 rounded bg-amber-100 text-amber-800 text-xs font-bold"><i class="fa-solid fa-pen"></i> Edit</button>
+                                ? `<button onclick="saveStudentEdit('${s.id}')" class="px-2 py-1 rounded bg-emerald-600 text-white text-xs font-bold">سەیڤ</button>
+                                   <button onclick="editingId=null;renderStage();" class="px-2 py-1 rounded bg-slate-200 text-slate-700 text-xs font-bold">پاشگەز</button>`
+                                : `<button onclick="editingId='${s.id}';renderStage();" class="px-2 py-1 rounded bg-amber-100 text-amber-800 text-xs font-bold"><i class="fa-solid fa-pen"></i> دەستکاری</button>
                                    <button onclick="delStudent('${s.id}')" class="px-2 py-1 rounded bg-rose-50 text-rose-600 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>`}
                         </td>
                     </tr>`;
                 }).join('');
                 box.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                    <h3 class="font-extrabold text-academy-navy" dir="ltr">Gradebook (10 / 20 / 10 / 60) — Auto-Sync</h3>
+                    <h3 class="font-extrabold text-academy-navy">تۆماری نمرەکانی پۆل (10 / 20 / 10 / 60) — سەیڤی خۆکار</h3>
                     <div class="flex flex-wrap gap-2">
-                        <button onclick="toggleAddStudent()" class="px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold"><i class="fa-solid fa-user-plus ml-1"></i>Add Student</button>
-                        <button onclick="addNewGroup()" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold"><i class="fa-solid fa-folder-plus ml-1"></i>Add Class</button>
-                        <button onclick="renameCurrentGroup()" class="px-3 py-2 rounded-xl bg-slate-700 text-white text-xs font-bold"><i class="fa-solid fa-pen ml-1"></i>Rename</button>
-                        <label class="px-3 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-file-excel ml-1"></i>Import Excel<input type="file" accept=".xlsx,.xls,.csv" onchange="importExcel(event)" class="hidden"></label>
-                        <button onclick="exportExcel()" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"><i class="fa-solid fa-download ml-1"></i>Export Excel</button>
-                        <button onclick="pushToServer(false)" class="px-3.5 py-2 rounded-xl bg-academy-navy text-white text-xs font-bold">Push to Server</button>
+                        <button onclick="toggleAddStudent()" class="px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold"><i class="fa-solid fa-user-plus ml-1"></i>زیادکردنی قوتابی</button>
+                        <button onclick="addNewGroup()" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold"><i class="fa-solid fa-folder-plus ml-1"></i>زیادکردنی پۆل</button>
+                        <button onclick="renameCurrentGroup()" class="px-3 py-2 rounded-xl bg-slate-700 text-white text-xs font-bold"><i class="fa-solid fa-pen ml-1"></i>گۆڕینی ناوی پۆل</button>
+                        <label class="px-3 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-file-excel ml-1"></i>هاوردنی ئێکسڵ<input type="file" accept=".xlsx,.xls,.csv" onchange="importExcel(event)" class="hidden"></label>
+                        <button onclick="exportExcel()" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"><i class="fa-solid fa-download ml-1"></i>داگرتنی ئێکسڵ</button>
+                        <button onclick="pushToServer(false)" class="px-3.5 py-2 rounded-xl bg-academy-navy text-white text-xs font-bold">ناردن بۆ سێرڤەر</button>
                     </div>
                 </div>
                 <form id="add-student-form" onsubmit="addStudent(event)" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 mb-3 grid grid-cols-1 sm:grid-cols-5 gap-2">
-                    <input id="ns-name" required placeholder="Student Full Name" class="sm:col-span-2 border rounded-xl px-3 py-2 text-xs bg-white">
-                    <input id="ns-pin" required dir="ltr" placeholder="PIN" class="border rounded-xl px-3 py-2 text-xs bg-white text-center font-mono">
+                    <input id="ns-name" required placeholder="ناوی سیانی قوتابی" class="sm:col-span-2 border rounded-xl px-3 py-2 text-xs bg-white">
+                    <input id="ns-pin" required dir="ltr" placeholder="سێریاڵ (PIN)" class="border rounded-xl px-3 py-2 text-xs bg-white text-center font-mono">
                     <input id="ns-g10a" type="number" step="0.5" placeholder="10" class="border rounded-xl px-3 py-2 text-xs bg-white text-center font-mono">
-                    <button class="rounded-xl bg-academy-navy text-white text-xs font-bold py-2">Add</button>
+                    <button class="rounded-xl bg-academy-navy text-white text-xs font-bold py-2">تۆمارکردن</button>
                 </form>
                 <div class="overflow-x-auto"><table class="w-full text-xs sm:text-sm"><thead><tr class="bg-academy-navy text-white" dir="ltr"><th class="p-2">#</th><th class="p-2 text-left">Student Name</th><th class="p-2">PIN</th><th class="p-2 bg-orange-600">10</th><th class="p-2 bg-amber-500 text-slate-900">20</th><th class="p-2 bg-orange-600">10</th><th class="p-2">60</th><th class="p-2">Total</th><th class="p-2">Edit</th></tr></thead><tbody>${rows}</tbody></table></div>`;
             } else if(sec==='lessons') box.innerHTML = renderResourceList('lessons','وانە و ڤیدیۆکان','ناونیشانی وانە یان ڤیدیۆ','تێبینی...',isT,'video/*,.pdf');
-            else if(sec==='books') box.innerHTML = renderResourceList('books','پەرتووک و مەلزەمەکان','ناوی پەرتووک یان مەلزەمە','ڕوونکردنەوە...',isT,'.pdf,image/*,.doc,.docx');
-            else if(sec==='homework') box.innerHTML = renderResourceList('homework','ئەرکی ماڵەوە','ناونیشانی ئەرکی ماڵەوە','وردەکاری...',isT,'.pdf,image/*,video/*,.doc,.docx');
+            else if(sec==='books') box.innerHTML = renderResourceList('books','پەرتووک و مەلزەمەکان','ناوی پەرتووک یان Activity Book','ڕوونکردنەوە...',isT,'.pdf,image/*,.doc,.docx');
+            else if(sec==='homework') box.innerHTML = renderResourceList('homework','ئەرکی ماڵەوە','ناونیشانی ئەرکی ماڵەوە','وردەکاری و پرسیارەکان...',isT,'.pdf,image/*,video/*,.doc,.docx');
             else if(sec==='plans') box.innerHTML = renderResourceList('teacherPlans','پلانی مامۆستا','ناونیشانی پلان','ناوەڕۆک...',isT,'.pdf,.doc,.docx');
             else if(sec==='chat'){
                 const msgs = db.chats[gid]||[];
@@ -631,7 +700,7 @@
                     <input id="sb-url" dir="ltr" value="${db.supabaseUrl||''}" placeholder="https://xxxx.supabase.co" class="w-full border rounded-xl px-3 py-2 font-mono text-xs">
                     <label class="block text-xs font-bold">Supabase Anon / Publishable Key</label>
                     <input id="sb-key" type="password" dir="ltr" value="${db.supabaseAnonKey||''}" class="w-full border rounded-xl px-3 py-2 font-mono text-xs">
-                    <label class="block text-xs font-bold">Table & Storage Bucket</label>
+                    <label class="block text-xs font-bold">ناوی خشتە (Table) و بەکێت (Bucket)</label>
                     <div class="grid grid-cols-2 gap-2">
                         <input id="sb-table" dir="ltr" value="${db.supabaseTable||'portal_state'}" class="border rounded-xl px-3 py-2 font-mono text-xs">
                         <input id="sb-bucket" dir="ltr" value="${db.supabaseBucket||'portal-files'}" class="border rounded-xl px-3 py-2 font-mono text-xs">
@@ -641,18 +710,18 @@
             }
         }
 
-        function saveStudentEdit(id){ const st=(db.gradebooks[gid]||[]).find(x=>x.id===id); if(!st) return; const n=document.getElementById('ed-name-'+id)?.value.trim(); const p=document.getElementById('ed-pin-'+id)?.value.trim(); if(n) st.name=n; if(p) st.pin=p; editingId=null; renderFolders(); renderStage(); scheduleAutoPush(400); toast('ناو و PIN نوێ کرانەوە.'); }
+        function saveStudentEdit(id){ const st=(db.gradebooks[gid]||[]).find(x=>x.id===id); if(!st) return; const n=document.getElementById('ed-name-'+id)?.value.trim(); const p=document.getElementById('ed-pin-'+id)?.value.trim(); if(n) st.name=n; if(p) st.pin=p; editingId=null; renderFolders(); renderStage(); scheduleAutoPush(400); toast('ناو و سێریاڵ نوێ کرانەوە.'); }
         function delStudent(id){ if(!confirm('دڵنیایت لە سڕینەوەی ئەم قوتابییە؟')) return; db.gradebooks[gid]=(db.gradebooks[gid]||[]).filter(x=>x.id!==id); renderFolders(); renderStage(); scheduleAutoPush(400); toast('قوتابی سڕایەوە.'); }
         function upd(id,f,v){ const st=(db.gradebooks[gid]||[]).find(x=>x.id===id); if(!st) return; st[f]=v===''?'':Number(v); const el=document.getElementById('t-'+id); if(el) el.innerHTML=`<span class="score-pill bg-academy-navy text-academy-goldLight">${total(st)}</span>`; scheduleAutoPush(1000); }
-        async function saveSettings(e){ e.preventDefault(); db.teacherPasscode=document.getElementById('pass-in').value.trim(); db.supabaseUrl=document.getElementById('sb-url').value.trim(); db.supabaseAnonKey=document.getElementById('sb-key').value.trim(); db.supabaseTable=document.getElementById('sb-table').value.trim()||'portal_state'; db.supabaseBucket=document.getElementById('sb-bucket').value.trim()||'portal-files'; saveLocal(); await pushToServer(false); }
+        async function saveSettings(e){ e.preventDefault(); db.teacherPasscode=document.getElementById('pass-in').value.trim(); db.supabaseUrl=document.getElementById('sb-url').value.trim(); db.supabaseAnonKey=document.getElementById('sb-key').value.trim(); db.supabaseTable=cleanTableName(document.getElementById('sb-table').value); db.supabaseBucket=document.getElementById('sb-bucket').value.trim()||'portal-files'; saveLocal(); await pushToServer(false); }
         function saveProfile(e){ e.preventDefault(); db.teacherProfile={ name:document.getElementById('p-name').value.trim(), school:document.getElementById('p-school').value.trim(), experience:document.getElementById('p-exp').value.trim(), phone:document.getElementById('p-phone').value.trim(), bio:document.getElementById('p-bio').value.trim() }; scheduleAutoPush(400); toast('زانیارییەکان سەیڤ کران.'); }
-        function sendMsg(e){ e.preventDefault(); const inp=document.getElementById('chat-in'); db.chats[gid]=db.chats[gid]||[]; const st=role==='student'?(db.gradebooks[gid]||[]).find(x=>x.id===sid):null; db.chats[gid].push({role,by:role==='teacher'?'وليد خالد علي':(st?.name||'Student'),text:inp.value.trim()}); inp.value=''; renderBadges(); renderStage(); scheduleAutoPush(400); }
+        function sendMsg(e){ e.preventDefault(); const inp=document.getElementById('chat-in'); db.chats[gid]=db.chats[gid]||[]; const st=role==='student'?(db.gradebooks[gid]||[]).find(x=>x.id===sid):null; db.chats[gid].push({role,by:role==='teacher'?'وليد خالد علي':(st?.name||'قوتابی'),text:inp.value.trim()}); inp.value=''; renderBadges(); renderStage(); scheduleAutoPush(400); }
         function toggleAddStudent(){ const f=document.getElementById('add-student-form'); if(f) f.classList.toggle('hidden'); }
         function addStudent(e){ e.preventDefault(); const name=document.getElementById('ns-name').value.trim(); const pin=document.getElementById('ns-pin').value.trim(); const g10a=document.getElementById('ns-g10a').value===''?0:Number(document.getElementById('ns-g10a').value); if(!name||!pin) return; db.gradebooks[gid]=db.gradebooks[gid]||[]; db.gradebooks[gid].push({id:`${gid}-${Date.now()}`,name,pin,g10a,g20:0,g10b:0,g60:''}); renderFolders(); renderStage(); scheduleAutoPush(400); toast('قوتابی زیاد کرا.'); }
         function addNewGroup(){ const name=prompt('ناوی پۆلی نوێ بنووسە:'); if(!name||!name.trim()) return; const id='grp-'+Date.now(); db.groups.push({id,name:name.trim(),icon:'fa-users'}); db.gradebooks[id]=[]; db.chats[id]=[]; gid=id; renderFolders(); renderBadges(); renderStage(); scheduleAutoPush(400); }
         function renameCurrentGroup(){ const grp=db.groups.find(g=>g.id===gid); if(!grp) return; const name=prompt('ناوی نوێ بۆ پۆلەکە:',grp.name); if(!name||!name.trim()) return; grp.name=name.trim(); renderFolders(); scheduleAutoPush(400); }
-        function exportExcel(){ const data=(db.gradebooks[gid]||[]).map((s,i)=>({'#':i+1,'Student Name':s.name,'PIN':s.pin,'10':s.g10a,'20':s.g20,'10b':s.g10b,'60':s.g60,'Total':total(s)})); const ws=XLSX.utils.json_to_sheet(data); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,gid); XLSX.writeFile(wb,`grades-${gid}.xlsx`); }
-        function importExcel(e){ const file=e.target.files[0]; if(!file) return; const r=new FileReader(); r.onload=ev=>{ const wb=XLSX.read(new Uint8Array(ev.target.result),{type:'array'}); const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]); if(!rows.length) return toast('فایلەکە بەتاڵە!'); db.gradebooks[gid]=rows.map((x,i)=>({id:`${gid}-${i+1}`,name:x['Student Name']||x['ناوی قوتابی']||x['name']||`Student ${i+1}`,pin:String(x['PIN']||x['سێریاڵ']||x['pin']||(1000+i+1)),g10a:x['10']??x['١٠']??x['g10a']??0,g20:x['20']??x['٢٠']??x['g20']??0,g10b:x['10b']??x['١٠ب']??x['g10b']??0,g60:x['60']??x['٦٠']??x['g60']??''})); renderFolders(); renderStage(); scheduleAutoPush(400); toast('هاوردە کرا.'); }; r.readAsArrayBuffer(file); }
+        function exportExcel(){ const data=(db.gradebooks[gid]||[]).map((s,i)=>({'#':i+1,'ناوی قوتابی':s.name,'PIN':s.pin,'10':s.g10a,'20':s.g20,'10b':s.g10b,'60':s.g60,'Total':total(s)})); const ws=XLSX.utils.json_to_sheet(data); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,gid); XLSX.writeFile(wb,`grades-${gid}.xlsx`); }
+        function importExcel(e){ const file=e.target.files[0]; if(!file) return; const r=new FileReader(); r.onload=ev=>{ const wb=XLSX.read(new Uint8Array(ev.target.result),{type:'array'}); const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]); if(!rows.length) return toast('فایلەکە بەتاڵە!'); db.gradebooks[gid]=rows.map((x,i)=>({id:`${gid}-${i+1}`,name:x['ناوی قوتابی']||x['Student Name']||x['name']||`قوتابی ${i+1}`,pin:String(x['PIN']||x['سێریاڵ']||x['pin']||(1000+i+1)),g10a:x['10']??x['١٠']??x['g10a']??0,g20:x['20']??x['٢٠']??x['g20']??0,g10b:x['10b']??x['١٠ب']??x['g10b']??0,g60:x['60']??x['٦٠']??x['g60']??''})); renderFolders(); renderStage(); scheduleAutoPush(400); toast('هاوردە کرا.'); }; r.readAsArrayBuffer(file); }
         function downloadJsonData(){ saveLocal(); const payloadObj=structuredClone(db); delete payloadObj.teacherPasscode; delete payloadObj.supabaseAnonKey; const blob=new Blob([JSON.stringify(payloadObj,null,2)],{type:'application/json;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='portal-data.json'; a.click(); }
         function saveAndDownload(){ saveLocal(); const clone=document.documentElement.cloneNode(true); clone.querySelector('#EMBEDDED_PORTAL_DATA').textContent='\n'+JSON.stringify(db,null,2)+'\n    '; const blob=new Blob(['<!DOCTYPE html>\n'+clone.outerHTML],{type:'text/html;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='index.html'; a.click(); }
 
