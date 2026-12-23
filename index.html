@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>پۆرتاڵی ئەکادیمی م. وەلید خالد عەلی | ئامادەیی چەمەی تێکەڵاو</title>
+    <title>پۆرتاڵی ئەکادیمی وليد خالد علي | ئامادەیی چەمەی تێکەڵاو</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
@@ -62,14 +62,14 @@
             <div class="bg-white/95 text-academy-navy rounded-3xl p-6 sm:p-7 shadow-2xl border border-academy-gold/40 space-y-4">
                 <div class="kurd-flag-bar"></div>
                 <div class="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-right">
-                    <img src="teacher.jpg" alt="م. وەلید خالد عەلی" class="teacher-frame shrink-0" onerror="this.style.display='none'">
+                    <img src="teacher.jpg" alt="وليد خالد علي" class="teacher-frame shrink-0" onerror="this.style.display='none'">
                     <div class="space-y-1.5 flex-1">
                         <div class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-full bg-academy-goldSoft text-amber-800 border border-academy-gold/30">
                             <i class="fa-solid fa-graduation-cap"></i>
                             هەرێمی کوردستان • هەولێر • پرۆگرامی Sunrise
                         </div>
                         <h1 class="text-xl sm:text-2xl font-extrabold text-academy-navy">پۆرتاڵی ئەکادیمی — ئامادەیی چەمەی تێکەڵاو</h1>
-                        <p class="text-sm font-bold text-amber-700">م. وەلید خالد عەلی (Waleed Khalid Ali)</p>
+                        <p class="text-sm font-bold text-amber-700">وليد خالد علي (Waleed Khalid Ali)</p>
                         <p class="text-xs text-slate-500">چوونەژوورەوەی فەرمی بۆ قوتابیان و بەڕێوەبردنی پۆلەکان</p>
                     </div>
                 </div>
@@ -84,7 +84,7 @@
                 <button type="button" onclick="openTeacherLogin()" class="bg-white rounded-3xl p-7 text-center shadow-xl hover:border-academy-navy border-2 border-transparent transition space-y-2">
                     <div class="w-14 h-14 rounded-2xl bg-slate-100 text-academy-navy flex items-center justify-center text-3xl mx-auto"><i class="fa-solid fa-user-tie"></i></div>
                     <div class="text-lg font-extrabold text-academy-navy">بەشی مامۆستا</div>
-                    <div class="text-xs font-bold text-amber-700">م. وەلید خالد عەلی</div>
+                    <div class="text-xs font-bold text-amber-700">وليد خالد علي</div>
                 </button>
             </div>
 
@@ -103,7 +103,7 @@
                 <div class="flex justify-between items-center border-b pb-2">
                     <div>
                         <div class="font-extrabold text-academy-navy">بەشی مامۆستا</div>
-                        <div class="text-xs font-bold text-amber-700">م. وەلید خالد عەلی</div>
+                        <div class="text-xs font-bold text-amber-700">وليد خالد علي</div>
                     </div>
                     <button type="button" onclick="resetGw()" class="text-xs text-slate-500 hover:text-slate-800">گەڕانەوە</button>
                 </div>
@@ -117,9 +117,9 @@
         <header class="academic-pattern text-white border-b-2 border-academy-gold sticky top-0 z-30 shadow-md">
             <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-3">
-                    <img src="teacher.jpg" alt="م. وەلید" class="w-11 h-11 rounded-xl object-cover object-top border border-academy-gold" onerror="this.style.display='none'">
+                    <img src="teacher.jpg" alt="وليد خالد علي" class="w-11 h-11 rounded-xl object-cover object-top border border-academy-gold" onerror="this.style.display='none'">
                     <div>
-                        <div class="font-extrabold text-base sm:text-lg">م. وەلید خالد عەلی <span id="role-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-academy-gold/25 text-academy-goldLight mr-1"></span></div>
+                        <div class="font-extrabold text-base sm:text-lg">وليد خالد علي <span id="role-badge" class="text-xs px-2.5 py-0.5 rounded-full bg-academy-gold/25 text-academy-goldLight mr-1"></span></div>
                         <div id="sub-info" class="text-xs text-slate-300"></div>
                     </div>
                 </div>
@@ -127,8 +127,8 @@
                     <button onclick="syncLiveData(true)" class="px-3 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs font-bold shadow">
                         <i class="fa-solid fa-rotate ml-1"></i>نوێکردنەوەی داتا
                     </button>
-                    <button id="btn-push-gh" onclick="pushToGitHub()" class="hidden px-3 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow">
-                        <i class="fa-brands fa-github ml-1"></i>بڵاوکردنەوەی ڕاستەوخۆ
+                    <button id="btn-push-server" onclick="pushToServer(false)" class="hidden px-3 py-2 rounded-xl bg-violet-600 hover:bg-violet-500 text-white text-xs font-bold shadow">
+                        <i class="fa-solid fa-cloud-arrow-up ml-1"></i>ناردن بۆ سێرڤەر
                     </button>
                     <button id="btn-save-json" onclick="downloadJsonData()" class="hidden px-3 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold shadow">
                         <i class="fa-solid fa-file-code ml-1"></i>portal-data.json
@@ -165,17 +165,20 @@
 
     <script id="EMBEDDED_PORTAL_DATA" type="application/json">
 {
-  "version": "2026-12-23-live-sync",
+  "version": "2026-12-23-supabase-live-edit",
   "liveSyncUrl": "portal-data.json",
+  "supabaseUrl": "",
+  "supabaseAnonKey": "",
+  "supabaseTable": "portal_state",
   "githubRepo": "waleedkali2021-source/Waleed-Khalid-Ali---.-",
   "githubBranch": "main",
   "githubPath": "portal-data.json",
   "teacherPasscode": "Waleed2026",
   "teacherProfile": {
-    "name": "م. وەلید خالد عەلی (Waleed Khalid Ali)",
+    "name": "وليد خالد علي (Waleed Khalid Ali)",
     "school": "ئامادەیی چەمەی تێکەڵاو — هەولێر",
     "experience": "ئەزموونێکی دەوڵەمەند لە وانەوتنەوەی زمانی ئینگلیزی (Sunrise)",
-    "bio": "مامۆستا وەلید خالد عەلی، مامۆستای زمانی ئینگلیزی بە پرۆگرامی سەنرایز لە ئامادەیی چەمەی تێکەڵاو.",
+    "bio": "وليد خالد علي، مامۆستای زمانی ئینگلیزی بە پرۆگرامی سەنرایز لە ئامادەیی چەمەی تێکەڵاو.",
     "phone": "0750 000 0000"
   },
   "groups": [
@@ -302,11 +305,16 @@
     </script>
 
     <script>
-        const KEY = 'waleed_portal_v12';
+        const KEY = 'waleed_portal_v13';
         const GH_TOKEN_KEY = 'waleed_gh_token_v1';
         const embedded = JSON.parse(document.getElementById('EMBEDDED_PORTAL_DATA').textContent);
         let db = JSON.parse(localStorage.getItem(KEY) || 'null') || structuredClone(embedded);
-        let role = null, gid = '12sB', sid = null, sec = 'grades';
+        let role = null, gid = '12sB', sid = null, sec = 'grades', editingId = null;
+        let syncTimer = null, autoPushTimer = null, isPushing = false, pendingPush = false;
+
+        if (db && db.teacherProfile) {
+            db.teacherProfile.name = 'وليد خالد علي (Waleed Khalid Ali)';
+        }
 
         function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.remove('hidden'); setTimeout(()=>t.classList.add('hidden'),3200); }
         function resetGw(){ ['gw-cards','gw-student','gw-teacher'].forEach(id=>document.getElementById(id).classList.add('hidden')); document.getElementById('gw-cards').classList.remove('hidden'); }
@@ -328,10 +336,28 @@
             role='student'; enter();
         }
         function loginTeacher(e){ e.preventDefault(); const tp=document.getElementById('t-pass'); const val=tp.value.trim(); tp.value=''; if(val!==db.teacherPasscode) return toast('کۆدی مامۆستا هەڵەیە!'); role='teacher'; sid=null; enter(); }
-        function logout(){ role=null; sid=null; const tp=document.getElementById('t-pass'); if(tp) tp.value=''; const sp=document.getElementById('s-pin'); if(sp) sp.value=''; document.getElementById('portal').classList.add('hidden'); document.getElementById('gateway').classList.remove('hidden'); resetGw(); }
+        function logout(){ stopLivePolling(); role=null; sid=null; editingId=null; const tp=document.getElementById('t-pass'); if(tp) tp.value=''; const sp=document.getElementById('s-pin'); if(sp) sp.value=''; document.getElementById('portal').classList.add('hidden'); document.getElementById('gateway').classList.remove('hidden'); resetGw(); }
 
         function total(s){ return (Number(s.g10a)||0)+(Number(s.g20)||0)+(Number(s.g10b)||0)+(Number(s.g60)||0); }
         function saveLocal(){ db.version = new Date().toISOString(); localStorage.setItem(KEY, JSON.stringify(db)); }
+
+        function getSupabaseConfig() {
+            return {
+                url: (db.supabaseUrl || '').trim().replace(/\/+$/, ''),
+                key: (db.supabaseAnonKey || '').trim(),
+                table: (db.supabaseTable || 'portal_state').trim()
+            };
+        }
+
+        function scheduleAutoPush(delayMs = 1000) {
+            saveLocal();
+            if (role !== 'teacher') return;
+            if (autoPushTimer) clearTimeout(autoPushTimer);
+            autoPushTimer = setTimeout(() => {
+                autoPushTimer = null;
+                pushToServer(true);
+            }, delayMs);
+        }
 
         function toBase64Utf8(str){
             const bytes = new TextEncoder().encode(str);
@@ -340,57 +366,166 @@
             return btoa(bin);
         }
 
-        async function pushToGitHub(){
+        async function pushToServer(silent = false){
+            saveLocal();
+            const payloadObj = structuredClone(db);
+            delete payloadObj.teacherPasscode;
+            delete payloadObj.supabaseAnonKey;
+
+            const sb = getSupabaseConfig();
+            if (sb.url && sb.key) {
+                if (isPushing) { pendingPush = true; return; }
+                isPushing = true;
+                try {
+                    const endpoint = `${sb.url}/rest/v1/${encodeURIComponent(sb.table)}?on_conflict=id`;
+                    const res = await fetch(endpoint, {
+                        method: 'POST',
+                        cache: 'no-store',
+                        headers: {
+                            'apikey': sb.key,
+                            'Authorization': `Bearer ${sb.key}`,
+                            'Content-Type': 'application/json',
+                            'Prefer': 'resolution=merge-duplicates,return=minimal'
+                        },
+                        body: JSON.stringify([{ id: 'main', data: payloadObj, updated_at: db.version }])
+                    });
+                    if (!res.ok) {
+                        const errText = await res.text();
+                        throw new Error(errText || `HTTP ${res.status}`);
+                    }
+                    if (!silent) toast('داتاکان ڕاستەوخۆ لە Supabase سەیڤ و بڵاو کرانەوە.');
+                } catch (e) {
+                    if (!silent) toast(`هەڵەی Supabase: ${e.message || 'URL / Key / RLS بپشکنە'}`);
+                } finally {
+                    isPushing = false;
+                    if (pendingPush) { pendingPush = false; pushToServer(true); }
+                }
+                return;
+            }
+
             const token = localStorage.getItem(GH_TOKEN_KEY) || '';
             const repo = (db.githubRepo || '').trim();
             const branch = (db.githubBranch || 'main').trim();
             const path = (db.githubPath || 'portal-data.json').trim();
-            if(!token || !repo) return toast('لە ڕێکخستنی مامۆستا GitHub Repo و Token دابنێ.');
-            saveLocal();
-            const payloadObj = structuredClone(db);
-            delete payloadObj.teacherPasscode;
+            if (!token || !repo) {
+                if (!silent) toast('لە ڕێکخستنی مامۆستا Supabase URL/Key یان GitHub Token دابنێ.');
+                return;
+            }
             const content = toBase64Utf8(JSON.stringify(payloadObj, null, 2));
             const apiUrl = `https://api.github.com/repos/${repo}/contents/${encodeURIComponent(path)}`;
-            try{
+            try {
                 let sha = null;
                 const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
                     headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json' }
                 });
-                if(getRes.ok){ const j = await getRes.json(); sha = j.sha; }
+                if (getRes.ok) { const j = await getRes.json(); sha = j.sha; }
                 const putRes = await fetch(apiUrl, {
                     method: 'PUT',
                     headers: { Authorization: `Bearer ${token}`, Accept: 'application/vnd.github+json', 'Content-Type': 'application/json' },
                     body: JSON.stringify({ message: `Update portal data ${new Date().toISOString()}`, content, branch, ...(sha ? { sha } : {}) })
                 });
-                if(!putRes.ok) throw new Error('GitHub write failed');
-                toast('گۆڕانکارییەکان ڕاستەوخۆ بۆ هەموو قوتابییەکان بڵاو کرانەوە.');
-            }catch(err){
-                toast('بڵاوکردنەوەی GitHub سەرکەوتوو نەبوو؛ Token یان Repo بپشکنە.');
+                if (!putRes.ok) throw new Error('GitHub write failed');
+                if (!silent) toast('گۆڕانکارییەکان ڕاستەوخۆ بۆ GitHub بڵاو کرانەوە.');
+            } catch (err) {
+                if (!silent) toast('بڵاوکردنەوەی GitHub سەرکەوتوو نەبوو؛ Token یان Repo بپشکنە.');
             }
         }
 
-        async function syncLiveData(showMsg){
+        async function syncLiveData(showMsg = false){
+            const sb = getSupabaseConfig();
+            if (sb.url && sb.key) {
+                try {
+                    const endpoint = `${sb.url}/rest/v1/${encodeURIComponent(sb.table)}?id=eq.main&select=data,updated_at&_t=${Date.now()}`;
+                    const res = await fetch(endpoint, {
+                        cache: 'no-store',
+                        headers: { 'apikey': sb.key, 'Authorization': `Bearer ${sb.key}`, 'Pragma': 'no-cache' }
+                    });
+                    if (res.ok) {
+                        const rows = await res.json();
+                        const row = rows?.[0];
+                        const remote = row?.data;
+                        if (remote && remote.gradebooks) {
+                            if (role === 'teacher' && (editingId || autoPushTimer || isPushing)) return;
+                            const remoteStamp = Date.parse(row.updated_at || remote.version || 0) || 0;
+                            const localStamp = Date.parse(db.version || 0) || 0;
+                            if (remoteStamp > localStamp || role === 'student' || !role) {
+                                const keepPass = db.teacherPasscode;
+                                const keepSbUrl = db.supabaseUrl;
+                                const keepSbKey = db.supabaseAnonKey;
+                                const keepSbTable = db.supabaseTable;
+                                const keepRepo = db.githubRepo;
+                                const keepBranch = db.githubBranch;
+                                const keepPath = db.githubPath;
+                                db = {
+                                    ...embedded, ...remote,
+                                    teacherPasscode: keepPass,
+                                    supabaseUrl: keepSbUrl,
+                                    supabaseAnonKey: keepSbKey,
+                                    supabaseTable: keepSbTable,
+                                    githubRepo: remote.githubRepo || keepRepo,
+                                    githubBranch: remote.githubBranch || keepBranch,
+                                    githubPath: remote.githubPath || keepPath,
+                                    version: row.updated_at || remote.version || new Date().toISOString()
+                                };
+                                db.teacherProfile = { ...(db.teacherProfile || {}), name: 'وليد خالد علي (Waleed Khalid Ali)' };
+                                localStorage.setItem(KEY, JSON.stringify(db));
+                                if (role) { renderFolders(); renderBadges(); renderStage(); }
+                                if (showMsg) toast('نمرە و داتاکان ڕاستەوخۆ لە Supabase نوێ کرانەوە.');
+                            }
+                            return;
+                        }
+                    }
+                } catch (e) {}
+            }
+
             const url = (db.liveSyncUrl || 'portal-data.json').trim();
-            if(!url) return;
-            try{
+            if (!url) return;
+            try {
                 const sep = url.includes('?') ? '&' : '?';
                 const res = await fetch(`${url}${sep}v=${Date.now()}`, { cache: 'no-store' });
-                if(!res.ok) throw new Error('no json');
+                if (!res.ok) throw new Error('no json');
                 const remote = await res.json();
-                if(remote && remote.gradebooks){
+                if (remote && remote.gradebooks) {
                     const keepPass = db.teacherPasscode;
+                    const keepSbUrl = db.supabaseUrl;
+                    const keepSbKey = db.supabaseAnonKey;
+                    const keepSbTable = db.supabaseTable;
                     const keepRepo = db.githubRepo;
                     const keepBranch = db.githubBranch;
                     const keepPath = db.githubPath;
-                    db = { ...db, ...remote, teacherPasscode: keepPass, githubRepo: remote.githubRepo || keepRepo, githubBranch: remote.githubBranch || keepBranch, githubPath: remote.githubPath || keepPath };
+                    db = {
+                        ...db, ...remote,
+                        teacherPasscode: keepPass,
+                        supabaseUrl: keepSbUrl,
+                        supabaseAnonKey: keepSbKey,
+                        supabaseTable: keepSbTable,
+                        githubRepo: remote.githubRepo || keepRepo,
+                        githubBranch: remote.githubBranch || keepBranch,
+                        githubPath: remote.githubPath || keepPath
+                    };
                     localStorage.setItem(KEY, JSON.stringify(db));
-                    if(role){ renderFolders(); renderBadges(); renderStage(); }
-                    if(showMsg) toast('داتا نوێیەکان بەبێ کاش هێنرانەوە.');
+                    if (role) { renderFolders(); renderBadges(); renderStage(); }
+                    if (showMsg) toast('داتا نوێیەکان بەبێ کاش هێنرانەوە.');
                 }
-            }catch(err){
-                if(showMsg) toast('داتای ناوخۆیی چالاکە (portal-data.json نەدۆزرایەوە).');
+            } catch (err) {
+                if (showMsg) toast('داتای ناوخۆیی چالاکە.');
             }
         }
+
+        function startLivePolling() {
+            stopLivePolling();
+            syncTimer = setInterval(() => {
+                if (document.visibilityState === 'visible') syncLiveData(false);
+            }, 8000);
+        }
+
+        function stopLivePolling() {
+            if (syncTimer) { clearInterval(syncTimer); syncTimer = null; }
+        }
+
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') syncLiveData(false);
+        });
 
         function enter(){
             document.getElementById('gateway').classList.add('hidden');
@@ -399,17 +534,18 @@
             document.getElementById('role-badge').textContent = isT ? 'بەشی مامۆستا' : 'بەشی قوتابی';
             document.getElementById('btn-save-all').classList.toggle('hidden', !isT);
             document.getElementById('btn-save-json').classList.toggle('hidden', !isT);
-            document.getElementById('btn-push-gh').classList.toggle('hidden', !isT);
+            document.getElementById('btn-push-server').classList.toggle('hidden', !isT);
             document.querySelectorAll('.teacher-only').forEach(el=>el.classList.toggle('hidden', !isT));
             const st = !isT ? (db.gradebooks[gid]||[]).find(x=>x.id===sid) : null;
             document.getElementById('sub-info').textContent = isT ? 'ئامادەیی چەمەی تێکەڵاو — بەڕێوەبردنی هەموو پۆلەکان' : `قوتابی: ${st?.name||''} | سێریاڵی خۆت: ${st?.pin||''}`;
             renderFolders(); renderBadges(); setSec('grades');
+            startLivePolling();
         }
 
         function renderFolders(){
             const list = role==='teacher' ? db.groups : db.groups.filter(g=>g.id===gid);
             document.getElementById('folders').innerHTML = list.map(g=>`
-                <div onclick="${role==='teacher'?`gid='${g.id}';renderFolders();renderBadges();renderStage();`:''}" class="folder-card ${g.id===gid?'active':''}">
+                <div onclick="${role==='teacher'?`gid='${g.id}';editingId=null;renderFolders();renderBadges();renderStage();`:''}" class="folder-card ${g.id===gid?'active':''}">
                     <div class="flex items-center gap-2.5">
                         <div class="w-9 h-9 rounded-xl bg-academy-navy text-academy-gold flex items-center justify-center"><i class="fa-solid ${g.icon}"></i></div>
                         <div>
@@ -468,10 +604,10 @@
         function addItem(e, key){
             e.preventDefault(); db[key] = db[key] || [];
             db[key].unshift({ id: key+'-'+Date.now(), title: document.getElementById('res-title').value.trim(), link: document.getElementById('res-link').value.trim(), desc: document.getElementById('res-desc').value.trim(), groupId: document.getElementById('res-scope').value, date: new Date().toLocaleDateString('ckb-IQ') });
-            saveLocal(); renderBadges(); renderStage(); toast('زیادکرا و سەیڤ کرا.');
+            renderBadges(); renderStage(); scheduleAutoPush(1000); toast('زیادکرا و خۆکار دەنێردرێت.');
         }
 
-        function delItem(key, id){ db[key] = (db[key]||[]).filter(x=>x.id!==id); saveLocal(); renderBadges(); renderStage(); toast('سڕایەوە.'); }
+        function delItem(key, id){ db[key] = (db[key]||[]).filter(x=>x.id!==id); renderBadges(); renderStage(); scheduleAutoPush(1000); toast('سڕایەوە و خۆکار نوێ دەبێتەوە.'); }
 
         function renderStage(){
             const box = document.getElementById('stage'); const isT = role==='teacher';
@@ -490,26 +626,35 @@
                     </div>`;
                     return;
                 }
-                const rows = (db.gradebooks[gid]||[]).map((s,i)=>`
-                    <tr class="border-b hover:bg-slate-50">
+                const rows = (db.gradebooks[gid]||[]).map((s,i)=>{
+                    const isEd = editingId === s.id;
+                    return `<tr class="border-b hover:bg-slate-50">
                         <td class="p-1.5 text-center">${i+1}</td>
-                        <td class="p-1.5 font-bold whitespace-nowrap">${s.name}</td>
-                        <td class="p-1.5 text-center font-mono text-xs">${s.pin}</td>
+                        <td class="p-1.5 font-bold whitespace-nowrap">${isEd ? `<input id="ed-name-${s.id}" value="${s.name}" class="border rounded px-2 py-1 text-xs w-48">` : s.name}</td>
+                        <td class="p-1.5 text-center font-mono text-xs">${isEd ? `<input id="ed-pin-${s.id}" value="${s.pin}" dir="ltr" class="border rounded px-2 py-1 text-xs w-24 text-center">` : s.pin}</td>
                         <td class="p-1.5 text-center bg-orange-50"><input type="number" step="0.5" value="${s.g10a}" onchange="upd('${s.id}','g10a',this.value)" class="w-14 border border-orange-300 rounded text-center bg-white"></td>
                         <td class="p-1.5 text-center bg-yellow-50"><input type="number" step="0.5" value="${s.g20}" onchange="upd('${s.id}','g20',this.value)" class="w-16 border border-yellow-400 rounded text-center bg-white font-bold"></td>
                         <td class="p-1.5 text-center bg-orange-50"><input type="number" step="0.5" value="${s.g10b}" onchange="upd('${s.id}','g10b',this.value)" class="w-14 border border-orange-300 rounded text-center bg-white"></td>
                         <td class="p-1.5 text-center"><input type="number" step="0.5" value="${s.g60}" onchange="upd('${s.id}','g60',this.value)" class="w-16 border rounded text-center"></td>
                         <td id="t-${s.id}" class="p-1.5 text-center font-extrabold text-academy-navy">${total(s)}</td>
-                    </tr>`).join('');
+                        <td class="p-1.5 text-center whitespace-nowrap">
+                            ${isEd
+                                ? `<button onclick="saveStudentEdit('${s.id}')" class="px-2 py-1 rounded bg-emerald-600 text-white text-xs font-bold">سەیڤ</button>
+                                   <button onclick="editingId=null;renderStage();" class="px-2 py-1 rounded bg-slate-200 text-slate-700 text-xs font-bold">پاشگەز</button>`
+                                : `<button onclick="editingId='${s.id}';renderStage();" class="px-2 py-1 rounded bg-amber-100 text-amber-800 text-xs font-bold"><i class="fa-solid fa-pen"></i> Edit</button>
+                                   <button onclick="delStudent('${s.id}')" class="px-2 py-1 rounded bg-rose-50 text-rose-600 text-xs font-bold"><i class="fa-solid fa-trash"></i></button>`}
+                        </td>
+                    </tr>`;
+                }).join('');
                 box.innerHTML = `<div class="flex flex-wrap justify-between items-center gap-2 mb-3">
-                    <h3 class="font-extrabold text-academy-navy">نمرەکانی پۆل (سێریاڵ تەنها بۆ مامۆستا دیارە)</h3>
+                    <h3 class="font-extrabold text-academy-navy">نمرەکانی پۆل (دەستکاریکردنی ناو، سێریاڵ و نمرە + سەیڤی خۆکار)</h3>
                     <div class="flex flex-wrap gap-2">
                         <button onclick="toggleAddStudent()" class="px-3 py-2 rounded-xl bg-amber-600 text-white text-xs font-bold"><i class="fa-solid fa-user-plus ml-1"></i>زیادکردنی قوتابی</button>
                         <button onclick="addNewGroup()" class="px-3 py-2 rounded-xl bg-indigo-600 text-white text-xs font-bold"><i class="fa-solid fa-folder-plus ml-1"></i>زیادکردنی پۆل</button>
                         <button onclick="renameCurrentGroup()" class="px-3 py-2 rounded-xl bg-slate-700 text-white text-xs font-bold"><i class="fa-solid fa-pen ml-1"></i>گۆڕینی ناوی پۆل</button>
                         <label class="px-3 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold cursor-pointer"><i class="fa-solid fa-file-excel ml-1"></i>هاوردنی Excel/CSV<input type="file" accept=".xlsx,.xls,.csv" onchange="importExcel(event)" class="hidden"></label>
                         <button onclick="exportExcel()" class="px-3 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold"><i class="fa-solid fa-download ml-1"></i>داگرتنی Excel</button>
-                        <button onclick="saveLocal();toast('نمرەکان سەیڤ کران.')" class="px-3.5 py-2 rounded-xl bg-academy-navy text-white text-xs font-bold">سەیڤکردن</button>
+                        <button onclick="pushToServer(false)" class="px-3.5 py-2 rounded-xl bg-academy-navy text-white text-xs font-bold">سەیڤ و ناردن بۆ سێرڤەر</button>
                     </div>
                 </div>
                 <form id="add-student-form" onsubmit="addStudent(event)" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3.5 mb-3 grid grid-cols-1 sm:grid-cols-5 gap-2">
@@ -518,7 +663,7 @@
                     <input id="ns-g10a" type="number" step="0.5" placeholder="نمرە (١٠)" class="border rounded-xl px-3 py-2 text-xs bg-white text-center">
                     <button class="rounded-xl bg-academy-navy text-white text-xs font-bold py-2">تۆمارکردن</button>
                 </form>
-                <div class="overflow-x-auto"><table class="w-full text-xs sm:text-sm"><thead><tr class="bg-academy-navy text-white"><th class="p-2">ز</th><th class="p-2 text-right">ناوی قوتابی</th><th class="p-2">سێریاڵ</th><th class="p-2 bg-orange-600">١٠</th><th class="p-2 bg-amber-500 text-slate-900">٢٠</th><th class="p-2 bg-orange-600">١٠</th><th class="p-2">٦٠</th><th class="p-2">کۆ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+                <div class="overflow-x-auto"><table class="w-full text-xs sm:text-sm"><thead><tr class="bg-academy-navy text-white"><th class="p-2">ز</th><th class="p-2 text-right">ناوی قوتابی</th><th class="p-2">سێریاڵ</th><th class="p-2 bg-orange-600">١٠</th><th class="p-2 bg-amber-500 text-slate-900">٢٠</th><th class="p-2 bg-orange-600">١٠</th><th class="p-2">٦٠</th><th class="p-2">کۆ</th><th class="p-2">Edit</th></tr></thead><tbody>${rows}</tbody></table></div>`;
             } else if(sec==='lessons') box.innerHTML = renderResourceList('lessons','وانە و ڤیدیۆکان','ناونیشانی وانە یان ڤیدیۆ','تێبینی...',isT);
             else if(sec==='books') box.innerHTML = renderResourceList('books','پەرتووک و مەلزەمەکان','ناوی پەرتووک یان مەلزەمە','ڕوونکردنەوە...',isT);
             else if(sec==='homework') box.innerHTML = renderResourceList('homework','ئەرکی ماڵەوە','ناونیشانی ئەرکی ماڵەوە','وردەکاری...',isT);
@@ -538,9 +683,15 @@
             } else if(sec==='settings' && isT){
                 const savedTok = localStorage.getItem(GH_TOKEN_KEY) || '';
                 box.innerHTML = `<form onsubmit="saveSettings(event)" class="max-w-md space-y-3">
-                    <h3 class="font-extrabold text-academy-navy">ڕێکخستنی مامۆستا و بڵاوکردنەوەی ڕاستەوخۆ</h3>
+                    <h3 class="font-extrabold text-academy-navy">ڕێکخستنی مامۆستا و سێرڤەری زیندوو</h3>
                     <label class="block text-xs font-bold">کۆدی نهێنی مامۆستا</label>
                     <input id="pass-in" type="password" autocomplete="new-password" dir="ltr" value="${db.teacherPasscode}" class="w-full border rounded-xl px-3 py-2 font-mono">
+                    <label class="block text-xs font-bold">Supabase Project URL</label>
+                    <input id="sb-url" dir="ltr" value="${db.supabaseUrl||''}" placeholder="https://xxxx.supabase.co" class="w-full border rounded-xl px-3 py-2 font-mono text-xs">
+                    <label class="block text-xs font-bold">Supabase Anon Public Key</label>
+                    <input id="sb-key" type="password" dir="ltr" value="${db.supabaseAnonKey||''}" placeholder="eyJ..." class="w-full border rounded-xl px-3 py-2 font-mono text-xs">
+                    <label class="block text-xs font-bold">Supabase Table Name</label>
+                    <input id="sb-table" dir="ltr" value="${db.supabaseTable||'portal_state'}" class="w-full border rounded-xl px-3 py-2 font-mono text-xs">
                     <label class="block text-xs font-bold">بەستەری داتای زیندوو (JSON)</label>
                     <input id="sync-in" dir="ltr" value="${db.liveSyncUrl||'portal-data.json'}" class="w-full border rounded-xl px-3 py-2 font-mono text-xs">
                     <label class="block text-xs font-bold">GitHub Repo (owner/repo)</label>
@@ -557,10 +708,37 @@
             }
         }
 
-        function upd(id,f,v){ const st=(db.gradebooks[gid]||[]).find(x=>x.id===id); if(!st) return; st[f]=v===''?'':Number(v); saveLocal(); const el=document.getElementById('t-'+id); if(el) el.textContent=total(st); }
+        function saveStudentEdit(id){
+            const st=(db.gradebooks[gid]||[]).find(x=>x.id===id); if(!st) return;
+            const n=document.getElementById('ed-name-'+id)?.value.trim();
+            const p=document.getElementById('ed-pin-'+id)?.value.trim();
+            if(n) st.name=n;
+            if(p) st.pin=p;
+            editingId=null;
+            renderFolders(); renderStage(); scheduleAutoPush(1000);
+            toast('ناو و سێریاڵ نوێ کرانەوە و خۆکار دەنێردرێن.');
+        }
+
+        function delStudent(id){
+            if(!confirm('دڵنیایت لە سڕینەوەی ئەم قوتابییە؟')) return;
+            db.gradebooks[gid]=(db.gradebooks[gid]||[]).filter(x=>x.id!==id);
+            renderFolders(); renderStage(); scheduleAutoPush(1000);
+            toast('قوتابی سڕایەوە و خۆکار نوێ دەبێتەوە.');
+        }
+
+        function upd(id,f,v){
+            const st=(db.gradebooks[gid]||[]).find(x=>x.id===id); if(!st) return;
+            st[f]=v===''?'':Number(v);
+            const el=document.getElementById('t-'+id); if(el) el.textContent=total(st);
+            scheduleAutoPush(1000);
+        }
+
         function saveSettings(e){
             e.preventDefault();
             db.teacherPasscode=document.getElementById('pass-in').value.trim();
+            db.supabaseUrl=document.getElementById('sb-url').value.trim();
+            db.supabaseAnonKey=document.getElementById('sb-key').value.trim();
+            db.supabaseTable=document.getElementById('sb-table').value.trim()||'portal_state';
             db.liveSyncUrl=document.getElementById('sync-in').value.trim();
             db.githubRepo=document.getElementById('gh-repo').value.trim();
             db.githubBranch=document.getElementById('gh-branch').value.trim()||'main';
@@ -569,21 +747,23 @@
             if(tok) localStorage.setItem(GH_TOKEN_KEY, tok); else localStorage.removeItem(GH_TOKEN_KEY);
             saveLocal(); toast('ڕێکخستنەکان سەیڤ کران.');
         }
-        function saveProfile(e){ e.preventDefault(); db.teacherProfile={ name:document.getElementById('p-name').value.trim(), school:document.getElementById('p-school').value.trim(), experience:document.getElementById('p-exp').value.trim(), phone:document.getElementById('p-phone').value.trim(), bio:document.getElementById('p-bio').value.trim() }; saveLocal(); toast('زانیارییەکانی مامۆستا سەیڤ کران.'); }
-        function sendMsg(e){ e.preventDefault(); const inp=document.getElementById('chat-in'); db.chats[gid]=db.chats[gid]||[]; const st=role==='student'?(db.gradebooks[gid]||[]).find(x=>x.id===sid):null; db.chats[gid].push({role,by:role==='teacher'?'م. وەلید':(st?.name||'قوتابی'),text:inp.value.trim()}); saveLocal(); inp.value=''; renderBadges(); renderStage(); }
+
+        function saveProfile(e){ e.preventDefault(); db.teacherProfile={ name:document.getElementById('p-name').value.trim(), school:document.getElementById('p-school').value.trim(), experience:document.getElementById('p-exp').value.trim(), phone:document.getElementById('p-phone').value.trim(), bio:document.getElementById('p-bio').value.trim() }; scheduleAutoPush(1000); toast('زانیارییەکانی مامۆستا سەیڤ کران.'); }
+        function sendMsg(e){ e.preventDefault(); const inp=document.getElementById('chat-in'); db.chats[gid]=db.chats[gid]||[]; const st=role==='student'?(db.gradebooks[gid]||[]).find(x=>x.id===sid):null; db.chats[gid].push({role,by:role==='teacher'?'وليد خالد علي':(st?.name||'قوتابی'),text:inp.value.trim()}); inp.value=''; renderBadges(); renderStage(); scheduleAutoPush(1000); }
 
         function toggleAddStudent(){ const f=document.getElementById('add-student-form'); if(f) f.classList.toggle('hidden'); }
-        function addStudent(e){ e.preventDefault(); const name=document.getElementById('ns-name').value.trim(); const pin=document.getElementById('ns-pin').value.trim(); const g10a=document.getElementById('ns-g10a').value===''?0:Number(document.getElementById('ns-g10a').value); if(!name||!pin) return; db.gradebooks[gid]=db.gradebooks[gid]||[]; db.gradebooks[gid].push({id:`${gid}-${Date.now()}`,name,pin,g10a,g20:0,g10b:0,g60:''}); saveLocal(); renderFolders(); renderStage(); toast('قوتابی زیاد کرا.'); }
-        function addNewGroup(){ const name=prompt('ناوی پۆلی نوێ بنووسە:'); if(!name||!name.trim()) return; const id='grp-'+Date.now(); db.groups.push({id,name:name.trim(),icon:'fa-users'}); db.gradebooks[id]=[]; db.chats[id]=[]; gid=id; saveLocal(); renderFolders(); renderBadges(); renderStage(); toast('پۆلی نوێ زیاد کرا.'); }
-        function renameCurrentGroup(){ const grp=db.groups.find(g=>g.id===gid); if(!grp) return; const name=prompt('ناوی نوێ بۆ پۆلەکە:',grp.name); if(!name||!name.trim()) return; grp.name=name.trim(); saveLocal(); renderFolders(); toast('ناوی پۆل گۆڕدرا.'); }
+        function addStudent(e){ e.preventDefault(); const name=document.getElementById('ns-name').value.trim(); const pin=document.getElementById('ns-pin').value.trim(); const g10a=document.getElementById('ns-g10a').value===''?0:Number(document.getElementById('ns-g10a').value); if(!name||!pin) return; db.gradebooks[gid]=db.gradebooks[gid]||[]; db.gradebooks[gid].push({id:`${gid}-${Date.now()}`,name,pin,g10a,g20:0,g10b:0,g60:''}); renderFolders(); renderStage(); scheduleAutoPush(1000); toast('قوتابی زیاد کرا و خۆکار دەنێردرێت.'); }
+        function addNewGroup(){ const name=prompt('ناوی پۆلی نوێ بنووسە:'); if(!name||!name.trim()) return; const id='grp-'+Date.now(); db.groups.push({id,name:name.trim(),icon:'fa-users'}); db.gradebooks[id]=[]; db.chats[id]=[]; gid=id; renderFolders(); renderBadges(); renderStage(); scheduleAutoPush(1000); toast('پۆلی نوێ زیاد کرا.'); }
+        function renameCurrentGroup(){ const grp=db.groups.find(g=>g.id===gid); if(!grp) return; const name=prompt('ناوی نوێ بۆ پۆلەکە:',grp.name); if(!name||!name.trim()) return; grp.name=name.trim(); renderFolders(); scheduleAutoPush(1000); toast('ناوی پۆل گۆڕدرا.'); }
 
         function exportExcel(){ const data=(db.gradebooks[gid]||[]).map((s,i)=>({'ز':i+1,'ناوی قوتابی':s.name,'سێریاڵ':s.pin,'١٠':s.g10a,'٢٠':s.g20,'١٠ب':s.g10b,'٦٠':s.g60,'کۆ':total(s)})); const ws=XLSX.utils.json_to_sheet(data); const wb=XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb,ws,gid); XLSX.writeFile(wb,`grades-${gid}.xlsx`); }
-        function importExcel(e){ const file=e.target.files[0]; if(!file) return; const r=new FileReader(); r.onload=ev=>{ const wb=XLSX.read(new Uint8Array(ev.target.result),{type:'array'}); const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]); if(!rows.length) return toast('فایلەکە بەتاڵە!'); db.gradebooks[gid]=rows.map((x,i)=>({id:`${gid}-${i+1}`,name:x['ناوی قوتابی']||x['name']||`قوتابی ${i+1}`,pin:String(x['سێریاڵ']||x['PIN']||x['pin']||(1000+i+1)),g10a:x['١٠']??x['g10a']??0,g20:x['٢٠']??x['g20']??0,g10b:x['١٠ب']??x['g10b']??0,g60:x['٦٠']??x['g60']??''})); saveLocal(); renderFolders(); renderStage(); toast('هاوردە کرا.'); }; r.readAsArrayBuffer(file); }
+        function importExcel(e){ const file=e.target.files[0]; if(!file) return; const r=new FileReader(); r.onload=ev=>{ const wb=XLSX.read(new Uint8Array(ev.target.result),{type:'array'}); const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]); if(!rows.length) return toast('فایلەکە بەتاڵە!'); db.gradebooks[gid]=rows.map((x,i)=>({id:`${gid}-${i+1}`,name:x['ناوی قوتابی']||x['name']||`قوتابی ${i+1}`,pin:String(x['سێریاڵ']||x['PIN']||x['pin']||(1000+i+1)),g10a:x['١٠']??x['g10a']??0,g20:x['٢٠']??x['g20']??0,g10b:x['١٠ب']??x['g10b']??0,g60:x['٦٠']??x['g60']??''})); renderFolders(); renderStage(); scheduleAutoPush(1000); toast('هاوردە کرا و خۆکار دەنێردرێت.'); }; r.readAsArrayBuffer(file); }
 
         function downloadJsonData(){
             saveLocal();
             const payloadObj = structuredClone(db);
             delete payloadObj.teacherPasscode;
+            delete payloadObj.supabaseAnonKey;
             const blob = new Blob([JSON.stringify(payloadObj, null, 2)], {type:'application/json;charset=utf-8'});
             const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'portal-data.json'; a.click();
             toast('portal-data.json داگیرا (لە تەنیشت index.html لە GitHub دایبنێ).');
@@ -599,6 +779,7 @@
         }
 
         syncLiveData(false);
+        startLivePolling();
     </script>
 </body>
 </html>
