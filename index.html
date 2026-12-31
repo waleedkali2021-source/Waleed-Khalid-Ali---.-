@@ -530,7 +530,7 @@ function home(){
       <div class="ring" style="--p:${current(me)}" title="${complete(me)?'ئەنجامی کۆتایی':'هەڵسەنگاندنی یەکەم'} لە 100"><span>${current(me)}</span></div></div>` + hub();
   }
   const fromStudents = messages.filter(m=>!m.from_teacher).slice(-5).reverse();
-  return `<div class="banner"><div><h2>بەخێربێیت، مامۆستا وليد</h2><div class="muted">پوختەی پۆلەکانت و دوایین پەیامەکان</div></div><div class="row"><span class="pill yes">${students.length} قوتابی</span><span class="pill new">${items.length} فایل و وانە</span></div></div>
+  return `<div class="banner"><div><h2> بەخێربێیت، مامۆستا وليد خالد علی</h2><div class="muted">پوختەی پۆلەکانت و دوایین پەیامەکان</div></div><div class="row"><span class="pill yes">${students.length} قوتابی</span><span class="pill new">${items.length} فایل و وانە</span></div></div>
   <div class="gcards">${[10,11,12].map(n=>{ const list=groups.filter(g=>gradeOf(g)===n), st=students.filter(s=>list.some(g=>g.id===s.group_id));
     return `<div class="gcard" style="--c:${{10:'#c96f2a',11:'#4c9a3f',12:'#1f7f9c'}[n]}"><img alt="Sunrise ${n}" src="${COVERS[n]}"><div><h3>پۆلی ${n}</h3><div class="muted">${st.length} قوتابی${st.length?' · تێکڕا '+(st.reduce((a,s)=>a+current(s),0)/st.length).toFixed(1):''}</div>
       ${list.map(g=>`<button class="chip" onclick="openClass(${groups.indexOf(g)})">${esc(g.name)}</button>`).join('')}
